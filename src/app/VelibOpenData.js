@@ -21,6 +21,3 @@ export const VelibOpenData = {
     })
   },
 }
-
-// Still used as a global by index.js until the next step.
-window.VelibOpenData = VelibOpenData

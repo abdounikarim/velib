@@ -1,4 +1,6 @@
-const VelibCanvas = {
+import { VelibReservation } from './VelibReservation.js'
+
+export const VelibCanvas = {
   clearCanvas() {
     $('#deleteCanvas').click(() => {
       VelibCanvas.ctx.clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
@@ -117,6 +119,3 @@ const VelibCanvas = {
     return width
   },
 }
-
-// Shared as a global until the app is split into ES modules.
-window.VelibCanvas = VelibCanvas

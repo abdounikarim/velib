@@ -13,6 +13,3 @@ export const VelibMarkerCluster = {
     return VelibMarkerCluster.clusterer
   },
 }
-
-// Read by the end-to-end tests until the next step.
-window.VelibMarkerCluster = VelibMarkerCluster

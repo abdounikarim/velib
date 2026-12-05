@@ -27,10 +27,13 @@ function installFakeGoogleMaps() {
   Marker.prototype.setAnimation = function (animation) {
     this.animation = animation
   }
-  // The marker clusterer extends OverlayView.
+  // The marker clusterer extends OverlayView. The fake records each
+  // clusterer in window.__clusterers when it is attached to the map.
+  window.__clusterers = []
   function OverlayView() {}
   OverlayView.prototype.setMap = function (map) {
     this.fakeMap = map
+    window.__clusterers.push(this)
   }
   OverlayView.prototype.getMap = function () {
     return this.fakeMap
@@ -51,19 +54,11 @@ function installFakeGoogleMaps() {
 
 /**
  * Stand-in for the Maps script: like the real API, it calls the callback
- * given in the script URL once the page scripts are loaded.
+ * given in the script URL. The script is deferred, so this happens before
+ * the page's DOMContentLoaded event.
  */
 function mapsScript(callback) {
-  return `
-    function runCallback() {
-      ${callback}();
-    }
-    if (document.readyState === 'complete') {
-      runCallback();
-    } else {
-      window.addEventListener('load', runCallback);
-    }
-  `
+  return `${callback}();`
 }
 
 export const test = base.extend({
