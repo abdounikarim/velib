@@ -1,0 +1,80 @@
+import type { Station } from '../types.ts'
+import type { StationSource } from './station-source.ts'
+
+/** Vélo'v GBFS feed of the Métropole de Lyon: open data, no API key. */
+export const LYON_GBFS_URL = 'https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov'
+
+/** A station in the GBFS station_information feed. */
+export interface GbfsStationInformation {
+  station_id: string
+  name: string
+  lat: number
+  lon: number
+  address?: string
+  capacity?: number
+  /** Vélo'v extension: bonus station. */
+  _is_bonus?: boolean
+}
+
+/** A station in the GBFS station_status feed. */
+export interface GbfsStationStatus {
+  station_id: string | number
+  num_bikes_available: number
+  num_docks_available: number
+  is_installed: boolean
+  is_renting: boolean
+  last_reported?: number
+}
+
+interface GbfsFeed<T> {
+  data: { stations: T[] }
+}
+
+/** Builds the station the app shows from its GBFS information and status. */
+export function toStation(info: GbfsStationInformation, status: GbfsStationStatus): Station {
+  return {
+    number: Number(info.station_id),
+    contract_name: 'Lyon',
+    name: info.name,
+    address: info.address ?? '',
+    position: { lat: info.lat, lng: info.lon },
+    banking: false,
+    bonus: info._is_bonus ?? false,
+    bike_stands: info.capacity ?? status.num_bikes_available + status.num_docks_available,
+    available_bike_stands: status.num_docks_available,
+    available_bikes: status.num_bikes_available,
+    status: status.is_installed && status.is_renting ? 'OPEN' : 'CLOSED',
+    last_update: status.last_reported ? status.last_reported * 1000 : null,
+  }
+}
+
+/** Stations from a GBFS 2.x feed, by default the Vélo'v one. */
+export class GbfsSource implements StationSource {
+  private readonly baseUrl: string
+
+  constructor(baseUrl = LYON_GBFS_URL) {
+    this.baseUrl = baseUrl
+  }
+
+  private async feed<T>(name: string): Promise<T[]> {
+    const response = await fetch(`${this.baseUrl}/${name}.json`)
+    if (!response.ok) {
+      throw new Error(`Station request failed: HTTP ${response.status}`)
+    }
+    const feed = (await response.json()) as GbfsFeed<T>
+    return feed.data.stations
+  }
+
+  async fetchStations(): Promise<Station[]> {
+    const [information, statuses] = await Promise.all([
+      this.feed<GbfsStationInformation>('station_information'),
+      this.feed<GbfsStationStatus>('station_status'),
+    ])
+    const statusById = new Map(statuses.map((status) => [String(status.station_id), status]))
+    return information.flatMap((info) => {
+      const status = statusById.get(String(info.station_id))
+      // A station without a status cannot be shown: skip it.
+      return status ? [toStation(info, status)] : []
+    })
+  }
+}

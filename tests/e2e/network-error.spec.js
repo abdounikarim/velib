@@ -1,10 +1,11 @@
-import { test, expect, stations } from './support/fixtures.js'
+import { test, expect, stations, GBFS_URL, gbfsFeeds } from './support/fixtures.js'
 
 test.describe('Station data error', () => {
   test('explains the error and loads the stations again on demand', async ({ page }) => {
     let failing = true
-    await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
-      failing ? route.abort('internetdisconnected') : route.fulfill({ json: stations }),
+    const { station_status } = gbfsFeeds()
+    await page.route(`${GBFS_URL}/station_status.json`, (route) =>
+      failing ? route.abort('internetdisconnected') : route.fulfill({ json: station_status }),
     )
     await page.goto('/')
 
@@ -20,7 +21,7 @@ test.describe('Station data error', () => {
   })
 
   test('explains the error when the server answers with an error status', async ({ page }) => {
-    await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
+    await page.route(`${GBFS_URL}/station_status.json`, (route) =>
       route.fulfill({ status: 503, body: 'Service Unavailable' }),
     )
     await page.goto('/')
