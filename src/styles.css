@@ -1,3 +1,31 @@
-/* Materialize first, so that the app styles override it. */
-@import 'materialize-css/dist/css/materialize.min.css';
+/*
+ * Tailwind CSS (decision 0001), next to Materialize until step 66.
+ * No Tailwind preflight yet: it would reset Materialize's own base styles.
+ * Layers, lowest first: Materialize loses to Tailwind utilities, and the
+ * unlayered app styles of css/style.css win over both.
+ */
+@layer theme, base, materialize, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'materialize-css/dist/css/materialize.min.css' layer(materialize);
 @import '../css/style.css';
+
+@theme {
+  /* The app's breakpoints (those of its former Materialize grid). */
+  --breakpoint-md: 600px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+}
+
+@utility page-container {
+  margin-inline: auto;
+  width: 90%;
+  max-width: 1280px;
+  @variant md {
+    width: 85%;
+  }
+  @variant lg {
+    width: 70%;
+  }
+}

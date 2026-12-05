@@ -53,10 +53,28 @@ test.describe('Station panel', () => {
   })
 
   test('shrinks the map to make room for the panel', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    const fullWidth = (await page.locator('#map').boundingBox()).width
     await clickStation(page, OPEN)
+    await expect(page.locator('#infos')).toBeVisible()
 
-    await expect(page.locator('#map')).toHaveClass(/l8/)
-    await expect(page.locator('#map')).not.toHaveClass(/l12/)
+    const map = await page.locator('#map').boundingBox()
+    const infos = await page.locator('#infos').boundingBox()
+    expect(map.width).toBeLessThan(fullWidth * 0.8)
+    // Side by side: the panel starts where the map ends, on the same row.
+    expect(infos.x).toBeCloseTo(map.x + map.width, 0)
+    expect(infos.y).toBeCloseTo(map.y, 0)
+  })
+
+  test('puts the panel under the map on small screens', async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 800 })
+    await clickStation(page, OPEN)
+    await expect(page.locator('#infos')).toBeVisible()
+
+    const map = await page.locator('#map').boundingBox()
+    const infos = await page.locator('#infos').boundingBox()
+    expect(infos.y).toBeGreaterThanOrEqual(map.y + map.height - 1)
+    expect(infos.width).toBeCloseTo(map.width, 0)
   })
 
   test('replaces the panel when another station is clicked', async ({ page }) => {

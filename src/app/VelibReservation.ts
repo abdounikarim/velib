@@ -53,7 +53,7 @@ export const VelibReservation = {
   createBlock(marker: StationMarker) {
     this.removeBlock()
     const block =
-      '<div id="reservation" class="grid-example col s12 m6 l4 xl3 green accent-3"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
+      '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 green accent-3"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
       VelibInfo.escape(marker.name) +
       '</p></div>'
     $(block).insertAfter('#infos').hide().fadeIn(2000)
