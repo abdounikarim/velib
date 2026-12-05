@@ -8,17 +8,17 @@ export const VelibInfo = {
     let button
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
       button =
-        '<div id="blockReservation"><button class="waves-effect waves-light btn" id="btnreservation"><span class="span_btn">Réserver</span> <i class="material-icons">check_circle</i></button></div>'
+        '<div id="blockReservation"><button class="waves-effect waves-light btn" id="btnreservation"><span class="span_btn">Réserver</span> <i aria-hidden="true" class="material-icons">check_circle</i></button></div>'
       $('#infos').append(button)
       this.reservation(marker)
     } else if (marker.status == 'Ouverte' && marker.available_bikes == 0) {
       button =
-        '<div id="blockNoReservation"><button class="btn disabled" id="btnnoreservation"><span class="span_btn">Aucun vélo disponible</span> <i class="material-icons">directions_bike</i></button></div>'
+        '<div id="blockNoReservation"><button class="btn disabled" id="btnnoreservation"><span class="span_btn">Aucun vélo disponible</span> <i aria-hidden="true" class="material-icons">directions_bike</i></button></div>'
       $('#infos').append(button)
       this.noReservation()
     } else {
       button =
-        '<div id="blockClosed"><button class="btn disabled" id="btnclosed"><span class="span_btn">Fermée</span> <i class="material-icons">cancel</i></button></div>'
+        '<div id="blockClosed"><button class="btn disabled" id="btnclosed"><span class="span_btn">Fermée</span> <i aria-hidden="true" class="material-icons">cancel</i></button></div>'
       $('#infos').append(button)
       this.closed()
     }
@@ -79,7 +79,7 @@ export const VelibInfo = {
     this.canBook(marker)
     if (this.responsive() < 600) {
       const backToMap =
-        '<br><div id="backToMap"><button class="blue darken-1 waves-effect waves-light btn" id="btnback"><span class="span_btn">Retour à la carte</span> <i class="material-icons">map</i></button></div>'
+        '<br><div id="backToMap"><button class="blue darken-1 waves-effect waves-light btn" id="btnback"><span class="span_btn">Retour à la carte</span> <i aria-hidden="true" class="material-icons">map</i></button></div>'
       $('#infos').append(backToMap)
       this.move()
     }
