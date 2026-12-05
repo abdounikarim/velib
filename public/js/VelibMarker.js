@@ -8,7 +8,7 @@ var VelibMarker = {
         var station = marker.name;
         if(sessionStation == station)
         {
-            marker.icon = 'http://maps.google.com/mapfiles/ms/icons/ltblue-dot.png';
+            marker.icon = 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png';
             VelibMarker.animate(marker);
         }
     },
@@ -25,18 +25,18 @@ var VelibMarker = {
     icon: function (marker) {
         if(marker.status === 'OPEN' && marker.available_bikes > 0)
         {
-            this.image = 'http://maps.google.com/mapfiles/ms/icons/green-dot.png';
+            this.image = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png';
             this.bgcolor = 'green';
             return this.image;
         }
         else if(marker.status === 'OPEN' && marker.available_bikes == 0)
         {
-            this.image = 'http://maps.google.com/mapfiles/ms/icons/blue-dot.png';
+            this.image = 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png';
             this.bgcolor = 'blue';
             return this.image;
         }
         else{
-            this.image = 'http://maps.google.com/mapfiles/ms/icons/red-dot.png';
+            this.image = 'https://maps.google.com/mapfiles/ms/icons/red-dot.png';
             this.bgcolor = 'red';
             return this.image;
         }
@@ -73,7 +73,7 @@ var VelibMarker = {
         {
             if(sessionStation == VelibMarker.locations[i].name){
                 VelibMarker.locations[i].setAnimation(null);
-                VelibMarker.locations[i].icon = 'http://maps.google.com/mapfiles/ms/icons/green-dot.png';
+                VelibMarker.locations[i].icon = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png';
             }
         }
     }
