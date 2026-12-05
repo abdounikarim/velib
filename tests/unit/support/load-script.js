@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 /**
  * Loads one of the app scripts of src/app/ and returns the object it
@@ -6,6 +7,6 @@ import { readFileSync } from 'node:fs'
  * modules that the tests can import.
  */
 export function loadScript(file, globalName) {
-  const code = readFileSync(new URL(`../../../src/app/${file}`, import.meta.url), 'utf8')
+  const code = readFileSync(resolve(import.meta.dirname, '../../../src/app', file), 'utf8')
   return new Function('window', `${code}\nreturn ${globalName};`)({})
 }

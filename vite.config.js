@@ -27,5 +27,7 @@ export default defineConfig({
   test: {
     // Playwright runs the end-to-end tests in tests/e2e/.
     include: ['tests/unit/**/*.test.js'],
+    // A browser-like window and document for the app modules.
+    environment: 'happy-dom',
   },
 })

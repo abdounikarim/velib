@@ -1,4 +1,7 @@
-const VelibMarker = {
+import { VelibMarkerCluster } from './VelibMarkerCluster.js'
+import { VelibOpenData } from './VelibOpenData.js'
+
+export const VelibMarker = {
   locations: [],
   animate(marker) {
     marker.setAnimation(google.maps.Animation.BOUNCE)
@@ -75,5 +78,5 @@ const VelibMarker = {
   },
 }
 
-// Shared as a global until the app is split into ES modules.
+// Still used as a global by VelibReservation until the next step.
 window.VelibMarker = VelibMarker

@@ -25,7 +25,6 @@ export default [
         ...globals.jquery,
         ...appGlobals,
         google: 'readonly',
-        markerClusterer: 'readonly',
       },
     },
     rules: {

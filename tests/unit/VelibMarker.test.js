@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { loadScript } from './support/load-script.js'
-
-const VelibMarker = loadScript('VelibMarker.js', 'VelibMarker')
+import { VelibMarker } from '../../src/app/VelibMarker.js'
 
 describe('VelibMarker.icon', () => {
   it('shows a green icon when bikes are available', () => {
@@ -25,7 +23,7 @@ describe('VelibMarker.icon', () => {
 
 describe('VelibMarker.stop', () => {
   it('gives the reserved station its own icon back', () => {
-    globalThis.sessionStorage = { getItem: () => 'GARE PART-DIEU' }
+    sessionStorage.setItem('station', 'GARE PART-DIEU')
     const emptyStation = {
       name: 'GARE PART-DIEU',
       icon: 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png',
@@ -37,6 +35,6 @@ describe('VelibMarker.stop', () => {
     VelibMarker.stop()
 
     expect(emptyStation.icon).toBe('https://maps.google.com/mapfiles/ms/icons/blue-dot.png')
-    delete globalThis.sessionStorage
+    sessionStorage.clear()
   })
 })

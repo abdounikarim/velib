@@ -6,13 +6,13 @@ const VelibReservation = loadScript('VelibReservation.js', 'VelibReservation')
 describe('VelibReservation.countDown', () => {
   beforeEach(() => {
     vi.useFakeTimers()
-    globalThis.sessionStorage = { getItem: () => String(Date.now()) }
+    sessionStorage.setItem('date', String(Date.now()))
     globalThis.$ = () => ({ html: () => {} })
   })
 
   afterEach(() => {
     vi.useRealTimers()
-    delete globalThis.sessionStorage
+    sessionStorage.clear()
     delete globalThis.$
   })
 

@@ -1,6 +1,5 @@
 // Single entry point of the map page. Imports run in this order.
 import './vendor/materialize.js'
-import './marker-clusterer.js'
 import './app/VelibMap.js'
 import './app/VelibOpenData.js'
 import './app/VelibMarker.js'
