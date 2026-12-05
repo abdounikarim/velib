@@ -3,7 +3,7 @@ import { VelibMap } from './VelibMap.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import { state } from './state.ts'
 import { stationColor } from './station.ts'
-import type { StationMarker } from './types.ts'
+import type { Station, StationMarker } from './types.ts'
 
 export const VelibMarker = {
   locations: [] as StationMarker[],
@@ -45,6 +45,22 @@ export const VelibMarker = {
       VelibMarker.locations.push(marker)
     })
     VelibMap.provider.cluster(VelibMarker.locations.map((marker) => marker.pin))
+  },
+  /** Shows fresh station data on the existing markers. */
+  update(stations: Station[]) {
+    const byNumber = new Map(stations.map((s) => [s.number, s]))
+    for (const marker of VelibMarker.locations) {
+      const s = byNumber.get(marker.number)
+      if (!s) continue
+      marker.address = s.address
+      marker.available_bike_stands = s.available_bike_stands
+      marker.available_bikes = s.available_bikes
+      marker.bike_stands = s.bike_stands
+      marker.bonus = s.bonus
+      marker.status = s.status
+      marker.bgcolor = stationColor(s)
+      VelibMarker.setReserved(marker, state.isReserved(marker.name))
+    }
   },
   stop() {
     // The station of the previous reservation, if any, looks normal again.
