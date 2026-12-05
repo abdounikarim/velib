@@ -90,8 +90,12 @@ var VelibCanvas = {
     VelibCanvas.ctx = VelibCanvas.canvas.getContext('2d')
     VelibCanvas.height = VelibCanvas.canvas.height
     VelibCanvas.width = VelibCanvas.canvas.width
-    ;(VelibCanvas.currX, VelibCanvas.currY, VelibCanvas.prevX, (VelibCanvas.prevY = 0))
-    ;(VelibCanvas.flag, (VelibCanvas.dot_flag = false))
+    VelibCanvas.currX = 0
+    VelibCanvas.currY = 0
+    VelibCanvas.prevX = 0
+    VelibCanvas.prevY = 0
+    VelibCanvas.flag = false
+    VelibCanvas.dot_flag = false
   },
   launch: function (action, e) {
     var eX, eY
