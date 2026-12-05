@@ -22,3 +22,21 @@ describe('VelibMarker.icon', () => {
     expect(VelibMarker.bgcolor).toBe('red')
   })
 })
+
+describe('VelibMarker.stop', () => {
+  it('gives the reserved station its own icon back', () => {
+    globalThis.sessionStorage = { getItem: () => 'GARE PART-DIEU' }
+    const emptyStation = {
+      name: 'GARE PART-DIEU',
+      icon: 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png',
+      defaultIcon: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+      setAnimation: () => {},
+    }
+    VelibMarker.locations = [emptyStation]
+
+    VelibMarker.stop()
+
+    expect(emptyStation.icon).toBe('https://maps.google.com/mapfiles/ms/icons/blue-dot.png')
+    delete globalThis.sessionStorage
+  })
+})
