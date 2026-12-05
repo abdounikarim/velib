@@ -56,10 +56,10 @@ var VelibInfo = {
         '">' +
         '<h3>Informations de station</h3>' +
         '<p>Nom de la station : <span class="infos_span">' +
-        marker.name +
+        VelibInfo.escape(marker.name) +
         '</span></p>' +
         '<p>Adresse de la station : <span class="infos_span">' +
-        marker.address +
+        VelibInfo.escape(marker.address) +
         '</span></p>' +
         '<p>Vélos disponibles : <span id="available_bike" class="infos_span">' +
         marker.available_bikes +
@@ -89,6 +89,10 @@ var VelibInfo = {
   },
   destroyBlock: function () {
     $('#infos').remove()
+  },
+  // Station names and addresses come from the API: never insert them as HTML.
+  escape: function (text) {
+    return $('<div>').text(text).html()
   },
   move: function () {
     $('#btnback').click(function () {

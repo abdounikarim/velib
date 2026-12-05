@@ -32,7 +32,7 @@ var VelibReservation = {
       if (min >= 0 && sec >= 0) {
         $('#isReservation').html(
           '1 réservation à la station : ' +
-            sessionStorage.getItem('station') +
+            VelibInfo.escape(sessionStorage.getItem('station')) +
             ' pendant ' +
             min +
             ' minutes et ' +
@@ -49,7 +49,7 @@ var VelibReservation = {
     this.removeBlock()
     var block =
       '<div id="reservation" class="grid-example col s12 m6 l4 xl3 green accent-3"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
-      marker.name +
+      VelibInfo.escape(marker.name) +
       '</p></div>'
     $(block).insertAfter('#infos').hide().fadeIn(2000)
     if (VelibInfo.responsive() < 600) {
