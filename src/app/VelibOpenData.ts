@@ -1,5 +1,5 @@
 import { VelibMarker } from './VelibMarker.ts'
-import type { Station } from './types.ts'
+import { state } from './state.ts'
 
 export const VelibOpenData = {
   url() {
@@ -8,7 +8,6 @@ export const VelibOpenData = {
       window.VELIB_CONFIG.jcdecauxApiKey
     )
   },
-  locations: [] as Station[],
   async getData() {
     $('#dataError').prop('hidden', true)
     try {
@@ -16,7 +15,7 @@ export const VelibOpenData = {
       if (!response.ok) {
         throw new Error(`Station request failed: HTTP ${response.status}`)
       }
-      VelibOpenData.locations = await response.json()
+      state.stations = await response.json()
     } catch (error) {
       console.error(error)
       $('#dataError').prop('hidden', false)
