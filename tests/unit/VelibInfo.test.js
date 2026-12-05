@@ -20,8 +20,12 @@ describe('VelibInfo.checkStatus', () => {
 })
 
 describe('VelibInfo.checkBonus', () => {
-  it('shows "Oui" for the "True" string', () => {
-    expect(VelibInfo.checkBonus({ bonus: 'True' })).toBe('Oui')
+  it('shows "Oui" when the API says the station is a bonus station', () => {
+    expect(VelibInfo.checkBonus({ bonus: true })).toBe('Oui')
+  })
+
+  it('keeps "Oui" when the bonus was already translated', () => {
+    expect(VelibInfo.checkBonus({ bonus: 'Oui' })).toBe('Oui')
   })
 
   it('shows "Non" when there is no bonus', () => {
