@@ -53,6 +53,21 @@ test.describe('Reservation', () => {
     expect(await canvasIsDrawnAt(page, 140, 100)).toBe(false)
   })
 
+  test('refuses to confirm without a signature', async ({ page }) => {
+    await openReservation(page)
+    const messages = []
+    page.on('dialog', (dialog) => {
+      messages.push(dialog.message())
+      dialog.accept()
+    })
+
+    await page.locator('#valider').click()
+
+    await expect.poll(() => messages).toEqual(['Veuillez signer avant de valider la réservation'])
+    await expect(page.locator('#isReservation')).toHaveText('Aucune réservation en cours')
+    await expect(page.locator('#reservation')).toBeVisible()
+  })
+
   test('confirms the reservation and starts a 20-minute countdown', async ({ page }) => {
     await openReservation(page)
     await signWithMouse(page)
