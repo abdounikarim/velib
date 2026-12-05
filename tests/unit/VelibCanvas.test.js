@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { VelibCanvas } from '../../src/app/VelibCanvas.js'
+import { VelibCanvas } from '../../src/app/VelibCanvas.ts'
 
 describe('VelibCanvas.initCanvas', () => {
   it('resets every coordinate and flag of the previous signature', () => {

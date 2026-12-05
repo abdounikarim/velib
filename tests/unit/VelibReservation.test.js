@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
-import { VelibReservation } from '../../src/app/VelibReservation.js'
+import { VelibReservation } from '../../src/app/VelibReservation.ts'
 
 describe('VelibReservation.countDown', () => {
   beforeEach(() => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { VelibInfo } from '../../src/app/VelibInfo.js'
+import { VelibInfo } from '../../src/app/VelibInfo.ts'
 
 describe('VelibInfo.checkStatus', () => {
   it('translates an open station to "Ouverte"', () => {
