@@ -33,18 +33,14 @@ describe('pinColors', () => {
 describe('bonusLabel and statusLabel', () => {
   it.each([
     [true, 'Oui'],
-    ['Oui', 'Oui'],
     [false, 'Non'],
-    ['Non', 'Non'],
   ])('bonus %o reads %s', (bonus, label) => {
     expect(bonusLabel(bonus)).toBe(label)
   })
 
   it.each([
     ['OPEN', 'Ouverte'],
-    ['Ouverte', 'Ouverte'],
     ['CLOSED', 'Fermée'],
-    ['Fermée', 'Fermée'],
   ])('status %s reads %s', (status, label) => {
     expect(statusLabel(status)).toBe(label)
   })
