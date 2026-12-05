@@ -191,6 +191,9 @@ importers:
       jquery:
         specifier: ^3.8.0
         version: 3.8.0
+      materialize-css:
+        specifier: 0.100.1
+        version: 0.100.1
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -615,6 +618,10 @@ packages:
     resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
+  hammerjs@2.0.10:
+    resolution: {integrity: sha512-DiE7YOin4llGUKAENkcX6k3fPlTaTocH7kw3bclnavUxQ6z+wRsbf0Dl7EyPi/WluWqVkb6Wn6Lj02gwOJ/TJQ==}
+    engines: {node: '>=0.8.0'}
+
   hashery@1.5.1:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
@@ -748,6 +755,9 @@ packages:
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+
+  materialize-css@0.100.1:
+    resolution: {integrity: sha512-FMAC4R+DRA78ADNyDtfl7qcsT3y9fgVEWWNY9dq6keIVRxmwGFly7ZwNpXMJzf0qkqipEhLcx1rAIyj+hUJVKg==}
 
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
@@ -1323,6 +1333,8 @@ snapshots:
 
   globals@17.15.0: {}
 
+  hammerjs@2.0.10: {}
+
   hashery@1.5.1:
     dependencies:
       hookified: 1.15.1
@@ -1424,6 +1436,11 @@ snapshots:
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  materialize-css@0.100.1:
+    dependencies:
+      hammerjs: 2.0.10
+      jquery: 3.8.0
 
   minimatch@11.0.10:
     dependencies:
