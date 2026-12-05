@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build-and-unit-tests:
-    name: Build and unit tests
+    name: Checks, build and unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,6 +27,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
       - run: pnpm build
       - run: pnpm test:unit
 
