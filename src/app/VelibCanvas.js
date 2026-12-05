@@ -27,58 +27,19 @@ var VelibCanvas = {
     VelibCanvas.ctx.closePath()
   },
   events: function () {
-    if (this.responsive() <= 768) {
-      VelibCanvas.canvas.addEventListener(
-        'touchmove',
-        function (e) {
-          VelibCanvas.launch('move', e)
-        },
-        false,
-      )
-      VelibCanvas.canvas.addEventListener(
-        'touchstart',
-        function (e) {
-          VelibCanvas.launch('down', e)
-        },
-        false,
-      )
-      VelibCanvas.canvas.addEventListener(
-        'touchend',
-        function (e) {
-          VelibCanvas.launch('up', e)
-        },
-        false,
-      )
-    } else {
-      VelibCanvas.canvas.addEventListener(
-        'mousemove',
-        function (e) {
-          VelibCanvas.launch('move', e)
-        },
-        false,
-      )
-      VelibCanvas.canvas.addEventListener(
-        'mousedown',
-        function (e) {
-          VelibCanvas.launch('down', e)
-        },
-        false,
-      )
-      VelibCanvas.canvas.addEventListener(
-        'mouseup',
-        function (e) {
-          VelibCanvas.launch('up', e)
-        },
-        false,
-      )
-      VelibCanvas.canvas.addEventListener(
-        'mouseout',
-        function (e) {
-          VelibCanvas.launch('out', e)
-        },
-        false,
-      )
+    // Pointer Events cover the mouse, fingers and pens alike.
+    var actions = {
+      pointerdown: 'down',
+      pointermove: 'move',
+      pointerup: 'up',
+      pointercancel: 'up',
+      pointerleave: 'out',
     }
+    Object.keys(actions).forEach(function (type) {
+      VelibCanvas.canvas.addEventListener(type, function (e) {
+        VelibCanvas.launch(actions[type], e)
+      })
+    })
   },
   init: function () {
     VelibCanvas.initCanvas()
@@ -98,15 +59,11 @@ var VelibCanvas = {
     VelibCanvas.dot_flag = false
   },
   launch: function (action, e) {
-    var eX, eY
-    if (this.responsive() <= 768) {
-      e.preventDefault()
-      eX = e.changedTouches[0].pageX - VelibCanvas.canvas.offsetLeft
-      eY = e.changedTouches[0].pageY - VelibCanvas.canvas.offsetTop
-    } else {
-      eX = e.pageX - VelibCanvas.canvas.offsetLeft
-      eY = e.pageY - VelibCanvas.canvas.offsetTop
-    }
+    e.preventDefault()
+    // The canvas is drawn at a different size than its pixel size.
+    var rect = VelibCanvas.canvas.getBoundingClientRect()
+    var eX = ((e.clientX - rect.left) * VelibCanvas.canvas.width) / rect.width
+    var eY = ((e.clientY - rect.top) * VelibCanvas.canvas.height) / rect.height
     if (action == 'down') {
       VelibCanvas.prevX = VelibCanvas.currX
       VelibCanvas.prevY = VelibCanvas.currY
