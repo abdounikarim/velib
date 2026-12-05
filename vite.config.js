@@ -11,4 +11,8 @@ export default defineConfig({
       },
     },
   },
+  test: {
+    // Playwright runs the end-to-end tests in tests/e2e/.
+    include: ['tests/unit/**/*.test.js'],
+  },
 })
