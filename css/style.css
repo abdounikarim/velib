@@ -94,6 +94,8 @@ nav i.material-icons {
 #canvas {
   width: 290px;
   height: 250px;
+  /* Drawing with a finger must not scroll the page. */
+  touch-action: none;
   background-color: rgb(189, 189, 189);
   margin: 20px 0;
 }
