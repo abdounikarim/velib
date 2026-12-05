@@ -56,16 +56,6 @@ nav i.material-icons {
   font-weight: bold;
   font-style: italic;
 }
-.span_btn {
-  position: relative;
-  bottom: 4px;
-  right: 4px;
-  font-style: inherit;
-}
-#infos .material-icons {
-  position: relative;
-  left: 6px;
-}
 #blockReservation,
 #blockNoReservation,
 #blockClosed,

@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="images/bike.png" />
   </head>
   <body>
-    <nav class="light-blue lighten-1" role="navigation">
+    <nav class="bg-brand" role="navigation">
       <div class="nav-wrapper page-container">
         <a id="logo-container" href="index.html" class="brand-logo"
           ><i aria-hidden="true" class="material-icons logoBike">directions_bike</i> Velib</a
@@ -133,11 +133,11 @@
     <div id="mapRow" class="mb-5 grid grid-cols-12">
       <div id="dataLoading" class="col-span-12 px-3 text-center" role="status" hidden>
         <p>Chargement des stations…</p>
-        <div class="progress"><div class="indeterminate"></div></div>
+        <progress class="w-full" aria-label="Chargement des stations"></progress>
       </div>
       <div
         id="dataStale"
-        class="card-panel amber lighten-4 col-span-12 text-center"
+        class="col-span-12 mx-3 my-2 rounded-sm bg-amber-100 p-6 text-center shadow"
         role="status"
         hidden
       >
@@ -148,20 +148,20 @@
       </div>
       <div
         id="dataError"
-        class="card-panel red lighten-4 col-span-12 text-center"
+        class="col-span-12 mx-3 my-2 rounded-sm bg-red-100 p-6 text-center shadow"
         role="alert"
         hidden
       >
         <p>Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.</p>
-        <button id="retryData" class="btn red darken-2" type="button">Réessayer</button>
+        <button id="retryData" class="button button-danger" type="button">Réessayer</button>
       </div>
       <div id="map" class="col-span-12"></div>
     </div>
     <br />
-    <footer class="page-footer light-blue accent-3 text-center">
+    <footer class="page-footer bg-brand-strong text-center">
       <div class="page-container">
         <div class="mb-5">
-          <p id="isReservation" class="white-text">Aucune réservation en cours</p>
+          <p id="isReservation" class="text-white">Aucune réservation en cours</p>
         </div>
       </div>
       <div class="footer-copyright">
@@ -184,7 +184,7 @@
     <dialog id="notice" aria-labelledby="noticeMessage">
       <p id="noticeMessage"></p>
       <form method="dialog">
-        <button class="btn light-blue accent-3" type="submit" autofocus>OK</button>
+        <button class="button" type="submit" autofocus>OK</button>
       </form>
     </dialog>
 

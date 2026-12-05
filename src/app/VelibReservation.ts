@@ -16,9 +16,9 @@ export const VelibReservation = {
     if (state.isReserved(marker.name)) {
       $('#btnreservation')
         .html(
-          '<span class="span_btn">Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>',
+          '<span>Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>',
         )
-        .addClass('disabled')
+        .attr('aria-disabled', 'true')
         // Replaces the handler that opens a reservation, without stacking.
         .off('click')
         .on('click', () => {
@@ -53,7 +53,7 @@ export const VelibReservation = {
   createBlock(marker: StationMarker) {
     this.removeBlock()
     const block =
-      '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 green accent-3"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
+      '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 bg-station-green"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
       VelibInfo.escape(marker.name) +
       '</p></div>'
     $(block).insertAfter('#infos').hide().fadeIn(2000)
