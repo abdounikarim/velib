@@ -31,7 +31,6 @@ export default defineConfig({
     env: {
       VITE_GOOGLE_MAPS_API_KEY: 'test-google-maps-key',
       VITE_GOOGLE_MAPS_MAP_ID: 'test-map-id',
-      VITE_JCDECAUX_API_KEY: 'test-jcdecaux-key',
     },
   },
 })
