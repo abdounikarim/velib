@@ -1,6 +1,16 @@
-import { VelibReservation } from './VelibReservation.js'
+import { VelibReservation } from './VelibReservation.ts'
 
 export const VelibCanvas = {
+  canvas: null,
+  ctx: null,
+  width: 0,
+  height: 0,
+  currX: 0,
+  currY: 0,
+  prevX: 0,
+  prevY: 0,
+  flag: false,
+  dot_flag: false,
   clearCanvas() {
     $('#deleteCanvas').click(() => {
       VelibCanvas.ctx.clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)

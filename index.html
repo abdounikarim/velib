@@ -110,8 +110,8 @@
       // Filled in by Vite from the environment, see .env.example.
       window.VELIB_CONFIG = { jcdecauxApiKey: '%VITE_JCDECAUX_API_KEY%' }
     </script>
-    <script type="module" src="/src/main.js"></script>
-    <!-- Deferred, so it runs after src/main.js, which defines its callback VelibMap.initMap. -->
+    <script type="module" src="/src/main.ts"></script>
+    <!-- Deferred, so it runs after src/main.ts, which defines its callback VelibMap.initMap. -->
     <script
       defer
       src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&callback=VelibMap.initMap"

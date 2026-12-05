@@ -3,6 +3,7 @@ export const VelibMap = {
   lat: 45.7621258,
   lng: 4.8576067,
   locations: [],
+  map: null,
   initMap() {
     VelibMap.map = new google.maps.Map(document.getElementById('map'), {
       zoom: VelibMap.zoom,

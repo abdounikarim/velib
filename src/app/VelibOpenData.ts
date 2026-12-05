@@ -1,4 +1,4 @@
-import { VelibMarker } from './VelibMarker.js'
+import { VelibMarker } from './VelibMarker.ts'
 
 export const VelibOpenData = {
   url() {
@@ -21,6 +21,6 @@ export const VelibOpenData = {
       $('#dataError').prop('hidden', false)
       return
     }
-    VelibMarker.initMarkers(VelibOpenData.locations)
+    VelibMarker.initMarkers()
   },
 }

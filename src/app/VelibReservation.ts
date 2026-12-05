@@ -1,6 +1,6 @@
-import { VelibCanvas } from './VelibCanvas.js'
-import { VelibInfo } from './VelibInfo.js'
-import { VelibMarker } from './VelibMarker.js'
+import { VelibCanvas } from './VelibCanvas.ts'
+import { VelibInfo } from './VelibInfo.ts'
+import { VelibMarker } from './VelibMarker.ts'
 
 export const VelibReservation = {
   checkSession() {
@@ -83,7 +83,7 @@ export const VelibReservation = {
     if (sessionStorage.getItem('station') == marker.name) {
       const left = Math.max(marker.available_bikes - 1, 0)
       $('#available_bike').text(left)
-      sessionStorage.setItem('bikes', left)
+      sessionStorage.setItem('bikes', String(left))
     }
   },
   removeBlock() {

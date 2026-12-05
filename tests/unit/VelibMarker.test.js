@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { VelibMarker } from '../../src/app/VelibMarker.js'
+import { VelibMarker } from '../../src/app/VelibMarker.ts'
 
 describe('VelibMarker.icon', () => {
   it('shows a green icon when bikes are available', () => {
