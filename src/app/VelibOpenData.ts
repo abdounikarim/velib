@@ -1,4 +1,5 @@
 import { byId } from './dom.ts'
+import { t } from './i18n/index.ts'
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
 import { StationList } from './station-list.ts'
@@ -41,15 +42,18 @@ export const VelibOpenData = {
       if (!document.hidden) VelibOpenData.refresh()
     }, REFRESH_INTERVAL_MS)
   },
+  /** Says since when the data on screen dates. */
+  showStale() {
+    const time = VelibOpenData.lastUpdate === null ? '' : timeLabel(VelibOpenData.lastUpdate)
+    byId('dataStaleText').textContent = t('data.stale', { time })
+  },
   /** Updates the markers with fresh data, or says that the data is out of date. */
   async refresh() {
     try {
       state.stations = await VelibOpenData.source.fetchStations()
     } catch (error) {
       console.error(error)
-      if (VelibOpenData.lastUpdate !== null) {
-        byId('dataStaleTime').textContent = timeLabel(VelibOpenData.lastUpdate)
-      }
+      VelibOpenData.showStale()
       byId('dataStale').hidden = false
       return
     }

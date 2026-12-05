@@ -1,4 +1,5 @@
 import { byId, html, scrollToElement } from './dom.ts'
+import { t } from './i18n/index.ts'
 import { stationView } from './station-list.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import type { StationMarker } from './types.ts'
@@ -25,9 +26,15 @@ export const VelibCanvas = {
     const block =
       '<div id="divCanvas">' +
       '<canvas id="canvas" height="290" width="300"></canvas>' +
-      '<div id="blockSubmit"><button class="button" id="valider"><span>Valider la réservation</span> <i aria-hidden="true" class="material-icons">check_circle</i></button></div><br>' +
-      '<div id="blockCancel"><button id="deleteCanvas" class="button button-danger"><span>Effacer la signature</span> <i aria-hidden="true" class="material-icons">cancel</i></button></div><br>' +
-      '<div id="backToMap2"><button class="button button-secondary" id="btnback2"><span>Retour à la carte</span> <i aria-hidden="true" class="material-icons">map</i></button></div>' +
+      '<div id="blockSubmit"><button class="button" id="valider"><span>' +
+      t('button.confirm') +
+      '</span> <i aria-hidden="true" class="material-icons">check_circle</i></button></div><br>' +
+      '<div id="blockCancel"><button id="deleteCanvas" class="button button-danger"><span>' +
+      t('button.clear') +
+      '</span> <i aria-hidden="true" class="material-icons">cancel</i></button></div><br>' +
+      '<div id="backToMap2"><button class="button button-secondary" id="btnback2"><span>' +
+      t('button.back') +
+      '</span> <i aria-hidden="true" class="material-icons">map</i></button></div>' +
       '</div>'
     byId('reservation').append(html(block))
     this.move()
