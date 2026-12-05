@@ -1,3 +1,4 @@
+import { showNotice } from './notice.ts'
 import { VelibCanvas } from './VelibCanvas.ts'
 import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarker } from './VelibMarker.ts'
@@ -21,7 +22,7 @@ export const VelibReservation = {
         // Replaces the handler that opens a reservation, without stacking.
         .off('click')
         .on('click', () => {
-          alert('Vous avez déjà réservé un vélo dans cette station')
+          showNotice('Vous avez déjà réservé un vélo dans cette station')
           $('#reservation').remove()
         })
     }
@@ -90,7 +91,7 @@ export const VelibReservation = {
   validate(marker: StationMarker) {
     $('#valider').click(() => {
       if (!VelibCanvas.hasSignature()) {
-        alert('Veuillez signer avant de valider la réservation')
+        showNotice('Veuillez signer avant de valider la réservation')
         return
       }
       VelibMarker.stop()
