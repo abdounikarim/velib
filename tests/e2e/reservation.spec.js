@@ -18,7 +18,7 @@ test.describe('Reservation', () => {
     await openReservation(page)
 
     await expect(page.locator('#reservation')).toContainText(
-      `Réserver un vélo à la station : ${STATION}`
+      `Réserver un vélo à la station : ${STATION}`,
     )
     await expect(page.locator('#canvas')).toBeVisible()
     await expect(page.locator('#valider')).toHaveText(/Valider la réservation/)
@@ -44,7 +44,7 @@ test.describe('Reservation', () => {
     await page.locator('#valider').click()
 
     await expect(page.locator('#isReservation')).toHaveText(
-      new RegExp(`^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes$`)
+      new RegExp(`^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes$`),
     )
     const storage = await page.evaluate(() => ({ ...sessionStorage }))
     expect(storage.station).toBe(STATION)
@@ -59,7 +59,7 @@ test.describe('Reservation', () => {
     await expect(page.locator('#available_bike')).toHaveText('4')
     const animation = await page.evaluate(
       (name) => window.__markers.find((marker) => marker.name === name).animation,
-      STATION
+      STATION,
     )
     expect(animation).toBe(1)
   })
@@ -81,7 +81,6 @@ test.describe('Reservation', () => {
     await expect(page.locator('#btnreservation')).toHaveText(/Réservation en cours/)
     await expect(page.locator('#btnreservation')).toHaveClass(/disabled/)
   })
-
 })
 
 test.describe('Reservation expiry', () => {

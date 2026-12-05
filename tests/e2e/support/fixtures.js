@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { test as base, expect } from '@playwright/test'
 
 export const stations = JSON.parse(
-  readFileSync(new URL('./stations.json', import.meta.url), 'utf8')
+  readFileSync(new URL('./stations.json', import.meta.url), 'utf8'),
 )
 
 /**
@@ -78,7 +78,7 @@ export const test = base.extend({
       })
     })
     await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
-      route.fulfill({ json: stations })
+      route.fulfill({ json: stations }),
     )
     await use(page)
   },
@@ -88,7 +88,7 @@ export const test = base.extend({
 export async function clickStation(page, name) {
   await page.waitForFunction(
     (stationName) => (window.__markers || []).some((marker) => marker.name === stationName),
-    name
+    name,
   )
   await page.evaluate((stationName) => {
     window.__markers.find((marker) => marker.name === stationName).listeners.click()
