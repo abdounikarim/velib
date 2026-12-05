@@ -1,0 +1,44 @@
+[
+  {
+    "number": 10001,
+    "contract_name": "Lyon",
+    "name": "10001 - PLACE BELLECOUR",
+    "address": "Place Bellecour",
+    "position": { "lat": 45.7578, "lng": 4.832 },
+    "banking": true,
+    "bonus": false,
+    "bike_stands": 20,
+    "available_bike_stands": 15,
+    "available_bikes": 5,
+    "status": "OPEN",
+    "last_update": 1764921600000
+  },
+  {
+    "number": 10002,
+    "contract_name": "Lyon",
+    "name": "10002 - GARE PART-DIEU",
+    "address": "Boulevard Vivier Merle",
+    "position": { "lat": 45.7606, "lng": 4.8593 },
+    "banking": true,
+    "bonus": false,
+    "bike_stands": 30,
+    "available_bike_stands": 30,
+    "available_bikes": 0,
+    "status": "OPEN",
+    "last_update": 1764921600000
+  },
+  {
+    "number": 10003,
+    "contract_name": "Lyon",
+    "name": "10003 - HOTEL DE VILLE",
+    "address": "Place des Terreaux",
+    "position": { "lat": 45.7673, "lng": 4.8336 },
+    "banking": false,
+    "bonus": false,
+    "bike_stands": 16,
+    "available_bike_stands": 0,
+    "available_bikes": 0,
+    "status": "CLOSED",
+    "last_update": 1764921600000
+  }
+]
