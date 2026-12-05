@@ -74,11 +74,11 @@ var VelibReservation = {
     )
   },
   removeBike: function (marker) {
-    var station = sessionStorage.getItem('station')
-    var bikes = $('#available_bike').text()
-    var left = bikes - 1
-    if (station == marker.name) {
-      $('#available_bike').html(left)
+    // Computed from the station data, not from the number on screen, so
+    // that showing the panel again never takes off another bike.
+    if (sessionStorage.getItem('station') == marker.name) {
+      var left = Math.max(marker.available_bikes - 1, 0)
+      $('#available_bike').text(left)
       sessionStorage.setItem('bikes', left)
     }
   },
