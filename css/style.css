@@ -26,7 +26,7 @@ nav i.material-icons {
 }
 
 .block_infos_slider {
-  background-color: #29b6f6;
+  background-color: var(--color-brand);
   padding: 20px 0;
   width: 100%;
   height: 100vh;
@@ -47,11 +47,12 @@ nav i.material-icons {
 #map {
   height: 400px;
 }
+/* Dark text: white is not readable enough on the light station colors. */
 #infos,
 #reservation h4,
 #reservation p {
   padding: 10px 20px;
-  color: white;
+  color: #1b1b1b;
 }
 #infos .infos_span {
   font-weight: bold;
@@ -361,4 +362,36 @@ nav ul a {
 }
 .language-select option {
   color: black;
+}
+
+/* Skip link: hidden until it gets the keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: white;
+  color: #01579b;
+}
+.skip-link:focus {
+  top: 8px;
+}
+#main:focus {
+  outline: none;
+}
+
+/* Typed signature, the alternative to drawing. */
+.signature-typed {
+  text-align: center;
+}
+.signature-typed input {
+  display: block;
+  width: 290px;
+  margin: 4px auto 0;
+  padding: 6px 8px;
+  border: 1px solid #424242;
+  border-radius: 2px;
+  background: white;
+  color: #1b1b1b;
 }
