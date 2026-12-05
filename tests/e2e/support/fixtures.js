@@ -9,9 +9,8 @@ export const stations = JSON.parse(
  * Fake Google Maps API, installed before any page script runs. It records
  * every marker in window.__markers so tests can trigger marker clicks.
  *
- * The app creates markers as soon as the JCDecaux response arrives, which
- * fails if the Maps script has not loaded yet (known race condition, B18).
- * Defining google.maps up front keeps the tests deterministic.
+ * It is defined before the page scripts run, then the stand-in Maps script
+ * below makes it available through google.maps.importLibrary.
  */
 function installFakeGoogleMaps() {
   window.__markers = []
@@ -53,12 +52,15 @@ function installFakeGoogleMaps() {
 }
 
 /**
- * Stand-in for the Maps script: like the real API, it calls the callback
- * given in the script URL. The script is deferred, so this happens before
- * the page's DOMContentLoaded event.
+ * Stand-in for the Maps script loaded by @googlemaps/js-api-loader: like the
+ * real one, it installs google.maps.importLibrary, then calls the callback
+ * given in the script URL.
  */
 function mapsScript(callback) {
-  return `${callback}();`
+  return `
+    google.maps.importLibrary = async () => google.maps;
+    ${callback}();
+  `
 }
 
 export const test = base.extend({
