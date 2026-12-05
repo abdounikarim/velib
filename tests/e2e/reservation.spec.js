@@ -126,3 +126,39 @@ test.describe('Reservation expiry', () => {
     await expect(page.locator('#isReservation')).toHaveText('Réservation expirée')
   })
 })
+
+test.describe('Reservation block', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+  })
+
+  test('keeps the block of another station opened right after a confirmation', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    await clickStation(page, '10004 - OPERA')
+    await page.locator('#btnreservation').click()
+    await page.waitForTimeout(1500)
+
+    await expect(page.locator('#reservation')).toContainText('10004 - OPERA')
+  })
+
+  test('warns once per click on a station already reserved', async ({ page }) => {
+    const messages = []
+    page.on('dialog', (dialog) => {
+      messages.push(dialog.message())
+      dialog.accept()
+    })
+    await openReservation(page)
+    await signWithMouse(page)
+    // A second click while the block fades out.
+    await page.locator('#valider').click()
+    await page.locator('#valider').dispatchEvent('click')
+
+    await page.locator('#btnreservation').dispatchEvent('click')
+
+    await expect.poll(() => messages).toEqual(['Vous avez déjà réservé un vélo dans cette station'])
+    await expect(page.locator('#reservation')).toHaveCount(0)
+  })
+})
