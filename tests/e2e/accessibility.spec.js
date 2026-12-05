@@ -41,5 +41,5 @@ test('names the mobile menu button', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 })
   await page.goto('/')
 
-  await expect(page.getByRole('link', { name: 'Menu' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible()
 })
