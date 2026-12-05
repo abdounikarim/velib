@@ -1,5 +1,5 @@
 var VelibOpenData = {
-    url:'https://api.jcdecaux.com/vls/v1/stations?contract=Lyon&apiKey=YOUR_JCDECAUX_API_KEY',
+    url:'https://api.jcdecaux.com/vls/v1/stations?contract=Lyon&apiKey=' + window.VELIB_CONFIG.jcdecauxApiKey,
     locations: [],
     getData: function() {
         $.getJSON(VelibOpenData.url, function (data) {

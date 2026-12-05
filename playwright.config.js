@@ -27,5 +27,10 @@ export default defineConfig({
     command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
+    // Fake keys: every third-party service is stubbed in the tests.
+    env: {
+      VITE_GOOGLE_MAPS_API_KEY: 'test-google-maps-key',
+      VITE_JCDECAUX_API_KEY: 'test-jcdecaux-key',
+    },
   },
 })

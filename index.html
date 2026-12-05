@@ -95,9 +95,13 @@
 <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js">
 </script>
 
-<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=VelibMap.initMap">
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&callback=VelibMap.initMap">
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.1/js/materialize.min.js"></script>
+<script>
+  // Filled in by Vite from the environment, see .env.example.
+  window.VELIB_CONFIG = { jcdecauxApiKey: '%VITE_JCDECAUX_API_KEY%' };
+</script>
 <script src="/js/VelibMap.js"></script>
 <script src="/js/VelibOpenData.js"></script>
 <script src="/js/VelibMarker.js"></script>
