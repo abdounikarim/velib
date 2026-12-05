@@ -161,4 +161,15 @@ test.describe('Reservation block', () => {
     await expect.poll(() => messages).toEqual(['Vous avez déjà réservé un vélo dans cette station'])
     await expect(page.locator('#reservation')).toHaveCount(0)
   })
+
+  test('takes off a single bike, however often the reservation is confirmed', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+    await page.locator('#valider').dispatchEvent('click')
+
+    await expect(page.locator('#available_bike')).toHaveText('4')
+    await clickStation(page, STATION)
+    await expect(page.locator('#available_bike')).toHaveText('4')
+  })
 })
