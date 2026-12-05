@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect } from 'vitest'
-import { language, setLanguage, t, translatePage } from '../../src/app/i18n/index.ts'
+import { initLanguage, language, setLanguage, t, translatePage } from '../../src/app/i18n/index.ts'
 import { de } from '../../src/app/i18n/de.ts'
 import { en } from '../../src/app/i18n/en.ts'
 import { es } from '../../src/app/i18n/es.ts'
@@ -86,5 +86,22 @@ describe('setLanguage', () => {
     document.body.innerHTML = '<p>Velib</p>'
     translatePage()
     expect(document.querySelector('p').textContent).toBe('Velib')
+  })
+})
+
+describe('initLanguage', () => {
+  it('lists each language with its flag and its own name', () => {
+    const select = document.createElement('select')
+
+    initLanguage(select)
+
+    const options = [...select.options].map((option) => [option.value, option.text, option.lang])
+    expect(options).toEqual([
+      ['fr', '🇫🇷 Français', 'fr'],
+      ['en', '🇬🇧 English', 'en'],
+      ['es', '🇪🇸 Español', 'es'],
+      ['nl', '🇳🇱 Nederlands', 'nl'],
+      ['de', '🇩🇪 Deutsch', 'de'],
+    ])
   })
 })

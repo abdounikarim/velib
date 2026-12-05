@@ -16,6 +16,15 @@ export const LANGUAGES = {
 } as const
 export type Language = keyof typeof LANGUAGES
 
+/** Shown before each language name in the menu: the name stays, since a flag is a country. */
+export const FLAGS: Record<Language, string> = {
+  fr: '🇫🇷',
+  en: '🇬🇧',
+  es: '🇪🇸',
+  nl: '🇳🇱',
+  de: '🇩🇪',
+}
+
 const catalogs: Record<Language, Messages> = { fr, en, es, nl, de }
 const LOCALES: Record<Language, string> = {
   fr: 'fr-FR',
@@ -106,7 +115,10 @@ export function initLanguage(select: HTMLSelectElement | null) {
   if (select) {
     select.replaceChildren(
       ...Object.entries(LANGUAGES).map(([code, name]) => {
-        const option = new Option(name, code, false, code === current)
+        const option = document.createElement('option')
+        option.value = code
+        option.text = `${FLAGS[code as Language]} ${name}`
+        option.selected = code === current
         option.lang = code
         return option
       }),
