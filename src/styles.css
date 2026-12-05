@@ -1,0 +1,3 @@
+/* Materialize first, so that the app styles override it. */
+@import 'materialize-css/dist/css/materialize.min.css';
+@import '../css/style.css';

@@ -36,7 +36,8 @@
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",
-    "jquery": "^3.8.0"
+    "jquery": "^3.8.0",
+    "materialize-css": "0.100.1"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
