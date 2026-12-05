@@ -8,16 +8,19 @@ export const VelibOpenData = {
     )
   },
   locations: [],
-  getData() {
+  async getData() {
     $('#dataError').prop('hidden', true)
-    $.getJSON(VelibOpenData.url(), (data) => {
-      VelibOpenData.locations = []
-      $.each(data, (key, value) => {
-        VelibOpenData.locations.push(value)
-      })
-      VelibMarker.initMarkers(VelibOpenData.locations)
-    }).fail(() => {
+    try {
+      const response = await fetch(VelibOpenData.url())
+      if (!response.ok) {
+        throw new Error(`Station request failed: HTTP ${response.status}`)
+      }
+      VelibOpenData.locations = await response.json()
+    } catch (error) {
+      console.error(error)
       $('#dataError').prop('hidden', false)
-    })
+      return
+    }
+    VelibMarker.initMarkers(VelibOpenData.locations)
   },
 }
