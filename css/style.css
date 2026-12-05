@@ -41,6 +41,7 @@ nav i.material-icons {
 }
 .bike {
   width: 100px;
+  margin: auto;
 }
 
 #map {
@@ -75,7 +76,7 @@ nav i.material-icons {
   /* Drawing with a finger must not scroll the page. */
   touch-action: none;
   background-color: rgb(189, 189, 189);
-  margin: 20px 0;
+  margin: 20px auto;
 }
 .page-footer {
   display: inline-block;
@@ -246,4 +247,58 @@ canvas:focus-visible,
   .slideshow-track {
     scroll-behavior: auto;
   }
+}
+
+/* Navigation bar. */
+nav {
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.nav-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 2.1rem;
+  white-space: nowrap;
+}
+nav ul a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 15px;
+  color: white;
+}
+@media (max-width: 991px) {
+  /* The menu button sits on the left, the logo in the middle. */
+  .brand-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 600px) {
+  .nav-wrapper {
+    height: 64px;
+  }
+}
+
+/* Footer. */
+.page-footer {
+  padding-top: 20px;
+  color: white;
+}
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px 0;
+  background-color: rgba(51, 51, 51, 0.08);
+  color: rgba(255, 255, 255, 0.8);
 }
