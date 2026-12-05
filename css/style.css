@@ -151,3 +151,16 @@ footer a {
     animation: none;
   }
 }
+
+/* Messages to the user, in place of alert(). */
+#notice {
+  max-width: min(90vw, 400px);
+  padding: 20px 24px;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+#notice::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}

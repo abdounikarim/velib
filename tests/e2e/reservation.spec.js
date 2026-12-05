@@ -55,15 +55,13 @@ test.describe('Reservation', () => {
 
   test('refuses to confirm without a signature', async ({ page }) => {
     await openReservation(page)
-    const messages = []
-    page.on('dialog', (dialog) => {
-      messages.push(dialog.message())
-      dialog.accept()
-    })
 
     await page.locator('#valider').click()
 
-    await expect.poll(() => messages).toEqual(['Veuillez signer avant de valider la réservation'])
+    const notice = page.getByRole('dialog')
+    await expect(notice).toHaveText(/Veuillez signer avant de valider la réservation/)
+    await notice.getByRole('button', { name: 'OK' }).click()
+    await expect(notice).toBeHidden()
     await expect(page.locator('#isReservation')).toHaveText('Aucune réservation en cours')
     await expect(page.locator('#reservation')).toBeVisible()
   })
@@ -141,9 +139,9 @@ test.describe('Reservation block', () => {
   })
 
   test('warns once per click on a station already reserved', async ({ page }) => {
-    const messages = []
+    const browserDialogs = []
     page.on('dialog', (dialog) => {
-      messages.push(dialog.message())
+      browserDialogs.push(dialog.message())
       dialog.accept()
     })
     await openReservation(page)
@@ -154,7 +152,10 @@ test.describe('Reservation block', () => {
 
     await page.locator('#btnreservation').dispatchEvent('click')
 
-    await expect.poll(() => messages).toEqual(['Vous avez déjà réservé un vélo dans cette station'])
+    const notice = page.getByRole('dialog')
+    await expect(notice).toHaveText(/Vous avez déjà réservé un vélo dans cette station/)
+    await expect(page.locator('#notice p')).toHaveCount(1)
+    expect(browserDialogs).toEqual([])
     await expect(page.locator('#reservation')).toHaveCount(0)
   })
 

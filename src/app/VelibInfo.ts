@@ -1,3 +1,4 @@
+import { showNotice } from './notice.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import { bonusLabel, statusLabel } from './station.ts'
 import type { StationColor, StationMarker } from './types.ts'
@@ -32,7 +33,7 @@ export const VelibInfo = {
   },
   closed() {
     $('#btnclosed').click(() => {
-      alert('Cette station est fermée, pas de réservation possible')
+      showNotice('Cette station est fermée, pas de réservation possible')
     })
   },
   createBlock(marker: StationMarker, color: StationColor) {
@@ -110,7 +111,7 @@ export const VelibInfo = {
   },
   noReservation() {
     $('#btnnoreservation').click(() => {
-      alert("Cette station n'a pas de vélo disponible, pas de réservation possible")
+      showNotice("Cette station n'a pas de vélo disponible, pas de réservation possible")
     })
   },
   reduceMap() {
