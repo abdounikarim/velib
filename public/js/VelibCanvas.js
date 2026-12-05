@@ -94,13 +94,14 @@ var VelibCanvas = {
     ;(VelibCanvas.flag, (VelibCanvas.dot_flag = false))
   },
   launch: function (action, e) {
+    var eX, eY
     if (this.responsive() <= 768) {
       e.preventDefault()
-      var eX = e.changedTouches[0].pageX - VelibCanvas.canvas.offsetLeft
-      var eY = e.changedTouches[0].pageY - VelibCanvas.canvas.offsetTop
+      eX = e.changedTouches[0].pageX - VelibCanvas.canvas.offsetLeft
+      eY = e.changedTouches[0].pageY - VelibCanvas.canvas.offsetTop
     } else {
-      var eX = e.pageX - VelibCanvas.canvas.offsetLeft
-      var eY = e.pageY - VelibCanvas.canvas.offsetTop
+      eX = e.pageX - VelibCanvas.canvas.offsetLeft
+      eY = e.pageY - VelibCanvas.canvas.offsetTop
     }
     if (action == 'down') {
       VelibCanvas.prevX = VelibCanvas.currX
