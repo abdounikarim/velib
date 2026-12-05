@@ -1,4 +1,5 @@
 import { byId, escapeHtml, fadeIn, html, scrollToElement } from './dom.ts'
+import { stationView } from './station-list.ts'
 import { showNotice } from './notice.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import { bonusLabel, statusLabel } from './station.ts'
@@ -89,7 +90,7 @@ export const VelibInfo = {
     return escapeHtml(text)
   },
   move() {
-    byId('btnback').addEventListener('click', () => scrollToElement(byId('map')))
+    byId('btnback').addEventListener('click', () => scrollToElement(stationView()))
     scrollToElement(byId('infos'))
   },
   noReservation() {
@@ -98,8 +99,10 @@ export const VelibInfo = {
     })
   },
   reduceMap() {
-    // The station panel goes next to the map on large screens.
-    byId('map').classList.add('lg:col-span-8', 'xl:col-span-9')
+    // The station panel goes next to the map, or the list, on large screens.
+    for (const view of document.querySelectorAll('.station-view')) {
+      view.classList.add('lg:col-span-8', 'xl:col-span-9')
+    }
   },
   responsive() {
     return document.documentElement.clientWidth

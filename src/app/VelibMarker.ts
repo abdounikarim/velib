@@ -16,13 +16,15 @@ export const VelibMarker = {
       VelibMarker.setReserved(marker, true)
     }
   },
+  /** Shows the station panel of a marker, from the map or the list. */
+  select(marker: StationMarker) {
+    VelibInfo.show(marker)
+    VelibReservation.destroyBlock()
+    VelibReservation.checkStation(marker)
+    VelibReservation.removeBike(marker)
+  },
   click(marker: StationMarker) {
-    marker.pin.onClick(() => {
-      VelibInfo.show(marker)
-      VelibReservation.destroyBlock()
-      VelibReservation.checkStation(marker)
-      VelibReservation.removeBike(marker)
-    })
+    marker.pin.onClick(() => VelibMarker.select(marker))
   },
   initMarkers() {
     state.stations.forEach((s) => {

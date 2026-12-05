@@ -1,6 +1,7 @@
 import { byId } from './dom.ts'
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
+import { StationList } from './station-list.ts'
 import { GbfsSource } from './sources/gbfs-source.ts'
 import type { StationSource } from './sources/station-source.ts'
 import { state } from './state.ts'
@@ -29,6 +30,7 @@ export const VelibOpenData = {
     // Markers need the map: create them once it is ready (B18).
     await VelibMap.initMap()
     VelibMarker.initMarkers()
+    StationList.update(VelibMarker.locations)
     VelibOpenData.startAutoRefresh()
   },
   refreshTimer: undefined as number | undefined,
@@ -54,5 +56,6 @@ export const VelibOpenData = {
     VelibOpenData.lastUpdate = Date.now()
     byId('dataStale').hidden = true
     VelibMarker.update(state.stations)
+    StationList.render()
   },
 }
