@@ -1,14 +1,29 @@
 // Translations: t() for texts in code, data-i18n attributes for the page.
+import { de } from './de.ts'
 import { en } from './en.ts'
+import { es } from './es.ts'
 import { fr, type MessageKey, type Messages } from './fr.ts'
+import { nl } from './nl.ts'
 
 export type { MessageKey }
 
-export const LANGUAGES = { fr: 'Français', en: 'English' } as const
+export const LANGUAGES = {
+  fr: 'Français',
+  en: 'English',
+  es: 'Español',
+  nl: 'Nederlands',
+  de: 'Deutsch',
+} as const
 export type Language = keyof typeof LANGUAGES
 
-const catalogs: Record<Language, Messages> = { fr, en }
-const LOCALES: Record<Language, string> = { fr: 'fr-FR', en: 'en-GB' }
+const catalogs: Record<Language, Messages> = { fr, en, es, nl, de }
+const LOCALES: Record<Language, string> = {
+  fr: 'fr-FR',
+  en: 'en-GB',
+  es: 'es-ES',
+  nl: 'nl-NL',
+  de: 'de-DE',
+}
 const STORAGE_KEY = 'lang'
 
 function isLanguage(value: unknown): value is Language {

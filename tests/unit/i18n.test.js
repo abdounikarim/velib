@@ -1,7 +1,12 @@
 import { afterEach, describe, it, expect } from 'vitest'
 import { language, setLanguage, t, translatePage } from '../../src/app/i18n/index.ts'
+import { de } from '../../src/app/i18n/de.ts'
 import { en } from '../../src/app/i18n/en.ts'
+import { es } from '../../src/app/i18n/es.ts'
 import { fr } from '../../src/app/i18n/fr.ts'
+import { nl } from '../../src/app/i18n/nl.ts'
+
+const others = { en, es, nl, de }
 
 afterEach(() => {
   setLanguage('fr')
@@ -10,8 +15,8 @@ afterEach(() => {
 })
 
 describe('catalogs', () => {
-  it('give every French text in English too', () => {
-    expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort())
+  it.each(Object.keys(others))('give every French text in %s too', (lang) => {
+    expect(Object.keys(others[lang]).sort()).toEqual(Object.keys(fr).sort())
   })
 
   it('keep the placeholders of each text', () => {
@@ -20,8 +25,10 @@ describe('catalogs', () => {
         .match(/\{\w+\}/g)
         ?.sort()
         .filter((p, i, all) => all.indexOf(p) === i) ?? []
-    for (const key of Object.keys(fr)) {
-      expect(placeholders(en[key]), key).toEqual(placeholders(fr[key]))
+    for (const [lang, catalog] of Object.entries(others)) {
+      for (const key of Object.keys(fr)) {
+        expect(placeholders(catalog[key]), `${lang} ${key}`).toEqual(placeholders(fr[key]))
+      }
     }
   })
 })
@@ -42,6 +49,20 @@ describe('t', () => {
     setLanguage('en')
     expect(t('list.bikes', { count: 0 })).toBe('0 bikes available')
     expect(t('list.bikes', { count: 1 })).toBe('1 bike available')
+  })
+})
+
+describe('plural forms', () => {
+  it.each([
+    ['es', 1, '1 bicicleta disponible'],
+    ['es', 3, '3 bicicletas disponibles'],
+    ['nl', 1, '1 fiets beschikbaar'],
+    ['nl', 0, '0 fietsen beschikbaar'],
+    ['de', 1, '1 Fahrrad verfügbar'],
+    ['de', 2, '2 Fahrräder verfügbar'],
+  ])('%s with %i bikes', (lang, count, text) => {
+    setLanguage(lang)
+    expect(t('list.bikes', { count })).toBe(text)
   })
 })
 
