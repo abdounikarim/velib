@@ -48,7 +48,7 @@ export const VelibInfo = {
     this.checkBonus(marker)
     this.checkStatus(marker)
     $('#map').after(
-      '<div id="infos" class="grid-example col s12 m6 l4 xl3 ' +
+      '<div id="infos" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 ' +
         bgcolor +
         '">' +
         '<h3>Informations de station</h3>' +
@@ -115,8 +115,8 @@ export const VelibInfo = {
     })
   },
   reduceMap() {
-    $('#map').removeClass('l12 xl12')
-    $('#map').addClass('l8 xl9')
+    // The station panel goes next to the map on large screens.
+    $('#map').addClass('lg:col-span-8 xl:col-span-9')
   },
   responsive() {
     const width = $(window).width() ?? 0
