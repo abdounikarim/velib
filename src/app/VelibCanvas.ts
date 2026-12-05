@@ -20,12 +20,16 @@ export const VelibCanvas = {
   clearCanvas() {
     byId('deleteCanvas').addEventListener('click', () => {
       VelibCanvas.context().clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
+      byId<HTMLInputElement>('signatureName').value = ''
     })
   },
   createCanvas(marker: StationMarker) {
     const block =
       '<div id="divCanvas">' +
-      '<canvas id="canvas" height="290" width="300"></canvas>' +
+      `<canvas id="canvas" height="290" width="300" role="img" aria-label="${t('signature.label')}"></canvas>` +
+      // Typing a name signs too: drawing is not possible for everyone (WCAG 2.5.7).
+      `<p class="signature-typed"><label for="signatureName">${t('signature.typed')}</label>` +
+      '<input id="signatureName" type="text" autocomplete="name"></p>' +
       '<div id="blockSubmit"><button class="button" id="valider"><span>' +
       t('button.confirm') +
       '</span> <i aria-hidden="true" class="material-icons">check_circle</i></button></div><br>' +
@@ -81,6 +85,8 @@ export const VelibCanvas = {
     return VelibCanvas.ctx
   },
   hasSignature() {
+    const typed = document.querySelector<HTMLInputElement>('#signatureName')?.value.trim()
+    if (typed) return true
     const pixels = VelibCanvas.context().getImageData(
       0,
       0,

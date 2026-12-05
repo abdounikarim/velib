@@ -7,6 +7,7 @@ export const de: Messages = {
   'nav.menu': 'Menü',
   'nav.closeMenu': 'Menü schließen',
   'nav.language': 'Sprache',
+  'nav.skip': 'Zum Inhalt springen',
   'intro.heading': 'Bevor Sie reservieren!',
   'intro.text': 'So funktioniert unsere App zur Fahrradreservierung:',
   'intro.tips': 'Ein paar nützliche Hinweise',
@@ -69,6 +70,9 @@ export const de: Messages = {
   'button.reserved': 'Reservierung läuft',
   'button.confirm': 'Reservierung bestätigen',
   'button.clear': 'Unterschrift löschen',
+  'signature.label':
+    'Unterschriftsfeld: Unterschreiben Sie mit der Maus, dem Finger oder einem Stift',
+  'signature.typed': 'Oder unterschreiben Sie, indem Sie Ihren Namen eingeben:',
   'notice.closed': 'Diese Station ist geschlossen: keine Reservierung möglich',
   'notice.noBike': 'An dieser Station ist kein Fahrrad verfügbar: keine Reservierung möglich',
   'notice.alreadyBooked': 'Sie haben an dieser Station bereits ein Fahrrad reserviert',
