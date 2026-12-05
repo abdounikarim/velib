@@ -1,4 +1,5 @@
 import { VelibReservation } from './VelibReservation.ts'
+import { bonusLabel, statusLabel } from './station.ts'
 import type { StationColor, StationMarker } from './types.ts'
 
 export const VelibInfo = {
@@ -22,20 +23,11 @@ export const VelibInfo = {
     }
   },
   checkBonus(marker: Pick<StationMarker, 'bonus'>) {
-    // The API sends a boolean. 'Oui' when the panel was already shown.
-    if (marker.bonus === true || marker.bonus === 'Oui') {
-      marker.bonus = 'Oui'
-      return marker.bonus
-    }
-    marker.bonus = 'Non'
+    marker.bonus = bonusLabel(marker.bonus)
     return marker.bonus
   },
   checkStatus(marker: Pick<StationMarker, 'status'>) {
-    if (marker.status == 'OPEN' || marker.status == 'Ouverte') {
-      marker.status = 'Ouverte'
-      return marker.status
-    }
-    marker.status = 'Fermée'
+    marker.status = statusLabel(marker.status)
     return marker.status
   },
   closed() {
