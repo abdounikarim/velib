@@ -10,7 +10,7 @@ export default [
   // Svelte components, with TypeScript in <script lang="ts">.
   ...svelte.configs.recommended,
   {
-    files: ['**/*.svelte'],
+    files: ['**/*.svelte', '**/*.svelte.ts'],
     languageOptions: {
       globals: globals.browser,
       parserOptions: { parser: tseslint.parser },

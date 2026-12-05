@@ -5,8 +5,6 @@ import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
 import { VelibOpenData } from './VelibOpenData.ts'
 import { VelibReservation } from './VelibReservation.ts'
-import { initMenu } from './menu.ts'
-import { initSlideshow } from './slideshow.ts'
 import { StationList } from './station-list.ts'
 
 export function start() {
@@ -22,10 +20,7 @@ export function start() {
     }
     if (!byId('dataStale').hidden) VelibOpenData.showStale()
   })
-  initMenu()
   StationList.init(VelibMarker.select)
-  const slideshow = document.getElementById('index-banner')
-  if (slideshow) initSlideshow(slideshow)
   VelibReservation.checkSession()
   // The map and the stations load at the same time.
   VelibMap.initMap()
