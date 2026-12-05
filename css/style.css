@@ -136,3 +136,18 @@ footer a {
     height: 700px;
   }
 }
+
+/* The marker of the reserved station bounces. */
+.marker-reserved {
+  animation: marker-bounce 0.6s ease-in-out infinite alternate;
+}
+@keyframes marker-bounce {
+  to {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-reserved {
+    animation: none;
+  }
+}

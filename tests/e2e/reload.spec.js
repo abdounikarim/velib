@@ -1,4 +1,4 @@
-import { test, expect, clickStation } from './support/fixtures.js'
+import { test, expect, clickStation, markerState } from './support/fixtures.js'
 import { signWithMouse } from './support/signature.js'
 
 const STATION = '10001 - PLACE BELLECOUR'
@@ -21,14 +21,7 @@ test.describe('Reservation after a page reload', () => {
   })
 
   test('keeps the reserved station highlighted', async ({ page }) => {
-    await expect
-      .poll(() =>
-        page.evaluate(
-          (name) => (window.__markers || []).find((marker) => marker.name === name)?.animation,
-          STATION,
-        ),
-      )
-      .toBe(1)
+    await expect.poll(() => markerState(page, STATION)).toBe('reserved')
   })
 
   test('keeps the reservation in progress on the station panel', async ({ page }) => {

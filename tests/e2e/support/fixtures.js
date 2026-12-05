@@ -14,17 +14,17 @@ export const stations = JSON.parse(
  */
 function installFakeGoogleMaps() {
   window.__markers = []
-  function Marker(options) {
+  function AdvancedMarkerElement(options) {
     Object.assign(this, options)
     this.listeners = {}
-    this.animation = null
     window.__markers.push(this)
   }
-  Marker.prototype.addListener = function (event, handler) {
+  AdvancedMarkerElement.prototype.addEventListener = function (event, handler) {
     this.listeners[event] = handler
   }
-  Marker.prototype.setAnimation = function (animation) {
-    this.animation = animation
+  function PinElement(options) {
+    Object.assign(this, options)
+    this.element = document.createElement('div')
   }
   // The marker clusterer extends OverlayView. The fake records each
   // clusterer in window.__clusterers when it is attached to the map.
@@ -44,8 +44,7 @@ function installFakeGoogleMaps() {
         element.dataset.testMap = 'ready'
         element.dataset.testCenter = options.center.lat + ',' + options.center.lng
       },
-      Marker: Marker,
-      Animation: { BOUNCE: 1 },
+      marker: { AdvancedMarkerElement, PinElement },
       OverlayView: OverlayView,
     },
   }
@@ -81,14 +80,24 @@ export const test = base.extend({
   },
 })
 
+/** Returns the state the marker of a station shows: green, blue, red or reserved. */
+export function markerState(page, name) {
+  return page.evaluate(
+    (stationName) =>
+      (window.__markers || []).find((marker) => marker.title === stationName)?.content?.dataset
+        .state,
+    name,
+  )
+}
+
 /** Simulates a click on the map marker of the given station. */
 export async function clickStation(page, name) {
   await page.waitForFunction(
-    (stationName) => (window.__markers || []).some((marker) => marker.name === stationName),
+    (stationName) => (window.__markers || []).some((marker) => marker.title === stationName),
     name,
   )
   await page.evaluate((stationName) => {
-    window.__markers.find((marker) => marker.name === stationName).listeners.click()
+    window.__markers.find((marker) => marker.title === stationName).listeners['gmp-click']()
   }, name)
 }
 

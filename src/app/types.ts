@@ -17,8 +17,10 @@ export interface Station {
 /** Marker color, which also sets the color of the station panel. */
 export type StationColor = 'green' | 'blue' | 'red'
 
-/** A map marker that carries the data of its station. */
-export interface StationMarker extends google.maps.Marker {
+/** A station on the map: its marker and the data the panel shows. */
+export interface StationMarker {
+  /** The Google Maps marker. */
+  element: google.maps.marker.AdvancedMarkerElement
   address: string
   available_bike_stands: number
   available_bikes: number
@@ -30,8 +32,5 @@ export interface StationMarker extends google.maps.Marker {
   /** 'OPEN' or 'CLOSED' from the API, then 'Ouverte' or 'Fermée' once shown. */
   status: string
   id: string
-  icon: string
-  /** Kept to restore the icon when a reservation ends. */
-  defaultIcon: string
   bgcolor: StationColor
 }
