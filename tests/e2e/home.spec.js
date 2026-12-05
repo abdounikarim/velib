@@ -39,3 +39,11 @@ test.describe('Home page', () => {
     await expect(page).toHaveURL(/mentions\.html$/)
   })
 })
+
+test('credits the Vélo’v open data feed under its license', async ({ page }) => {
+  await page.goto('/')
+
+  const footer = page.locator('footer')
+  await expect(footer.getByRole('link', { name: "Vélo'v, Métropole de Lyon" })).toBeVisible()
+  await expect(footer.getByRole('link', { name: 'Licence Ouverte 2.0' })).toBeVisible()
+})

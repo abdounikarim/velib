@@ -1,6 +1,7 @@
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
-import { createStationSource } from './sources/index.ts'
+import { GbfsSource } from './sources/gbfs-source.ts'
+import type { StationSource } from './sources/station-source.ts'
 import { state } from './state.ts'
 import { timeLabel } from './station.ts'
 
@@ -8,10 +9,7 @@ import { timeLabel } from './station.ts'
 export const REFRESH_INTERVAL_MS = 60_000
 
 export const VelibOpenData = {
-  source: createStationSource(
-    import.meta.env.VITE_STATION_SOURCE,
-    window.VELIB_CONFIG.jcdecauxApiKey,
-  ),
+  source: new GbfsSource() as StationSource,
   /** When the stations last loaded, in milliseconds since the epoch. */
   lastUpdate: null as number | null,
   async getData() {
