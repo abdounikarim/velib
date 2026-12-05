@@ -1,0 +1,60 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+  default:
+    desc: List the available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: Install the dependencies and create .env from .env.example
+    cmds:
+      - pnpm install
+      - cp -n .env.example .env
+    status:
+      - test -d node_modules
+      - test -f .env
+
+  cert:
+    desc: Create a trusted certificate for https://localhost (needs mkcert)
+    cmds:
+      - pnpm cert
+    status:
+      - test -f .certs/cert.pem
+
+  dev:
+    desc: Start the dev server on the host
+    deps: [install]
+    cmds:
+      - pnpm dev
+
+  up:
+    desc: Start the dev server in Docker
+    cmds:
+      - docker compose up --build
+
+  down:
+    desc: Stop the Docker containers
+    cmds:
+      - docker compose down
+
+  lint:
+    desc: Check formatting and lint the code
+    deps: [install]
+    cmds:
+      - pnpm format:check
+      - pnpm lint
+
+  test:
+    desc: Run the unit and end-to-end tests
+    deps: [install]
+    cmds:
+      - pnpm test
+
+  build:
+    desc: Build the site into dist/
+    deps: [install]
+    cmds:
+      - pnpm build
