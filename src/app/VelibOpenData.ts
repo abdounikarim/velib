@@ -1,22 +1,15 @@
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
+import { JcDecauxSource } from './sources/jcdecaux-source.ts'
+import type { StationSource } from './sources/station-source.ts'
 import { state } from './state.ts'
 
 export const VelibOpenData = {
-  url() {
-    return (
-      'https://api.jcdecaux.com/vls/v1/stations?contract=Lyon&apiKey=' +
-      window.VELIB_CONFIG.jcdecauxApiKey
-    )
-  },
+  source: new JcDecauxSource(window.VELIB_CONFIG.jcdecauxApiKey) as StationSource,
   async getData() {
     $('#dataError').prop('hidden', true)
     try {
-      const response = await fetch(VelibOpenData.url())
-      if (!response.ok) {
-        throw new Error(`Station request failed: HTTP ${response.status}`)
-      }
-      state.stations = await response.json()
+      state.stations = await VelibOpenData.source.fetchStations()
     } catch (error) {
       console.error(error)
       $('#dataError').prop('hidden', false)
