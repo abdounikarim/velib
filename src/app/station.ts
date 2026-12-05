@@ -4,8 +4,6 @@ import type { Station, StationColor } from './types.ts'
 /** How long a reservation lasts. */
 export const RESERVATION_DURATION_MS = 20 * 60 * 1000
 
-const ICON_URL = 'https://maps.google.com/mapfiles/ms/icons/'
-
 /** Green: bikes available. Blue: open but empty. Red: closed. */
 export function stationColor(station: Pick<Station, 'status' | 'available_bikes'>): StationColor {
   if (station.status !== 'OPEN') {
@@ -14,15 +12,18 @@ export function stationColor(station: Pick<Station, 'status' | 'available_bikes'
   return station.available_bikes > 0 ? 'green' : 'blue'
 }
 
-/** Marker icon for a station color, or for the reserved station. */
-export function markerIcon(color: StationColor | 'reserved'): string {
-  const file = {
-    green: 'green-dot.png',
-    blue: 'blue-dot.png',
-    red: 'red-dot.png',
-    reserved: 'ltblue-dot.png',
+/** Pin colors for a station color, or for the reserved station. */
+export function pinColors(color: StationColor | 'reserved'): {
+  background: string
+  borderColor: string
+  glyphColor: string
+} {
+  return {
+    green: { background: '#00c853', borderColor: '#007e33', glyphColor: '#ffffff' },
+    blue: { background: '#29b6f6', borderColor: '#0277bd', glyphColor: '#ffffff' },
+    red: { background: '#ef5350', borderColor: '#b71c1c', glyphColor: '#ffffff' },
+    reserved: { background: '#7c4dff', borderColor: '#4527a0', glyphColor: '#ffffff' },
   }[color]
-  return ICON_URL + file
 }
 
 /** "Oui" or "Non" for the bonus flag, already translated or not. */
