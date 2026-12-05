@@ -1,3 +1,4 @@
+import { byId, html, scrollToElement } from './dom.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import type { StationMarker } from './types.ts'
 
@@ -15,7 +16,7 @@ export const VelibCanvas = {
   flag: false,
   dot_flag: false,
   clearCanvas() {
-    $('#deleteCanvas').click(() => {
+    byId('deleteCanvas').addEventListener('click', () => {
       VelibCanvas.context().clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
     })
   },
@@ -27,7 +28,7 @@ export const VelibCanvas = {
       '<div id="blockCancel"><button id="deleteCanvas" class="button button-danger"><span>Effacer la signature</span> <i aria-hidden="true" class="material-icons">cancel</i></button></div><br>' +
       '<div id="backToMap2"><button class="button button-secondary" id="btnback2"><span>Retour à la carte</span> <i aria-hidden="true" class="material-icons">map</i></button></div>' +
       '</div>'
-    $(block).appendTo('#reservation')
+    byId('reservation').append(html(block))
     this.move()
     this.init()
     VelibReservation.validate(marker)
@@ -142,18 +143,6 @@ export const VelibCanvas = {
     }
   },
   move() {
-    $('#btnback2').click(() => {
-      const elem = $('#map')
-      $('html, body').animate(
-        {
-          scrollTop: elem.offset()?.top ?? 0,
-        },
-        1000,
-      )
-    })
-  },
-  responsive() {
-    const width = $(window).width() ?? 0
-    return width
+    byId('btnback2').addEventListener('click', () => scrollToElement(byId('map')))
   },
 }
