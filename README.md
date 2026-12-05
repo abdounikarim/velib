@@ -20,15 +20,15 @@ task install
 
 This one command sets up everything and starts the app in Docker:
 
-1. creates `.env` from `.env.example` and asks for each variable that is still empty (there is
-   none for now: the app needs no API key);
-2. creates a local HTTPS certificate with mkcert, trusted by your browsers;
-3. builds the Docker image and installs the dependencies in it, and on the host when pnpm is
+1. creates a local HTTPS certificate with mkcert, trusted by your browsers;
+2. builds the Docker image and installs the dependencies in it, and on the host when pnpm is
    there;
-4. starts the dev server and waits until it answers.
+3. starts the dev server and waits until it answers.
+
+The app needs no API key and no `.env` file.
 
 The app then runs on https://localhost:5173. Run `task install` again at any time: it keeps your
-`.env` and your certificate.
+certificate.
 
 The map is drawn with [Leaflet](https://leafletjs.com/) and
 [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles, which need no key: the credit to
@@ -47,7 +47,6 @@ of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 | `task up`      | Starts the dev server in Docker and waits until it answers                                           |
 | `task logs`    | Follows the dev server logs                                                                          |
 | `task down`    | Stops the Docker containers                                                                          |
-| `task env`     | Creates `.env` and asks for the variables that are still empty                                       |
 | `task cert`    | Creates the local HTTPS certificate                                                                  |
 | `task deps`    | Builds the Docker image and installs the dependencies                                                |
 | `task dev`     | Starts the dev server on the host, without Docker                                                    |
@@ -82,11 +81,8 @@ Every push gets its own deployment:
 
 1. On Vercel, **Add New… > Project** and import this GitHub repository. Vercel detects Vite and
    reads `vercel.json`: keep the defaults.
-2. In **Settings > Environment Variables**, add `VITE_GOOGLE_MAPS_API_KEY` (and, if you have one,
-   `VITE_GOOGLE_MAPS_MAP_ID`) for the **Preview** and **Production** environments.
-3. In **Settings > Environments > Production**, set the production branch to `production`. No such
+2. In **Settings > Environments > Production**, set the production branch to `production`. No such
    branch exists yet, so nothing goes to production until the release step: `dev` and the pull
    requests only get preview deployments.
-4. In the Google Cloud console, allow the Vercel domains in the key's website restrictions, for
-   example `https://*.vercel.app/*`. The key ends up in the public JavaScript like any browser key:
-   the restrictions are what protect it.
+
+The app needs no environment variable: there is nothing to set on Vercel.

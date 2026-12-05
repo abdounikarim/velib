@@ -10,7 +10,6 @@ dist/
 # Environment variables
 .env
 .env.*
-!.env.example
 
 # Test reports
 test-results/
