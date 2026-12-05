@@ -17,21 +17,17 @@
         <a id="logo-container" href="index.html" class="brand-logo"
           ><i aria-hidden="true" class="material-icons logoBike">directions_bike</i> Velib</a
         >
-        <a href="#" data-activates="nav-mobile" class="button-collapse" aria-label="Menu"
-          ><i aria-hidden="true" class="material-icons">menu</i></a
+        <button
+          id="menuButton"
+          type="button"
+          class="float-left cursor-pointer border-0 bg-transparent px-2 text-white lg:hidden"
+          aria-label="Menu"
+          aria-controls="nav-mobile"
+          aria-expanded="false"
         >
-        <ul class="right hide-on-med-and-down">
-          <li>
-            <a href="#index-banner"
-              ><i aria-hidden="true" class="material-icons">slideshow</i> Diaporama</a
-            >
-          </li>
-          <li>
-            <a href="#map"><i aria-hidden="true" class="material-icons">map</i> Carte</a>
-          </li>
-        </ul>
-
-        <ul class="side-nav" id="nav-mobile">
+          <i aria-hidden="true" class="material-icons">menu</i>
+        </button>
+        <ul class="float-right hidden lg:block">
           <li>
             <a href="#index-banner"
               ><i aria-hidden="true" class="material-icons">slideshow</i> Diaporama</a
@@ -43,6 +39,21 @@
         </ul>
       </div>
     </nav>
+    <dialog id="nav-mobile" class="side-menu" aria-label="Menu">
+      <button id="menuClose" type="button" class="side-menu-close" aria-label="Fermer le menu">
+        <i aria-hidden="true" class="material-icons">close</i>
+      </button>
+      <ul>
+        <li>
+          <a href="#index-banner"
+            ><i aria-hidden="true" class="material-icons">slideshow</i> Diaporama</a
+          >
+        </li>
+        <li>
+          <a href="#map"><i aria-hidden="true" class="material-icons">map</i> Carte</a>
+        </li>
+      </ul>
+    </dialog>
 
     <h1>Réservation de vélibs</h1>
     <div id="slider_infos" class="text-center">
@@ -62,48 +73,60 @@
           <p class="text-center">Vous pouvez récupérez votre vélib</p>
           <p class="text-center"><img class="bike" src="images/bike.svg" alt="" /></p>
         </div>
-        <div
+        <section
           id="index-banner"
-          class="carousel carousel-slider center col-span-12 px-3 md:col-span-4"
-          data-indicators="true"
+          class="slideshow col-span-12 px-3 md:col-span-4"
+          aria-roledescription="carrousel"
+          aria-label="Diaporama : comment utiliser l'application"
         >
-          <div class="carousel-item blue darken-1 white-text" href="#one!">
-            <img
-              src="images/slider/image1.png"
-              alt="Légende de la carte : regroupements de 1000 stations ou plus en rose, de 100 ou plus en rouge, de 10 ou plus en jaune, de moins de 10 en bleu"
-            />
+          <ul class="slideshow-track" tabindex="0" aria-label="Diapositives">
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="1 sur 6">
+              <img
+                src="images/slider/image1.png"
+                alt="Légende de la carte : regroupements de 1000 stations ou plus en rose, de 100 ou plus en rouge, de 10 ou plus en jaune, de moins de 10 en bleu"
+              />
+            </li>
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="2 sur 6">
+              <img
+                src="images/slider/image2.png"
+                alt="Légende de la carte : marqueur vert, station ouverte avec vélos disponibles ; bleu, station ouverte sans vélos disponibles ; rouge, station fermée ; turquoise, réservation en cours"
+              />
+            </li>
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="3 sur 6">
+              <img
+                src="images/slider/image3.png"
+                alt="Carte de la ville avec les stations regroupées : chaque cercle indique le nombre de stations qu'il contient"
+              />
+            </li>
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="4 sur 6">
+              <img
+                src="images/slider/image4.png"
+                alt="Carte zoomée sur un quartier : chaque marqueur est une station, de la couleur de son état"
+              />
+            </li>
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="5 sur 6">
+              <img
+                src="images/slider/image5.png"
+                alt="Fiche d'une station : nom, adresse, vélos et emplacements disponibles, station bonus, état, et bouton Réserver"
+              />
+            </li>
+            <li class="slideshow-slide" aria-roledescription="diapositive" aria-label="6 sur 6">
+              <img
+                src="images/slider/image6.png"
+                alt="Bloc de réservation : zone de signature, boutons Valider la réservation et Effacer la signature"
+              />
+            </li>
+          </ul>
+          <div class="slideshow-controls">
+            <button type="button" class="slideshow-prev" aria-label="Diapositive précédente">
+              <i aria-hidden="true" class="material-icons">chevron_left</i>
+            </button>
+            <div class="slideshow-dots"></div>
+            <button type="button" class="slideshow-next" aria-label="Diapositive suivante">
+              <i aria-hidden="true" class="material-icons">chevron_right</i>
+            </button>
           </div>
-          <div class="carousel-item blue darken-1 white-text" href="#two!">
-            <img
-              src="images/slider/image2.png"
-              alt="Légende de la carte : marqueur vert, station ouverte avec vélos disponibles ; bleu, station ouverte sans vélos disponibles ; rouge, station fermée ; turquoise, réservation en cours"
-            />
-          </div>
-          <div class="carousel-item blue darken-1 white-text" href="#three!">
-            <img
-              src="images/slider/image3.png"
-              alt="Carte de la ville avec les stations regroupées : chaque cercle indique le nombre de stations qu'il contient"
-            />
-          </div>
-          <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img
-              src="images/slider/image4.png"
-              alt="Carte zoomée sur un quartier : chaque marqueur est une station, de la couleur de son état"
-            />
-          </div>
-          <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img
-              src="images/slider/image5.png"
-              alt="Fiche d'une station : nom, adresse, vélos et emplacements disponibles, station bonus, état, et bouton Réserver"
-            />
-          </div>
-          <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img
-              src="images/slider/image6.png"
-              alt="Bloc de réservation : zone de signature, boutons Valider la réservation et Effacer la signature"
-            />
-          </div>
-        </div>
+        </section>
       </div>
     </div>
 
