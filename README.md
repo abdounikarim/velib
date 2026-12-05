@@ -4,56 +4,58 @@ Map of Lyon's bike-sharing stations, with bike reservation.
 
 ## Requirements
 
-- [Node.js 26](https://nodejs.org/) (see `.nvmrc`) and pnpm. Node.js 25 and later no longer ship
-  Corepack: run `npm install --global corepack && corepack enable` once to get the pnpm version
-  pinned in `package.json`.
-- Optional: [Task](https://taskfile.dev/) for the shortcuts below, [Docker](https://docs.docker.com/)
-  to run the app in a container, [mkcert](https://github.com/FiloSottile/mkcert) for local HTTPS.
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
+- [Task](https://taskfile.dev/installation/).
+- [mkcert](https://github.com/FiloSottile/mkcert#installation), for local HTTPS.
+- Optional: [Node.js 26](https://nodejs.org/) (see `.nvmrc`) and pnpm on the host, for the Git
+  hooks, your editor and the tests. Node.js 25 and later no longer ship Corepack: run
+  `npm install --global corepack && corepack enable` once to get the pnpm version pinned in
+  `package.json`.
 
 ## Getting started
 
 ```sh
-task install   # pnpm install, then creates .env from .env.example
+task install
 ```
 
-Fill in the API keys in `.env`:
+This one command sets up everything and starts the app in Docker:
+
+1. creates `.env` from `.env.example` and asks for each API key that is still empty (press Enter
+   to skip one and fill it in `.env` later);
+2. creates a local HTTPS certificate with mkcert, trusted by your browsers;
+3. builds the Docker image and installs the dependencies in it, and on the host when pnpm is
+   there;
+4. starts the dev server and waits until it answers.
+
+The app then runs on https://localhost:5173. Run `task install` again at any time: it keeps your
+`.env` and your certificate.
 
 | Variable                   | Where to get it                                                                       |
 | -------------------------- | ------------------------------------------------------------------------------------- |
 | `VITE_GOOGLE_MAPS_API_KEY` | [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials) |
 | `VITE_JCDECAUX_API_KEY`    | [JCDecaux developer portal](https://developer.jcdecaux.com/)                          |
 
-Then start the app with one of:
-
-```sh
-task dev       # dev server on the host
-task up        # dev server in Docker (task down to stop it)
-```
-
-The app runs on http://localhost:5173.
-
-### Local HTTPS
-
-```sh
-task cert      # creates .certs/ with mkcert, trusted by your browsers
-```
-
-The dev server then runs on https://localhost:5173, on the host and in Docker.
+A key exported in your shell is used without asking, for example
+`VITE_GOOGLE_MAPS_API_KEY=... task install`.
 
 ## Tasks
 
-| Task           | What it does                                                   |
-| -------------- | -------------------------------------------------------------- |
-| `task install` | Installs the dependencies and creates `.env`                   |
-| `task dev`     | Starts the dev server on the host                              |
-| `task up`      | Starts the dev server in Docker                                |
-| `task down`    | Stops the Docker containers                                    |
-| `task cert`    | Creates a local HTTPS certificate                              |
-| `task lint`    | Checks formatting (Prettier) and lints the code (ESLint)       |
-| `task test`    | Runs the unit tests (Vitest) and end-to-end tests (Playwright) |
-| `task build`   | Builds the site into `dist/`                                   |
+| Task           | What it does                                                          |
+| -------------- | --------------------------------------------------------------------- |
+| `task install` | Sets up everything and starts the app in Docker (see above)           |
+| `task up`      | Starts the dev server in Docker and waits until it answers            |
+| `task logs`    | Follows the dev server logs                                           |
+| `task down`    | Stops the Docker containers                                           |
+| `task env`     | Creates `.env` and asks for the API keys that are still empty         |
+| `task cert`    | Creates the local HTTPS certificate                                   |
+| `task deps`    | Builds the Docker image and installs the dependencies                 |
+| `task dev`     | Starts the dev server on the host, without Docker                     |
+| `task lint`    | Checks formatting (Prettier) and lints the code (ESLint), on the host |
+| `task test`    | Runs the unit (Vitest) and end-to-end (Playwright) tests, on the host |
+| `task build`   | Builds the site into `dist/`, on the host                             |
 
-Each task runs a `pnpm` script from `package.json`, which you can also run directly.
+`task lint`, `task test` and `task build` run a `pnpm` script from `package.json`, which you can
+also run directly.
 
 ## Tests
 

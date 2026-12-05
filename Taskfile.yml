@@ -9,31 +9,79 @@ tasks:
     silent: true
 
   install:
-    desc: Install the dependencies and create .env from .env.example
+    desc: Set up everything and start the app in Docker (API keys, HTTPS, dependencies, server)
     cmds:
-      - pnpm install
-      - cp -n .env.example .env
-    status:
-      - test -d node_modules
-      - test -f .env
+      - task: env
+      - task: cert
+      - task: deps
+      - task: up
+
+  env:
+    desc: Create .env and ask for the API keys that are still empty
+    interactive: true
+    cmds:
+      - sh scripts/setup-env.sh
 
   cert:
     desc: Create a trusted certificate for https://localhost (needs mkcert)
+    preconditions:
+      - sh: command -v mkcert
+        msg: 'mkcert is missing: install it from https://github.com/FiloSottile/mkcert#installation'
     cmds:
-      - pnpm cert
+      - mkdir -p .certs
+      - mkcert -install
+      - mkcert -cert-file .certs/cert.pem -key-file .certs/key.pem localhost 127.0.0.1 ::1
     status:
       - test -f .certs/cert.pem
+      - test -f .certs/key.pem
+
+  deps:
+    desc: Build the Docker image and install the dependencies in it (and on the host for Git hooks)
+    preconditions:
+      - sh: docker compose version
+        msg: 'Docker Compose is missing or Docker is not running: https://docs.docker.com/get-docker/'
+    cmds:
+      - docker compose build
+      - docker compose run --rm --no-deps app pnpm install --frozen-lockfile
+      # Git hooks, editors and the tests use the host's node_modules: install them too when pnpm is there.
+      - cmd: |
+          if command -v pnpm >/dev/null; then
+            pnpm install --frozen-lockfile
+          else
+            echo "pnpm is not installed on the host: Git hooks are not set up (see README)."
+          fi
+        silent: true
+
+  host-deps:
+    internal: true
+    cmds:
+      - pnpm install --frozen-lockfile
+    status:
+      - test -d node_modules
 
   dev:
-    desc: Start the dev server on the host
-    deps: [install]
+    desc: Start the dev server on the host, without Docker
+    deps: [host-deps]
     cmds:
       - pnpm dev
 
   up:
-    desc: Start the dev server in Docker
+    desc: Start the dev server in Docker and wait until it answers
+    preconditions:
+      - sh: docker compose version
+        msg: 'Docker Compose is missing or Docker is not running: https://docs.docker.com/get-docker/'
     cmds:
-      - docker compose up --build
+      - docker compose up --detach --build --wait
+      - cmd: |
+          if [ -f .certs/cert.pem ]; then url=https://localhost:5173; else url=http://localhost:5173; fi
+          echo
+          echo "The app runs on $url (task logs to follow it, task down to stop it)."
+        silent: true
+
+  logs:
+    desc: Follow the dev server logs
+    cmds:
+      - docker compose logs --follow app
 
   down:
     desc: Stop the Docker containers
@@ -42,19 +90,19 @@ tasks:
 
   lint:
     desc: Check formatting and lint the code
-    deps: [install]
+    deps: [host-deps]
     cmds:
       - pnpm format:check
       - pnpm lint
 
   test:
     desc: Run the unit and end-to-end tests
-    deps: [install]
+    deps: [host-deps]
     cmds:
       - pnpm test
 
   build:
     desc: Build the site into dist/
-    deps: [install]
+    deps: [host-deps]
     cmds:
       - pnpm build
