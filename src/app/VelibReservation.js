@@ -1,10 +1,10 @@
-var VelibReservation = {
-  checkSession: function () {
+const VelibReservation = {
+  checkSession() {
     if (sessionStorage.getItem('date')) {
       this.countDown()
     }
   },
-  checkStation: function (marker) {
+  checkStation(marker) {
     if (sessionStorage.getItem('station') == marker.name) {
       $('#btnreservation')
         .html(
@@ -13,22 +13,22 @@ var VelibReservation = {
         .addClass('disabled')
         // Replaces the handler that opens a reservation, without stacking.
         .off('click')
-        .on('click', function () {
+        .on('click', () => {
           alert('Vous avez déjà réservé un vélo dans cette station')
           $('#reservation').remove()
         })
     }
   },
   interval: null,
-  countDown: function () {
+  countDown() {
     // Only one countdown at a time, even after a new reservation.
     clearInterval(VelibReservation.interval)
-    VelibReservation.interval = setInterval(function () {
-      var dateExp = Number(sessionStorage.getItem('date')) + 1000 * 60 * 20
-      var dateNow = new Date().getTime()
-      var expiration = dateExp - dateNow
-      var min = Math.floor((expiration % (1000 * 60 * 60)) / (1000 * 60))
-      var sec = Math.floor((expiration % (1000 * 60)) / 1000)
+    VelibReservation.interval = setInterval(() => {
+      const dateExp = Number(sessionStorage.getItem('date')) + 1000 * 60 * 20
+      const dateNow = new Date().getTime()
+      const expiration = dateExp - dateNow
+      const min = Math.floor((expiration % (1000 * 60 * 60)) / (1000 * 60))
+      const sec = Math.floor((expiration % (1000 * 60)) / 1000)
       if (min >= 0 && sec >= 0) {
         $('#isReservation').html(
           '1 réservation à la station : ' +
@@ -45,9 +45,9 @@ var VelibReservation = {
       }
     }, 1000)
   },
-  createBlock: function (marker) {
+  createBlock(marker) {
     this.removeBlock()
-    var block =
+    const block =
       '<div id="reservation" class="grid-example col s12 m6 l4 xl3 green accent-3"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
       VelibInfo.escape(marker.name) +
       '</p></div>'
@@ -57,15 +57,15 @@ var VelibReservation = {
     }
     VelibCanvas.createCanvas(marker)
   },
-  destroyBlock: function () {
+  destroyBlock() {
     // Removes this block only, not one opened meanwhile for another station.
-    var block = $('#reservation')
-    block.fadeOut(800, function () {
+    const block = $('#reservation')
+    block.fadeOut(800, () => {
       block.remove()
     })
   },
-  move: function () {
-    var elem = $('#reservation')
+  move() {
+    const elem = $('#reservation')
     $('html, body').animate(
       {
         scrollTop: elem.offset().top,
@@ -73,31 +73,31 @@ var VelibReservation = {
       1000,
     )
   },
-  removeBike: function (marker) {
+  removeBike(marker) {
     // Computed from the station data, not from the number on screen, so
     // that showing the panel again never takes off another bike.
     if (sessionStorage.getItem('station') == marker.name) {
-      var left = Math.max(marker.available_bikes - 1, 0)
+      const left = Math.max(marker.available_bikes - 1, 0)
       $('#available_bike').text(left)
       sessionStorage.setItem('bikes', left)
     }
   },
-  removeBlock: function () {
+  removeBlock() {
     $('#reservation').remove()
   },
-  sessionSave: function (date, marker) {
+  sessionSave(date, marker) {
     sessionStorage.setItem('date', date)
     sessionStorage.setItem('station', marker.name)
     sessionStorage.setItem('bikes', marker.available_bikes)
   },
-  validate: function (marker) {
-    $('#valider').click(function () {
+  validate(marker) {
+    $('#valider').click(() => {
       if (!VelibCanvas.hasSignature()) {
         alert('Veuillez signer avant de valider la réservation')
         return
       }
       VelibMarker.stop()
-      var dateNow = new Date().getTime()
+      const dateNow = new Date().getTime()
       VelibReservation.sessionSave(dateNow, marker)
       VelibReservation.checkStation(marker)
       VelibReservation.countDown()
