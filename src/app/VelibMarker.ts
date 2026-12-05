@@ -1,7 +1,7 @@
 import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarkerCluster } from './VelibMarkerCluster.ts'
-import { VelibOpenData } from './VelibOpenData.ts'
 import { VelibReservation } from './VelibReservation.ts'
+import { state } from './state.ts'
 import { markerIcon, stationColor } from './station.ts'
 import type { Station, StationColor, StationMarker } from './types.ts'
 
@@ -13,9 +13,7 @@ export const VelibMarker = {
     marker.setAnimation(google.maps.Animation.BOUNCE)
   },
   check(marker: StationMarker) {
-    const sessionStation = sessionStorage.getItem('station')
-    const station = marker.name
-    if (sessionStation == station) {
+    if (state.isReserved(marker.name)) {
       marker.icon = markerIcon('reserved')
       VelibMarker.animate(marker)
     }
@@ -36,7 +34,7 @@ export const VelibMarker = {
     return this.image
   },
   initMarkers() {
-    VelibOpenData.locations.forEach((s) => {
+    state.stations.forEach((s) => {
       VelibMarker.icon(s)
       // The station data is stored on the marker itself.
       const marker = new google.maps.Marker({
@@ -65,11 +63,11 @@ export const VelibMarker = {
     VelibMarkerCluster.init()
   },
   stop() {
-    const sessionStation = sessionStorage.getItem('station')
-    for (let i = 0; i < VelibMarker.locations.length; i++) {
-      if (sessionStation == VelibMarker.locations[i].name) {
-        VelibMarker.locations[i].setAnimation(null)
-        VelibMarker.locations[i].icon = VelibMarker.locations[i].defaultIcon
+    // The station of the previous reservation, if any, looks normal again.
+    for (const marker of VelibMarker.locations) {
+      if (state.isReserved(marker.name)) {
+        marker.setAnimation(null)
+        marker.icon = marker.defaultIcon
       }
     }
   },

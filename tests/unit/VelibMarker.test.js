@@ -24,6 +24,7 @@ describe('VelibMarker.icon', () => {
 describe('VelibMarker.stop', () => {
   it('gives the reserved station its own icon back', () => {
     sessionStorage.setItem('station', 'GARE PART-DIEU')
+    sessionStorage.setItem('date', String(Date.now()))
     const emptyStation = {
       name: 'GARE PART-DIEU',
       icon: 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png',
