@@ -1,10 +1,12 @@
-import { VelibInfo } from './VelibInfo.js'
-import { VelibMarkerCluster } from './VelibMarkerCluster.js'
-import { VelibOpenData } from './VelibOpenData.js'
-import { VelibReservation } from './VelibReservation.js'
+import { VelibInfo } from './VelibInfo.ts'
+import { VelibMarkerCluster } from './VelibMarkerCluster.ts'
+import { VelibOpenData } from './VelibOpenData.ts'
+import { VelibReservation } from './VelibReservation.ts'
 
 export const VelibMarker = {
   locations: [],
+  image: '',
+  bgcolor: '',
   animate(marker) {
     marker.setAnimation(google.maps.Animation.BOUNCE)
   },
@@ -44,6 +46,7 @@ export const VelibMarker = {
   initMarkers() {
     VelibOpenData.locations.forEach((s) => {
       VelibMarker.icon(s)
+      // The station data is stored on the marker itself (typed in a later step).
       const marker = new google.maps.Marker({
         address: s.address,
         available_bike_stands: s.available_bike_stands,
@@ -62,7 +65,7 @@ export const VelibMarker = {
         // Kept to restore the icon when a reservation ends.
         defaultIcon: VelibMarker.image,
         bgcolor: VelibMarker.bgcolor,
-      })
+      } as google.maps.MarkerOptions)
       VelibMarker.check(marker)
       VelibMarker.click(marker)
       VelibMarker.locations.push(marker)

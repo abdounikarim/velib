@@ -1,5 +1,5 @@
-import { VelibOpenData } from './VelibOpenData.js'
-import { VelibReservation } from './VelibReservation.js'
+import { VelibOpenData } from './VelibOpenData.ts'
+import { VelibReservation } from './VelibReservation.ts'
 
 $(document).ready(() => {
   $('.button-collapse').sideNav()
