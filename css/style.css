@@ -276,11 +276,16 @@ nav ul a {
   color: white;
 }
 @media (max-width: 991px) {
-  /* The menu button sits on the left, the logo in the middle. */
+  /* The menu button comes first, then the logo; the language menu on the right. */
   .brand-logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    order: 1;
+    font-size: 1.6rem;
+  }
+  #menuButton {
+    order: 0;
+  }
+  .nav-wrapper > div:last-child {
+    order: 2;
   }
 }
 @media (min-width: 600px) {
@@ -344,4 +349,16 @@ nav ul a {
 .button[aria-pressed='false'] {
   background-color: white;
   color: var(--color-secondary);
+}
+
+/* Language menu, in the navigation bar. */
+.language-select {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  background: transparent;
+  color: white;
+}
+.language-select option {
+  color: black;
 }

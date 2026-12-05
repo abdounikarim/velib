@@ -1,3 +1,4 @@
+import { locale, t } from './i18n/index.ts'
 // Pure functions: no DOM, no Google Maps, no storage. Covered by unit tests.
 import type { MarkerState } from './maps/map-provider.ts'
 import type { Station, StationColor } from './types.ts'
@@ -27,14 +28,14 @@ export function pinColors(color: MarkerState): {
   }[color]
 }
 
-/** "Oui" or "Non" for the bonus flag, already translated or not. */
-export function bonusLabel(bonus: boolean | string): 'Oui' | 'Non' {
-  return bonus === true || bonus === 'Oui' ? 'Oui' : 'Non'
+/** Yes or No for the bonus flag, in the current language. */
+export function bonusLabel(bonus: boolean): string {
+  return t(bonus ? 'panel.yes' : 'panel.no')
 }
 
-/** "Ouverte" or "Fermée" for the API status, already translated or not. */
-export function statusLabel(status: string): 'Ouverte' | 'Fermée' {
-  return status === 'OPEN' || status === 'Ouverte' ? 'Ouverte' : 'Fermée'
+/** Open or Closed for the station status, in the current language. */
+export function statusLabel(status: string): string {
+  return t(status === 'OPEN' ? 'panel.open' : 'panel.closed')
 }
 
 /**
@@ -59,5 +60,5 @@ export function bikesLeftAfterReservation(availableBikes: number): number {
 
 /** Time of day of a data update, as the app shows it: 14:05. */
 export function timeLabel(timestamp: number): string {
-  return new Date(timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+  return new Date(timestamp).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })
 }

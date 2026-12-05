@@ -27,12 +27,10 @@ export interface StationMarker {
   available_bike_stands: number
   available_bikes: number
   bike_stands: number
-  /** From the API, then 'Oui' or 'Non' once the panel has shown it. */
-  bonus: boolean | 'Oui' | 'Non'
+  bonus: boolean
   name: string
   number: number
-  /** 'OPEN' or 'CLOSED' from the API, then 'Ouverte' or 'Fermée' once shown. */
-  status: string
+  status: Station['status']
   id: string
   bgcolor: StationColor
 }

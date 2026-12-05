@@ -1,4 +1,5 @@
 import { byId, fadeIn, fadeOut, html, scrollToElement } from './dom.ts'
+import { t } from './i18n/index.ts'
 import { showNotice } from './notice.ts'
 import { VelibCanvas } from './VelibCanvas.ts'
 import { VelibInfo } from './VelibInfo.ts'
@@ -17,12 +18,11 @@ export const VelibReservation = {
     if (state.isReserved(marker.name)) {
       const button = document.getElementById('btnreservation')
       if (!button) return
-      button.innerHTML =
-        '<span>Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>'
+      button.innerHTML = `<span>${t('button.reserved')}</span> <i aria-hidden="true" class="material-icons">directions_bike</i>`
       button.setAttribute('aria-disabled', 'true')
       // Replaces the handler that opens a reservation, without stacking.
       button.onclick = () => {
-        showNotice('Vous avez déjà réservé un vélo dans cette station')
+        showNotice(t('notice.alreadyBooked'))
         document.getElementById('reservation')?.remove()
       }
     }
@@ -35,24 +35,25 @@ export const VelibReservation = {
       const reservation = state.reservation()
       const left = reservation && remainingTime(reservation.startedAt, Date.now())
       if (reservation && left) {
-        byId('isReservation').textContent =
-          '1 réservation à la station : ' +
-          reservation.station +
-          ' pendant ' +
-          left.minutes +
-          ' minutes et ' +
-          left.seconds +
-          ' secondes'
+        // The countdown sets its own text: a language change must not reset it.
+        delete byId('isReservation').dataset.i18n
+        byId('isReservation').textContent = t('reservation.running', {
+          station: reservation.station,
+          minutes: left.minutes,
+          seconds: left.seconds,
+        })
       } else {
         clearInterval(VelibReservation.interval)
-        byId('isReservation').textContent = 'Réservation expirée'
+        byId('isReservation').dataset.i18n = 'reservation.expired'
+        byId('isReservation').textContent = t('reservation.expired')
       }
     }, 1000)
   },
   createBlock(marker: StationMarker) {
     this.removeBlock()
     const block =
-      '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 bg-station-green"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
+      '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 bg-station-green">' +
+      `<h4>${t('reservation.title')}</h4><p>${t('reservation.at')} <br>` +
       VelibInfo.escape(marker.name) +
       '</p></div>'
     const element = html(block)
@@ -86,7 +87,7 @@ export const VelibReservation = {
   validate(marker: StationMarker) {
     byId('valider').addEventListener('click', () => {
       if (!VelibCanvas.hasSignature()) {
-        showNotice('Veuillez signer avant de valider la réservation')
+        showNotice(t('notice.sign'))
         return
       }
       VelibMarker.stop()

@@ -1,5 +1,6 @@
 // The station list: the same stations as the map, as a searchable list.
 import { byId } from './dom.ts'
+import { t } from './i18n/index.ts'
 import type { StationMarker } from './types.ts'
 
 /** Lower case, without accents, to compare what users type with names. */
@@ -20,12 +21,11 @@ export function filterStations(markers: StationMarker[], query: string): Station
 
 /** What the list says about a station's bikes and stands. */
 export function availabilityLabel(marker: StationMarker): string {
-  if (marker.bgcolor === 'red') return 'Fermée'
-  const bikes = marker.available_bikes
-  const stands = marker.available_bike_stands
+  if (marker.bgcolor === 'red') return t('panel.closed')
   return (
-    `${bikes} vélo${bikes > 1 ? 's' : ''} disponible${bikes > 1 ? 's' : ''}, ` +
-    `${stands} place${stands > 1 ? 's' : ''} libre${stands > 1 ? 's' : ''}`
+    t('list.bikes', { count: marker.available_bikes }) +
+    ', ' +
+    t('list.stands', { count: marker.available_bike_stands })
   )
 }
 
@@ -78,8 +78,6 @@ export const StationList = {
     })
     byId('stations').replaceChildren(...items)
     byId('stationCount').textContent =
-      shown.length === 0
-        ? 'Aucune station trouvée'
-        : `${shown.length} station${shown.length > 1 ? 's' : ''}`
+      shown.length === 0 ? t('list.none') : t('list.count', { count: shown.length })
   },
 }

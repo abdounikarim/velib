@@ -1,3 +1,5 @@
+import { onLanguageChange, t } from './i18n/index.ts'
+
 /**
  * The slideshow: slides scroll and snap in a track, with previous and next
  * buttons and one button per slide. Previous and next wrap around.
@@ -11,7 +13,6 @@ export function initSlideshow(root: HTMLElement) {
   const buttons = slides.map((_, index) => {
     const button = document.createElement('button')
     button.type = 'button'
-    button.setAttribute('aria-label', `Diapositive ${index + 1}`)
     button.addEventListener('click', () => goTo(index))
     dots.append(button)
     return button
@@ -42,5 +43,20 @@ export function initSlideshow(root: HTMLElement) {
   })
   // Swipes and scrolls move the slides too: keep the buttons in step.
   track.addEventListener('scroll', () => showCurrent(current()), { passive: true })
+  // Labels in the current language, again whenever it changes.
+  const label = () => {
+    slides.forEach((slide, index) => {
+      slide.setAttribute('aria-roledescription', t('slideshow.slide'))
+      slide.setAttribute(
+        'aria-label',
+        t('slideshow.position', { n: index + 1, total: slides.length }),
+      )
+    })
+    buttons.forEach((button, index) => {
+      button.setAttribute('aria-label', t('slideshow.goTo', { n: index + 1 }))
+    })
+  }
+  label()
+  onLanguageChange(label)
   showCurrent(0)
 }
