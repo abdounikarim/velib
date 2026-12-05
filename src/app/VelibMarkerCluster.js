@@ -1,7 +1,11 @@
-const VelibMarkerCluster = {
+import { MarkerClusterer } from '@googlemaps/markerclusterer'
+import { VelibMap } from './VelibMap.js'
+import { VelibMarker } from './VelibMarker.js'
+
+export const VelibMarkerCluster = {
   clusterer: null,
   init() {
-    VelibMarkerCluster.clusterer = new markerClusterer.MarkerClusterer({
+    VelibMarkerCluster.clusterer = new MarkerClusterer({
       map: VelibMap.map,
       markers: VelibMarker.locations,
     })
@@ -10,5 +14,5 @@ const VelibMarkerCluster = {
   },
 }
 
-// Shared as a global until the app is split into ES modules.
+// Read by the end-to-end tests until the next step.
 window.VelibMarkerCluster = VelibMarkerCluster

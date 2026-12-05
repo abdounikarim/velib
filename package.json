@@ -28,6 +28,7 @@
     "@playwright/test": "^1.65.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
