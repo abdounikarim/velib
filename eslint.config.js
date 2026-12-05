@@ -1,7 +1,7 @@
 import js from '@eslint/js'
 import globals from 'globals'
 
-// The app objects that the classic scripts in public/js share as globals.
+// The app objects that the scripts in src/app share as globals.
 const appGlobals = Object.fromEntries(
   [
     'VelibCanvas',
@@ -18,9 +18,8 @@ export default [
   { ignores: ['dist/', 'coverage/', 'playwright-report/', 'test-results/'] },
   js.configs.recommended,
   {
-    files: ['public/js/**/*.js'],
+    files: ['src/app/**/*.js'],
     languageOptions: {
-      sourceType: 'script',
       globals: {
         ...globals.browser,
         ...globals.jquery,
@@ -32,7 +31,6 @@ export default [
     rules: {
       // Each file defines one of the shared globals above.
       'no-redeclare': ['error', { builtinGlobals: false }],
-      'no-unused-vars': ['error', { vars: 'local' }],
     },
   },
   {

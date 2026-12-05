@@ -14,3 +14,6 @@ var VelibMap = {
     return VelibMap.map
   },
 }
+
+// Shared as a global until the app is split into ES modules.
+window.VelibMap = VelibMap
