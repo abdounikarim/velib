@@ -9,7 +9,7 @@ import { initMenu } from './menu.ts'
 import { initSlideshow } from './slideshow.ts'
 import { StationList } from './station-list.ts'
 
-function start() {
+export function start() {
   initLanguage(document.querySelector<HTMLSelectElement>('#language'))
   onLanguageChange(() => {
     StationList.render()
@@ -34,6 +34,3 @@ function start() {
     VelibOpenData.getData()
   })
 }
-
-// Module scripts run once the page is parsed.
-start()
