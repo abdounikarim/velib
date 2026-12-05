@@ -33,9 +33,14 @@ test.describe('Map', () => {
     const map = page.locator('#map')
 
     // Zoom in until the clusters split into station pins, then click one.
+    // Wait for each zoom animation to end, so clicks never hit moving markers.
     const pin = map.locator('.station-pin').first()
+    const settled = () => expect(map).not.toHaveClass(/leaflet-zoom-anim/)
+    await expect.poll(() => page.evaluate(() => (window.__markers || []).length)).toBeGreaterThan(0)
+    await settled()
     while (!(await pin.isVisible())) {
       await map.locator('.marker-cluster').first().click()
+      await settled()
     }
     await pin.click()
 

@@ -6,6 +6,8 @@ const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 /** Checks the page against WCAG 2.2 AA, apart from the map provider's own markup. */
 async function audit(page) {
+  // Icon buttons read their ligature text until the icon font is loaded.
+  await page.evaluate(() => document.fonts.ready.then(() => true))
   const results = await new AxeBuilder({ page }).withTags(WCAG_AA).exclude('#map').analyze()
   const summary = results.violations.map((v) => ({
     id: v.id,
