@@ -49,6 +49,20 @@ test.describe('Language', () => {
     )
   })
 
+  for (const [lang, heading, button] of [
+    ['es', 'Reserva de bicicletas', 'Diapositiva siguiente'],
+    ['nl', 'Fietsen reserveren', 'Volgende dia'],
+    ['de', 'Fahrradreservierung', 'Nächste Folie'],
+  ]) {
+    test(`switches the page to ${lang}`, async ({ page }) => {
+      await page.getByLabel('Langue').selectOption(lang)
+
+      await expect(page.locator('html')).toHaveAttribute('lang', lang)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+      await expect(page.getByRole('button', { name: button })).toBeVisible()
+    })
+  }
+
   test('translates the open station panel at once', async ({ page }) => {
     await clickStation(page, STATION)
     await expect(page.locator('#infos')).toContainText('Station : Ouverte')
