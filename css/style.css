@@ -164,3 +164,12 @@ footer a {
 #notice::backdrop {
   background: rgba(0, 0, 0, 0.4);
 }
+
+/* Keyboard focus stays visible on every control. */
+a:focus-visible,
+button:focus-visible,
+canvas:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}
