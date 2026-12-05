@@ -1,3 +1,4 @@
+import { byId } from './dom.ts'
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
 import { GbfsSource } from './sources/gbfs-source.ts'
@@ -13,16 +14,16 @@ export const VelibOpenData = {
   /** When the stations last loaded, in milliseconds since the epoch. */
   lastUpdate: null as number | null,
   async getData() {
-    $('#dataError').prop('hidden', true)
-    $('#dataLoading').prop('hidden', false)
+    byId('dataError').hidden = true
+    byId('dataLoading').hidden = false
     try {
       state.stations = await VelibOpenData.source.fetchStations()
     } catch (error) {
       console.error(error)
-      $('#dataError').prop('hidden', false)
+      byId('dataError').hidden = false
       return
     } finally {
-      $('#dataLoading').prop('hidden', true)
+      byId('dataLoading').hidden = true
     }
     VelibOpenData.lastUpdate = Date.now()
     // Markers need the map: create them once it is ready (B18).
@@ -45,13 +46,13 @@ export const VelibOpenData = {
     } catch (error) {
       console.error(error)
       if (VelibOpenData.lastUpdate !== null) {
-        $('#dataStaleTime').text(timeLabel(VelibOpenData.lastUpdate))
+        byId('dataStaleTime').textContent = timeLabel(VelibOpenData.lastUpdate)
       }
-      $('#dataStale').prop('hidden', false)
+      byId('dataStale').hidden = false
       return
     }
     VelibOpenData.lastUpdate = Date.now()
-    $('#dataStale').prop('hidden', true)
+    byId('dataStale').hidden = true
     VelibMarker.update(state.stations)
   },
 }

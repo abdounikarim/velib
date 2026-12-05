@@ -1,3 +1,4 @@
+import { byId, escapeHtml, fadeIn, html, scrollToElement } from './dom.ts'
 import { showNotice } from './notice.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import { bonusLabel, statusLabel } from './station.ts'
@@ -9,17 +10,17 @@ export const VelibInfo = {
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
       button =
         '<div id="blockReservation"><button class="button" id="btnreservation"><span>Réserver</span> <i aria-hidden="true" class="material-icons">check_circle</i></button></div>'
-      $('#infos').append(button)
+      byId('infos').append(html(button))
       this.reservation(marker)
     } else if (marker.status == 'Ouverte' && marker.available_bikes == 0) {
       button =
         '<div id="blockNoReservation"><button class="button" aria-disabled="true" id="btnnoreservation"><span>Aucun vélo disponible</span> <i aria-hidden="true" class="material-icons">directions_bike</i></button></div>'
-      $('#infos').append(button)
+      byId('infos').append(html(button))
       this.noReservation()
     } else {
       button =
         '<div id="blockClosed"><button class="button" aria-disabled="true" id="btnclosed"><span>Fermée</span> <i aria-hidden="true" class="material-icons">cancel</i></button></div>'
-      $('#infos').append(button)
+      byId('infos').append(html(button))
       this.closed()
     }
   },
@@ -32,7 +33,7 @@ export const VelibInfo = {
     return marker.status
   },
   closed() {
-    $('#btnclosed').click(() => {
+    byId('btnclosed').addEventListener('click', () => {
       showNotice('Cette station est fermée, pas de réservation possible')
     })
   },
@@ -42,7 +43,7 @@ export const VelibInfo = {
     ]
     this.checkBonus(marker)
     this.checkStatus(marker)
-    $('#map').after(
+    const infos = html(
       '<div id="infos" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 ' +
         bgcolor +
         '">' +
@@ -70,62 +71,48 @@ export const VelibInfo = {
         '</span></p>' +
         '</div>',
     )
-    $('#infos').hide().fadeIn(2000)
+    byId('map').after(infos)
+    fadeIn(infos, 2000)
     this.canBook(marker)
     if (this.responsive() < 600) {
       const backToMap =
         '<br><div id="backToMap"><button class="button button-secondary" id="btnback"><span>Retour à la carte</span> <i aria-hidden="true" class="material-icons">map</i></button></div>'
-      $('#infos').append(backToMap)
+      infos.append(...html('<div>' + backToMap + '</div>').childNodes)
       this.move()
     }
   },
   destroyBlock() {
-    $('#infos').remove()
+    document.getElementById('infos')?.remove()
   },
   // Station names and addresses come from the API: never insert them as HTML.
   escape(text: string) {
-    return $('<div>').text(text).html()
+    return escapeHtml(text)
   },
   move() {
-    $('#btnback').click(() => {
-      const elem = $('#map')
-      $('html, body').animate(
-        {
-          scrollTop: elem.offset()?.top ?? 0,
-        },
-        1000,
-      )
-    })
-    const elem = $('#infos')
-    $('html, body').animate(
-      {
-        scrollTop: elem.offset()?.top ?? 0,
-      },
-      1000,
-    )
+    byId('btnback').addEventListener('click', () => scrollToElement(byId('map')))
+    scrollToElement(byId('infos'))
   },
   noReservation() {
-    $('#btnnoreservation').click(() => {
+    byId('btnnoreservation').addEventListener('click', () => {
       showNotice("Cette station n'a pas de vélo disponible, pas de réservation possible")
     })
   },
   reduceMap() {
     // The station panel goes next to the map on large screens.
-    $('#map').addClass('lg:col-span-8 xl:col-span-9')
+    byId('map').classList.add('lg:col-span-8', 'xl:col-span-9')
   },
   responsive() {
-    const width = $(window).width() ?? 0
-    return width
+    return document.documentElement.clientWidth
   },
   reservation(marker: StationMarker) {
-    $('#btnreservation')
-      .off('click')
-      .on('click', () => {
-        // Once the reservation block is open, the button does nothing more.
-        if ($('#btnreservation').attr('aria-disabled') === 'true') return
-        $('#btnreservation').attr('aria-disabled', 'true')
-        VelibReservation.createBlock(marker)
-      })
+    const button = byId('btnreservation')
+    // onclick, so that checkStation can replace this handler.
+    button.onclick = () => {
+      // Once the reservation block is open, the button does nothing more.
+      if (button.getAttribute('aria-disabled') === 'true') return
+      button.setAttribute('aria-disabled', 'true')
+      VelibReservation.createBlock(marker)
+    }
   },
   show(marker: StationMarker) {
     this.destroyBlock()

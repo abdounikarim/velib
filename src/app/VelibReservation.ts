@@ -1,3 +1,4 @@
+import { byId, fadeIn, fadeOut, html, scrollToElement } from './dom.ts'
 import { showNotice } from './notice.ts'
 import { VelibCanvas } from './VelibCanvas.ts'
 import { VelibInfo } from './VelibInfo.ts'
@@ -14,17 +15,16 @@ export const VelibReservation = {
   },
   checkStation(marker: StationMarker) {
     if (state.isReserved(marker.name)) {
-      $('#btnreservation')
-        .html(
-          '<span>Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>',
-        )
-        .attr('aria-disabled', 'true')
-        // Replaces the handler that opens a reservation, without stacking.
-        .off('click')
-        .on('click', () => {
-          showNotice('Vous avez déjà réservé un vélo dans cette station')
-          $('#reservation').remove()
-        })
+      const button = document.getElementById('btnreservation')
+      if (!button) return
+      button.innerHTML =
+        '<span>Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>'
+      button.setAttribute('aria-disabled', 'true')
+      // Replaces the handler that opens a reservation, without stacking.
+      button.onclick = () => {
+        showNotice('Vous avez déjà réservé un vélo dans cette station')
+        document.getElementById('reservation')?.remove()
+      }
     }
   },
   interval: undefined as number | undefined,
@@ -35,18 +35,17 @@ export const VelibReservation = {
       const reservation = state.reservation()
       const left = reservation && remainingTime(reservation.startedAt, Date.now())
       if (reservation && left) {
-        $('#isReservation').html(
+        byId('isReservation').textContent =
           '1 réservation à la station : ' +
-            VelibInfo.escape(reservation.station) +
-            ' pendant ' +
-            left.minutes +
-            ' minutes et ' +
-            left.seconds +
-            ' secondes',
-        )
+          reservation.station +
+          ' pendant ' +
+          left.minutes +
+          ' minutes et ' +
+          left.seconds +
+          ' secondes'
       } else {
         clearInterval(VelibReservation.interval)
-        $('#isReservation').html('Réservation expirée')
+        byId('isReservation').textContent = 'Réservation expirée'
       }
     }, 1000)
   },
@@ -56,7 +55,9 @@ export const VelibReservation = {
       '<div id="reservation" class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 bg-station-green"><h4>Réservation</h4><p>Réserver un vélo à la station : <br>' +
       VelibInfo.escape(marker.name) +
       '</p></div>'
-    $(block).insertAfter('#infos').hide().fadeIn(2000)
+    const element = html(block)
+    byId('infos').after(element)
+    fadeIn(element, 2000)
     if (VelibInfo.responsive() < 600) {
       this.move()
     }
@@ -64,32 +65,26 @@ export const VelibReservation = {
   },
   destroyBlock() {
     // Removes this block only, not one opened meanwhile for another station.
-    const block = $('#reservation')
-    block.fadeOut(800, () => {
-      block.remove()
-    })
+    const block = document.getElementById('reservation')
+    if (!block) return
+    fadeOut(block, 800, () => block.remove())
   },
   move() {
-    const elem = $('#reservation')
-    $('html, body').animate(
-      {
-        scrollTop: elem.offset()?.top ?? 0,
-      },
-      1000,
-    )
+    scrollToElement(byId('reservation'))
   },
   removeBike(marker: StationMarker) {
     // Computed from the station data, not from the number on screen, so
     // that showing the panel again never takes off another bike.
     if (state.isReserved(marker.name)) {
-      $('#available_bike').text(bikesLeftAfterReservation(marker.available_bikes))
+      const bikes = document.getElementById('available_bike')
+      if (bikes) bikes.textContent = String(bikesLeftAfterReservation(marker.available_bikes))
     }
   },
   removeBlock() {
-    $('#reservation').remove()
+    document.getElementById('reservation')?.remove()
   },
   validate(marker: StationMarker) {
-    $('#valider').click(() => {
+    byId('valider').addEventListener('click', () => {
       if (!VelibCanvas.hasSignature()) {
         showNotice('Veuillez signer avant de valider la réservation')
         return
