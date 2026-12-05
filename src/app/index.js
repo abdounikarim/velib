@@ -3,4 +3,7 @@ $(document).ready(function () {
   $('.carousel.carousel-slider').carousel({ indicators: true })
   VelibReservation.checkSession()
   VelibOpenData.getData()
+  $('#retryData').on('click', function () {
+    VelibOpenData.getData()
+  })
 })
