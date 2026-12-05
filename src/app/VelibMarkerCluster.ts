@@ -3,7 +3,7 @@ import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
 
 export const VelibMarkerCluster = {
-  clusterer: null,
+  clusterer: null as MarkerClusterer | null,
   init() {
     VelibMarkerCluster.clusterer = new MarkerClusterer({
       map: VelibMap.map,

@@ -9,7 +9,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "strict": false,
+    "strict": true,
     "types": ["vite/client", "google.maps", "jquery"]
   },
   "include": ["src"]

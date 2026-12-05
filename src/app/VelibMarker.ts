@@ -2,15 +2,16 @@ import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarkerCluster } from './VelibMarkerCluster.ts'
 import { VelibOpenData } from './VelibOpenData.ts'
 import { VelibReservation } from './VelibReservation.ts'
+import type { Station, StationColor, StationMarker } from './types.ts'
 
 export const VelibMarker = {
-  locations: [],
+  locations: [] as StationMarker[],
   image: '',
-  bgcolor: '',
-  animate(marker) {
+  bgcolor: 'green' as StationColor,
+  animate(marker: StationMarker) {
     marker.setAnimation(google.maps.Animation.BOUNCE)
   },
-  check(marker) {
+  check(marker: StationMarker) {
     const sessionStation = sessionStorage.getItem('station')
     const station = marker.name
     if (sessionStation == station) {
@@ -18,7 +19,7 @@ export const VelibMarker = {
       VelibMarker.animate(marker)
     }
   },
-  click(marker) {
+  click(marker: StationMarker) {
     //Recharger les données au clic sur un marker
     //OpenData.getData();
     marker.addListener('click', () => {
@@ -28,7 +29,7 @@ export const VelibMarker = {
       VelibReservation.removeBike(marker)
     })
   },
-  icon(marker) {
+  icon(marker: Pick<Station, 'status' | 'available_bikes'>) {
     if (marker.status === 'OPEN' && marker.available_bikes > 0) {
       this.image = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
       this.bgcolor = 'green'
@@ -46,7 +47,7 @@ export const VelibMarker = {
   initMarkers() {
     VelibOpenData.locations.forEach((s) => {
       VelibMarker.icon(s)
-      // The station data is stored on the marker itself (typed in a later step).
+      // The station data is stored on the marker itself.
       const marker = new google.maps.Marker({
         address: s.address,
         available_bike_stands: s.available_bike_stands,
@@ -65,7 +66,7 @@ export const VelibMarker = {
         // Kept to restore the icon when a reservation ends.
         defaultIcon: VelibMarker.image,
         bgcolor: VelibMarker.bgcolor,
-      } as google.maps.MarkerOptions)
+      } as google.maps.MarkerOptions) as StationMarker
       VelibMarker.check(marker)
       VelibMarker.click(marker)
       VelibMarker.locations.push(marker)

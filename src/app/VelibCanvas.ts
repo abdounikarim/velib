@@ -1,8 +1,11 @@
 import { VelibReservation } from './VelibReservation.ts'
+import type { StationMarker } from './types.ts'
+
+type PointerAction = 'down' | 'move' | 'up' | 'out'
 
 export const VelibCanvas = {
-  canvas: null,
-  ctx: null,
+  canvas: null as HTMLCanvasElement | null,
+  ctx: null as CanvasRenderingContext2D | null,
   width: 0,
   height: 0,
   currX: 0,
@@ -13,10 +16,10 @@ export const VelibCanvas = {
   dot_flag: false,
   clearCanvas() {
     $('#deleteCanvas').click(() => {
-      VelibCanvas.ctx.clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
+      VelibCanvas.context().clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
     })
   },
-  createCanvas(marker) {
+  createCanvas(marker: StationMarker) {
     const block =
       '<div id="divCanvas">' +
       '<canvas id="canvas" height="290" width="300"></canvas>' +
@@ -30,17 +33,17 @@ export const VelibCanvas = {
     VelibReservation.validate(marker)
   },
   draw() {
-    VelibCanvas.ctx.beginPath()
-    VelibCanvas.ctx.moveTo(VelibCanvas.prevX, VelibCanvas.prevY)
-    VelibCanvas.ctx.lineTo(VelibCanvas.currX, VelibCanvas.currY)
-    VelibCanvas.ctx.strokeStyle = 'black'
-    VelibCanvas.ctx.lineWidth = 5
-    VelibCanvas.ctx.stroke()
-    VelibCanvas.ctx.closePath()
+    VelibCanvas.context().beginPath()
+    VelibCanvas.context().moveTo(VelibCanvas.prevX, VelibCanvas.prevY)
+    VelibCanvas.context().lineTo(VelibCanvas.currX, VelibCanvas.currY)
+    VelibCanvas.context().strokeStyle = 'black'
+    VelibCanvas.context().lineWidth = 5
+    VelibCanvas.context().stroke()
+    VelibCanvas.context().closePath()
   },
   events() {
     // Pointer Events cover the mouse, fingers and pens alike.
-    const actions = {
+    const actions: Record<string, PointerAction> = {
       pointerdown: 'down',
       pointermove: 'move',
       pointerup: 'up',
@@ -48,13 +51,33 @@ export const VelibCanvas = {
       pointerleave: 'out',
     }
     Object.keys(actions).forEach((type) => {
-      VelibCanvas.canvas.addEventListener(type, (e) => {
+      VelibCanvas.element().addEventListener(type, (e) => {
+        if (!(e instanceof PointerEvent)) return
         VelibCanvas.launch(actions[type], e)
       })
     })
   },
+  /** The signature canvas, once initCanvas has found it. */
+  element(): HTMLCanvasElement {
+    if (!VelibCanvas.canvas) {
+      throw new Error('The signature canvas is not initialized')
+    }
+    return VelibCanvas.canvas
+  },
+  /** Its 2D drawing context. */
+  context(): CanvasRenderingContext2D {
+    if (!VelibCanvas.ctx) {
+      throw new Error('The signature canvas has no 2D context')
+    }
+    return VelibCanvas.ctx
+  },
   hasSignature() {
-    const pixels = VelibCanvas.ctx.getImageData(0, 0, VelibCanvas.width, VelibCanvas.height).data
+    const pixels = VelibCanvas.context().getImageData(
+      0,
+      0,
+      VelibCanvas.width,
+      VelibCanvas.height,
+    ).data
     for (let i = 3; i < pixels.length; i += 4) {
       if (pixels[i] > 0) {
         return true
@@ -68,10 +91,14 @@ export const VelibCanvas = {
     VelibCanvas.clearCanvas()
   },
   initCanvas() {
-    VelibCanvas.canvas = document.querySelector('#canvas')
-    VelibCanvas.ctx = VelibCanvas.canvas.getContext('2d')
-    VelibCanvas.height = VelibCanvas.canvas.height
-    VelibCanvas.width = VelibCanvas.canvas.width
+    const canvas = document.querySelector<HTMLCanvasElement>('#canvas')
+    if (!canvas) {
+      throw new Error('The signature canvas is missing')
+    }
+    VelibCanvas.canvas = canvas
+    VelibCanvas.ctx = canvas.getContext('2d')
+    VelibCanvas.height = canvas.height
+    VelibCanvas.width = canvas.width
     VelibCanvas.currX = 0
     VelibCanvas.currY = 0
     VelibCanvas.prevX = 0
@@ -79,12 +106,13 @@ export const VelibCanvas = {
     VelibCanvas.flag = false
     VelibCanvas.dot_flag = false
   },
-  launch(action, e) {
+  launch(action: PointerAction, e: PointerEvent) {
     e.preventDefault()
     // The canvas is drawn at a different size than its pixel size.
-    const rect = VelibCanvas.canvas.getBoundingClientRect()
-    const eX = ((e.clientX - rect.left) * VelibCanvas.canvas.width) / rect.width
-    const eY = ((e.clientY - rect.top) * VelibCanvas.canvas.height) / rect.height
+    const canvas = VelibCanvas.element()
+    const rect = canvas.getBoundingClientRect()
+    const eX = ((e.clientX - rect.left) * canvas.width) / rect.width
+    const eY = ((e.clientY - rect.top) * canvas.height) / rect.height
     if (action == 'down') {
       VelibCanvas.prevX = VelibCanvas.currX
       VelibCanvas.prevY = VelibCanvas.currY
@@ -93,10 +121,10 @@ export const VelibCanvas = {
       VelibCanvas.flag = true
       VelibCanvas.dot_flag = true
       if (VelibCanvas.dot_flag) {
-        VelibCanvas.ctx.beginPath()
-        VelibCanvas.ctx.fillStyle = 'black'
-        VelibCanvas.ctx.fillRect(VelibCanvas.currX, VelibCanvas.currY, 2, 2)
-        VelibCanvas.ctx.closePath()
+        VelibCanvas.context().beginPath()
+        VelibCanvas.context().fillStyle = 'black'
+        VelibCanvas.context().fillRect(VelibCanvas.currX, VelibCanvas.currY, 2, 2)
+        VelibCanvas.context().closePath()
         VelibCanvas.dot_flag = false
       }
     }
@@ -118,14 +146,14 @@ export const VelibCanvas = {
       const elem = $('#map')
       $('html, body').animate(
         {
-          scrollTop: elem.offset().top,
+          scrollTop: elem.offset()?.top ?? 0,
         },
         1000,
       )
     })
   },
   responsive() {
-    const width = $(window).width()
+    const width = $(window).width() ?? 0
     return width
   },
 }
