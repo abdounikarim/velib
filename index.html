@@ -13,7 +13,7 @@
   </head>
   <body>
     <nav class="light-blue lighten-1" role="navigation">
-      <div class="nav-wrapper container">
+      <div class="nav-wrapper page-container">
         <a id="logo-container" href="index.html" class="brand-logo"
           ><i aria-hidden="true" class="material-icons logoBike">directions_bike</i> Velib</a
         >
@@ -45,13 +45,13 @@
     </nav>
 
     <h1>Réservation de vélibs</h1>
-    <div id="slider_infos" class="center-align">
+    <div id="slider_infos" class="text-center">
       <h2>Avant de réserver !</h2>
       <p>Voici les informations concernant notre application de réservation de vélibs :</p>
     </div>
-    <div class="row">
-      <div class="block_infos_slider">
-        <div class="infos_slider col s12 m4 offset-m2">
+    <div class="mb-5">
+      <div class="block_infos_slider grid grid-cols-12">
+        <div class="infos_slider col-span-12 px-3 md:col-span-4 md:col-start-3">
           <h3>Quelques informations utiles</h3>
           <ul>
             <li>Étape 1 : Cliquez sur un regroupement de marqueur</li>
@@ -59,12 +59,12 @@
             <li>Étape 3 : Appuyez sur réserver</li>
             <li>Étape 4 : Signez et validez</li>
           </ul>
-          <p class="center-align">Vous pouvez récupérez votre vélib</p>
-          <p class="center-align"><img class="bike" src="images/bike.svg" alt="" /></p>
+          <p class="text-center">Vous pouvez récupérez votre vélib</p>
+          <p class="text-center"><img class="bike" src="images/bike.svg" alt="" /></p>
         </div>
         <div
           id="index-banner"
-          class="carousel carousel-slider center col s12 m4"
+          class="carousel carousel-slider center col-span-12 px-3 md:col-span-4"
           data-indicators="true"
         >
           <div class="carousel-item blue darken-1 white-text" href="#one!">
@@ -107,32 +107,42 @@
       </div>
     </div>
 
-    <div class="row">
-      <div id="dataLoading" class="center-align" role="status" hidden>
+    <div id="mapRow" class="mb-5 grid grid-cols-12">
+      <div id="dataLoading" class="col-span-12 px-3 text-center" role="status" hidden>
         <p>Chargement des stations…</p>
         <div class="progress"><div class="indeterminate"></div></div>
       </div>
-      <div id="dataStale" class="card-panel amber lighten-4 center-align" role="status" hidden>
+      <div
+        id="dataStale"
+        class="card-panel amber lighten-4 col-span-12 text-center"
+        role="status"
+        hidden
+      >
         <p>
           La mise à jour des stations a échoué : les données affichées datent de
           <span id="dataStaleTime"></span>. Nouvel essai dans une minute.
         </p>
       </div>
-      <div id="dataError" class="card-panel red lighten-4 center-align" role="alert" hidden>
+      <div
+        id="dataError"
+        class="card-panel red lighten-4 col-span-12 text-center"
+        role="alert"
+        hidden
+      >
         <p>Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.</p>
         <button id="retryData" class="btn red darken-2" type="button">Réessayer</button>
       </div>
-      <div id="map" class="grid-example col s12 m12 l12 xl12"></div>
+      <div id="map" class="col-span-12"></div>
     </div>
     <br />
-    <footer class="page-footer light-blue accent-3 center-align">
-      <div class="container">
-        <div class="row">
+    <footer class="page-footer light-blue accent-3 text-center">
+      <div class="page-container">
+        <div class="mb-5">
           <p id="isReservation" class="white-text">Aucune réservation en cours</p>
         </div>
       </div>
       <div class="footer-copyright">
-        <div class="container">
+        <div class="page-container">
           <span><a href="mentions.html">Mentions légales</a></span>
           <span>
             · Données :
