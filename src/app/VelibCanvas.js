@@ -41,6 +41,15 @@ var VelibCanvas = {
       })
     })
   },
+  hasSignature: function () {
+    var pixels = VelibCanvas.ctx.getImageData(0, 0, VelibCanvas.width, VelibCanvas.height).data
+    for (var i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] > 0) {
+        return true
+      }
+    }
+    return false
+  },
   init: function () {
     VelibCanvas.initCanvas()
     VelibCanvas.events()
