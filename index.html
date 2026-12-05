@@ -86,6 +86,16 @@
     </div>
 
     <div class="row">
+      <div id="dataLoading" class="center-align" role="status" hidden>
+        <p>Chargement des stations…</p>
+        <div class="progress"><div class="indeterminate"></div></div>
+      </div>
+      <div id="dataStale" class="card-panel amber lighten-4 center-align" role="status" hidden>
+        <p>
+          La mise à jour des stations a échoué : les données affichées datent de
+          <span id="dataStaleTime"></span>. Nouvel essai dans une minute.
+        </p>
+      </div>
       <div id="dataError" class="card-panel red lighten-4 center-align" role="alert" hidden>
         <p>Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.</p>
         <button id="retryData" class="btn red darken-2" type="button">Réessayer</button>

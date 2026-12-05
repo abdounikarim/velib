@@ -39,5 +39,16 @@ test.describe('Station data refresh', () => {
 
     expect(await markerState(page, BELLECOUR)).toBe('green')
     await expect(page.getByRole('alert')).toBeHidden()
+    await expect(page.locator('#dataStale')).toBeVisible()
+    await expect(page.locator('#dataStale')).toContainText(
+      /les données affichées datent de\s+\d\d:\d\d\. Nouvel essai dans une minute\./,
+    )
+
+    // The next refresh works again: the warning goes away.
+    await page.unroute('**/station_status.json')
+    const next = page.waitForResponse('**/station_status.json')
+    await page.clock.runFor('01:00')
+    await next
+    await expect(page.locator('#dataStale')).toBeHidden()
   })
 })
