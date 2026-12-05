@@ -6,6 +6,7 @@ import {
   remainingTime,
   RESERVATION_DURATION_MS,
   stationColor,
+  timeLabel,
   statusLabel,
 } from '../../src/app/station.ts'
 
@@ -73,5 +74,12 @@ describe('bikesLeftAfterReservation', () => {
   it('takes one bike off, never going below zero', () => {
     expect(bikesLeftAfterReservation(5)).toBe(4)
     expect(bikesLeftAfterReservation(0)).toBe(0)
+  })
+})
+
+describe('timeLabel', () => {
+  it('shows hours and minutes on 24 hours', () => {
+    expect(timeLabel(new Date(2026, 11, 5, 14, 5, 59).getTime())).toBe('14:05')
+    expect(timeLabel(new Date(2026, 11, 5, 9, 30).getTime())).toBe('09:30')
   })
 })

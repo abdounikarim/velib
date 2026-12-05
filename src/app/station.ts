@@ -56,3 +56,8 @@ export function remainingTime(
 export function bikesLeftAfterReservation(availableBikes: number): number {
   return Math.max(availableBikes - 1, 0)
 }
+
+/** Time of day of a data update, as the app shows it: 14:05. */
+export function timeLabel(timestamp: number): string {
+  return new Date(timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+}
