@@ -106,31 +106,32 @@
       </div>
     </footer>
 
-    <!--  Scripts-->
-    <script
-      src="https://code.jquery.com/jquery-3.2.1.min.js"
-      integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-      crossorigin="anonymous"
-    ></script>
+    <!--
+      Scripts. Modules and deferred scripts run in this order once the page is
+      parsed, so jQuery is ready before the scripts that use it.
+    -->
+    <script type="module" src="/src/vendor/jquery.js"></script>
     <script type="module" src="/src/marker-clusterer.js"></script>
-
     <script
-      async
       defer
-      src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&callback=VelibMap.initMap"
+      src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.1/js/materialize.min.js"
     ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.1/js/materialize.min.js"></script>
     <script>
       // Filled in by Vite from the environment, see .env.example.
       window.VELIB_CONFIG = { jcdecauxApiKey: '%VITE_JCDECAUX_API_KEY%' }
     </script>
-    <script src="/js/VelibMap.js"></script>
-    <script src="/js/VelibOpenData.js"></script>
-    <script src="/js/VelibMarker.js"></script>
-    <script src="/js/VelibMarkerCluster.js"></script>
-    <script src="/js/VelibInfo.js"></script>
-    <script src="/js/VelibReservation.js"></script>
-    <script src="/js/VelibCanvas.js"></script>
-    <script src="/js/index.js"></script>
+    <script defer src="/js/VelibMap.js"></script>
+    <script defer src="/js/VelibOpenData.js"></script>
+    <script defer src="/js/VelibMarker.js"></script>
+    <script defer src="/js/VelibMarkerCluster.js"></script>
+    <script defer src="/js/VelibInfo.js"></script>
+    <script defer src="/js/VelibReservation.js"></script>
+    <script defer src="/js/VelibCanvas.js"></script>
+    <script defer src="/js/index.js"></script>
+    <!-- Last, so that its callback VelibMap.initMap is defined. -->
+    <script
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&callback=VelibMap.initMap"
+    ></script>
   </body>
 </html>
