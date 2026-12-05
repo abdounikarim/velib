@@ -1,6 +1,7 @@
 import { VelibCanvas } from './VelibCanvas.ts'
 import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarker } from './VelibMarker.ts'
+import { bikesLeftAfterReservation, remainingTime } from './station.ts'
 import type { StationMarker } from './types.ts'
 
 export const VelibReservation = {
@@ -29,19 +30,15 @@ export const VelibReservation = {
     // Only one countdown at a time, even after a new reservation.
     clearInterval(VelibReservation.interval)
     VelibReservation.interval = window.setInterval(() => {
-      const dateExp = Number(sessionStorage.getItem('date')) + 1000 * 60 * 20
-      const dateNow = new Date().getTime()
-      const expiration = dateExp - dateNow
-      const min = Math.floor((expiration % (1000 * 60 * 60)) / (1000 * 60))
-      const sec = Math.floor((expiration % (1000 * 60)) / 1000)
-      if (min >= 0 && sec >= 0) {
+      const left = remainingTime(Number(sessionStorage.getItem('date')), Date.now())
+      if (left) {
         $('#isReservation').html(
           '1 réservation à la station : ' +
             VelibInfo.escape(sessionStorage.getItem('station') ?? '') +
             ' pendant ' +
-            min +
+            left.minutes +
             ' minutes et ' +
-            sec +
+            left.seconds +
             ' secondes',
         )
       } else {
@@ -82,7 +79,7 @@ export const VelibReservation = {
     // Computed from the station data, not from the number on screen, so
     // that showing the panel again never takes off another bike.
     if (sessionStorage.getItem('station') == marker.name) {
-      const left = Math.max(marker.available_bikes - 1, 0)
+      const left = bikesLeftAfterReservation(marker.available_bikes)
       $('#available_bike').text(left)
       sessionStorage.setItem('bikes', String(left))
     }
