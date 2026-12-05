@@ -86,6 +86,10 @@ var VelibReservation = {
   },
   validate: function (marker) {
     $('#valider').click(function () {
+      if (!VelibCanvas.hasSignature()) {
+        alert('Veuillez signer avant de valider la réservation')
+        return
+      }
       VelibMarker.stop()
       var dateNow = new Date().getTime()
       VelibReservation.sessionSave(dateNow, marker)
