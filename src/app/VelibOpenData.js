@@ -4,11 +4,15 @@ var VelibOpenData = {
     window.VELIB_CONFIG.jcdecauxApiKey,
   locations: [],
   getData: function () {
+    $('#dataError').prop('hidden', true)
     $.getJSON(VelibOpenData.url, function (data) {
+      VelibOpenData.locations = []
       $.each(data, function (key, value) {
         VelibOpenData.locations.push(value)
       })
       VelibMarker.initMarkers(VelibOpenData.locations)
+    }).fail(function () {
+      $('#dataError').prop('hidden', false)
     })
   },
 }
