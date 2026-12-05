@@ -40,19 +40,19 @@ A key exported in your shell is used without asking, for example
 
 ## Tasks
 
-| Task           | What it does                                                          |
-| -------------- | --------------------------------------------------------------------- |
-| `task install` | Sets up everything and starts the app in Docker (see above)           |
-| `task up`      | Starts the dev server in Docker and waits until it answers            |
-| `task logs`    | Follows the dev server logs                                           |
-| `task down`    | Stops the Docker containers                                           |
-| `task env`     | Creates `.env` and asks for the API keys that are still empty         |
-| `task cert`    | Creates the local HTTPS certificate                                   |
-| `task deps`    | Builds the Docker image and installs the dependencies                 |
-| `task dev`     | Starts the dev server on the host, without Docker                     |
-| `task lint`    | Checks formatting (Prettier) and lints the code (ESLint), on the host |
-| `task test`    | Runs the unit (Vitest) and end-to-end (Playwright) tests, on the host |
-| `task build`   | Builds the site into `dist/`, on the host                             |
+| Task           | What it does                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------- |
+| `task install` | Sets up everything and starts the app in Docker (see above)                                          |
+| `task up`      | Starts the dev server in Docker and waits until it answers                                           |
+| `task logs`    | Follows the dev server logs                                                                          |
+| `task down`    | Stops the Docker containers                                                                          |
+| `task env`     | Creates `.env` and asks for the API keys that are still empty                                        |
+| `task cert`    | Creates the local HTTPS certificate                                                                  |
+| `task deps`    | Builds the Docker image and installs the dependencies                                                |
+| `task dev`     | Starts the dev server on the host, without Docker                                                    |
+| `task lint`    | Checks formatting (Prettier), lints the code (ESLint) and checks the types (TypeScript), on the host |
+| `task test`    | Runs the unit (Vitest) and end-to-end (Playwright) tests, on the host                                |
+| `task build`   | Builds the site into `dist/`, on the host                                                            |
 
 `task lint`, `task test` and `task build` run a `pnpm` script from `package.json`, which you can
 also run directly.
