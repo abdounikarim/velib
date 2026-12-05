@@ -27,6 +27,14 @@ function installFakeGoogleMaps() {
   Marker.prototype.setAnimation = function (animation) {
     this.animation = animation
   }
+  // The marker clusterer extends OverlayView.
+  function OverlayView() {}
+  OverlayView.prototype.setMap = function (map) {
+    this.fakeMap = map
+  }
+  OverlayView.prototype.getMap = function () {
+    return this.fakeMap
+  }
   window.google = {
     maps: {
       Map: function (element, options) {
@@ -36,6 +44,7 @@ function installFakeGoogleMaps() {
       },
       Marker: Marker,
       Animation: { BOUNCE: 1 },
+      OverlayView: OverlayView,
     },
   }
 }
@@ -57,12 +66,6 @@ function mapsScript(callback) {
   `
 }
 
-const fakeMarkerClusterer = `
-  window.MarkerClusterer = function (map, markers) {
-    window.__clusteredMarkers = markers.length;
-  };
-`
-
 export const test = base.extend({
   // Stub every third-party service so tests are fast, free and stable.
   page: async ({ page }, use) => {
@@ -74,9 +77,6 @@ export const test = base.extend({
         body: mapsScript(callback),
       })
     })
-    await page.route('https://developers.google.com/**/markerclusterer.js', (route) =>
-      route.fulfill({ contentType: 'text/javascript', body: fakeMarkerClusterer })
-    )
     await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
       route.fulfill({ json: stations })
     )
