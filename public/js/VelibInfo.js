@@ -1,17 +1,18 @@
 var VelibInfo = {
   canBook: function (marker) {
+    var button
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
-      var button =
+      button =
         '<div id="blockReservation"><button class="waves-effect waves-light btn" id="btnreservation"><span class="span_btn">Réserver</span> <i class="material-icons">check_circle</i></button></div>'
       $('#infos').append(button)
       this.reservation(marker)
     } else if (marker.status == 'Ouverte' && marker.available_bikes == 0) {
-      var button =
+      button =
         '<div id="blockNoReservation"><button class="btn disabled" id="btnnoreservation"><span class="span_btn">Aucun vélo disponible</span> <i class="material-icons">directions_bike</i></button></div>'
       $('#infos').append(button)
       this.noReservation()
     } else {
-      var button =
+      button =
         '<div id="blockClosed"><button class="btn disabled" id="btnclosed"><span class="span_btn">Fermée</span> <i class="material-icons">cancel</i></button></div>'
       $('#infos').append(button)
       this.closed()
