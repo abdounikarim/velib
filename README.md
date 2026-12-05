@@ -33,14 +33,12 @@ The app then runs on https://localhost:5173. Run `task install` again at any tim
 | Variable                   | Where to get it                                                                       |
 | -------------------------- | ------------------------------------------------------------------------------------- |
 | `VITE_GOOGLE_MAPS_API_KEY` | [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials) |
-| `VITE_JCDECAUX_API_KEY`    | [JCDecaux developer portal](https://developer.jcdecaux.com/)                          |
 
 A key exported in your shell is used without asking, for example
 `VITE_GOOGLE_MAPS_API_KEY=... task install`.
 
-Station data comes by default from the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
-of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key. Set
-`VITE_STATION_SOURCE=jcdecaux` to use the JCDecaux API instead: only then is `VITE_JCDECAUX_API_KEY` needed.
+Station data comes from the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
+of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 
 ## Tasks
 

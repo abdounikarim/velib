@@ -1,7 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest'
 import { GbfsSource, LYON_GBFS_URL, toStation } from '../../src/app/sources/gbfs-source.ts'
-import { createStationSource } from '../../src/app/sources/index.ts'
-import { JcDecauxSource } from '../../src/app/sources/jcdecaux-source.ts'
 
 const info = {
   station_id: '1024',
@@ -84,16 +82,5 @@ describe('GbfsSource', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 503 })))
 
     await expect(new GbfsSource().fetchStations()).rejects.toThrow('HTTP 503')
-  })
-})
-
-describe('createStationSource', () => {
-  it('uses the keyless GBFS feed by default', () => {
-    expect(createStationSource(undefined, '')).toBeInstanceOf(GbfsSource)
-    expect(createStationSource('gbfs', '')).toBeInstanceOf(GbfsSource)
-  })
-
-  it('uses JCDecaux when asked to', () => {
-    expect(createStationSource('jcdecaux', 'key')).toBeInstanceOf(JcDecauxSource)
   })
 })
