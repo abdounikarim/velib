@@ -97,3 +97,6 @@ var VelibReservation = {
     })
   },
 }
+
+// Shared as a global until the app is split into ES modules.
+window.VelibReservation = VelibReservation

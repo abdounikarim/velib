@@ -102,25 +102,12 @@
       </div>
     </footer>
 
-    <!--
-      Scripts. Modules and deferred scripts run in this order once the page is
-      parsed, so jQuery and Materialize are ready before the scripts that use them.
-    -->
-    <script type="module" src="/src/vendor/materialize.js"></script>
-    <script type="module" src="/src/marker-clusterer.js"></script>
     <script>
       // Filled in by Vite from the environment, see .env.example.
       window.VELIB_CONFIG = { jcdecauxApiKey: '%VITE_JCDECAUX_API_KEY%' }
     </script>
-    <script defer src="/js/VelibMap.js"></script>
-    <script defer src="/js/VelibOpenData.js"></script>
-    <script defer src="/js/VelibMarker.js"></script>
-    <script defer src="/js/VelibMarkerCluster.js"></script>
-    <script defer src="/js/VelibInfo.js"></script>
-    <script defer src="/js/VelibReservation.js"></script>
-    <script defer src="/js/VelibCanvas.js"></script>
-    <script defer src="/js/index.js"></script>
-    <!-- Last, so that its callback VelibMap.initMap is defined. -->
+    <script type="module" src="/src/main.js"></script>
+    <!-- Deferred, so it runs after src/main.js, which defines its callback VelibMap.initMap. -->
     <script
       defer
       src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&callback=VelibMap.initMap"

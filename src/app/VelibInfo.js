@@ -132,3 +132,6 @@ var VelibInfo = {
     this.createBlock(marker, marker.bgcolor)
   },
 }
+
+// Shared as a global until the app is split into ES modules.
+window.VelibInfo = VelibInfo
