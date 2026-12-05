@@ -1,4 +1,4 @@
-// The app scripts in public/js use jQuery as a global.
+// The app scripts in src/app use jQuery as a global.
 import jQuery from 'jquery'
 
 window.$ = window.jQuery = jQuery

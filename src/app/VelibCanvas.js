@@ -147,3 +147,6 @@ var VelibCanvas = {
     return width
   },
 }
+
+// Shared as a global until the app is split into ES modules.
+window.VelibCanvas = VelibCanvas

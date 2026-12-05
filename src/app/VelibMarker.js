@@ -39,7 +39,7 @@ var VelibMarker = {
   initMarkers: function () {
     VelibOpenData.locations.forEach(function (s) {
       VelibMarker.icon(s)
-      this.marker = new google.maps.Marker({
+      var marker = new google.maps.Marker({
         address: s.address,
         available_bike_stands: s.available_bike_stands,
         available_bikes: s.available_bikes,
@@ -56,9 +56,9 @@ var VelibMarker = {
         icon: VelibMarker.image,
         bgcolor: VelibMarker.bgcolor,
       })
-      VelibMarker.check(this.marker)
-      VelibMarker.click(this.marker)
-      VelibMarker.locations.push(this.marker)
+      VelibMarker.check(marker)
+      VelibMarker.click(marker)
+      VelibMarker.locations.push(marker)
     })
     VelibMarkerCluster.init()
   },
@@ -72,3 +72,6 @@ var VelibMarker = {
     }
   },
 }
+
+// Shared as a global until the app is split into ES modules.
+window.VelibMarker = VelibMarker
