@@ -54,6 +54,8 @@ var VelibMarker = {
         status: s.status,
         id: '#' + s.number,
         icon: VelibMarker.image,
+        // Kept to restore the icon when a reservation ends.
+        defaultIcon: VelibMarker.image,
         bgcolor: VelibMarker.bgcolor,
       })
       VelibMarker.check(marker)
@@ -67,7 +69,7 @@ var VelibMarker = {
     for (var i = 0; i < VelibMarker.locations.length; i++) {
       if (sessionStation == VelibMarker.locations[i].name) {
         VelibMarker.locations[i].setAnimation(null)
-        VelibMarker.locations[i].icon = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
+        VelibMarker.locations[i].icon = VelibMarker.locations[i].defaultIcon
       }
     }
   },
