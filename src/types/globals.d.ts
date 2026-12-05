@@ -2,8 +2,6 @@
 interface Window {
   /** Filled in by Vite from the environment, see index.html. */
   VELIB_CONFIG: { jcdecauxApiKey: string }
-  /** Google Maps calls VelibMap.initMap by name, see index.html. */
-  VelibMap: typeof import('../app/VelibMap.ts').VelibMap
   jQuery: JQueryStatic
   $: JQueryStatic
 }
