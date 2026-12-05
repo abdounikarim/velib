@@ -1,0 +1,21 @@
+import { test, expect, stations } from './support/fixtures.js'
+
+test.describe('Station data error', () => {
+  test('explains the error and loads the stations again on demand', async ({ page }) => {
+    let failing = true
+    await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
+      failing ? route.abort('internetdisconnected') : route.fulfill({ json: stations }),
+    )
+    await page.goto('/')
+
+    const error = page.getByRole('alert')
+    await expect(error).toContainText('Impossible de charger les stations.')
+    expect(await page.evaluate(() => window.__markers.length)).toBe(0)
+
+    failing = false
+    await page.getByRole('button', { name: 'Réessayer' }).click()
+
+    await expect(error).toBeHidden()
+    await expect.poll(() => page.evaluate(() => window.__markers.length)).toBe(stations.length)
+  })
+})
