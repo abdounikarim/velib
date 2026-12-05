@@ -28,3 +28,54 @@ describe('VelibMarker.setReserved', () => {
     expect(emptyStation.pin.setState).toHaveBeenLastCalledWith('blue')
   })
 })
+
+describe('VelibMarker.update', () => {
+  afterEach(() => {
+    sessionStorage.clear()
+    VelibMarker.locations = []
+  })
+
+  const station = {
+    number: 10001,
+    name: 'BELLECOUR',
+    address: 'Place Bellecour',
+    bike_stands: 20,
+    available_bike_stands: 20,
+    available_bikes: 0,
+    bonus: false,
+    status: 'OPEN',
+  }
+
+  it('shows the fresh numbers and color of each station', () => {
+    const marker = { ...stationMarker('BELLECOUR', 'green'), number: 10001, available_bikes: 5 }
+    VelibMarker.locations = [marker]
+
+    VelibMarker.update([station])
+
+    expect(marker.available_bikes).toBe(0)
+    expect(marker.available_bike_stands).toBe(20)
+    expect(marker.bgcolor).toBe('blue')
+    expect(marker.pin.setState).toHaveBeenLastCalledWith('blue')
+  })
+
+  it('keeps the reserved look of the reserved station', () => {
+    sessionStorage.setItem('station', 'BELLECOUR')
+    sessionStorage.setItem('date', String(Date.now()))
+    const marker = { ...stationMarker('BELLECOUR', 'green'), number: 10001 }
+    VelibMarker.locations = [marker]
+
+    VelibMarker.update([station])
+
+    expect(marker.pin.setState).toHaveBeenLastCalledWith('reserved')
+  })
+
+  it('leaves a station missing from the fresh data as it was', () => {
+    const marker = { ...stationMarker('OPERA', 'green'), number: 10004, available_bikes: 2 }
+    VelibMarker.locations = [marker]
+
+    VelibMarker.update([station])
+
+    expect(marker.available_bikes).toBe(2)
+    expect(marker.pin.setState).not.toHaveBeenCalled()
+  })
+})
