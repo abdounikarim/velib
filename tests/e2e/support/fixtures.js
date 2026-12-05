@@ -43,6 +43,7 @@ function installFakeGoogleMaps() {
         this.options = options
         element.dataset.testMap = 'ready'
         element.dataset.testCenter = options.center.lat + ',' + options.center.lng
+        element.dataset.testMapId = options.mapId
       },
       marker: { AdvancedMarkerElement, PinElement },
       OverlayView: OverlayView,

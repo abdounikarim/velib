@@ -1,3 +1,5 @@
+import type { MapMarker } from './maps/map-provider.ts'
+
 /** A station, as the JCDecaux API returns it. */
 export interface Station {
   number: number
@@ -19,8 +21,8 @@ export type StationColor = 'green' | 'blue' | 'red'
 
 /** A station on the map: its marker and the data the panel shows. */
 export interface StationMarker {
-  /** The Google Maps marker. */
-  element: google.maps.marker.AdvancedMarkerElement
+  /** Its marker on the map. */
+  pin: MapMarker
   address: string
   available_bike_stands: number
   available_bikes: number
