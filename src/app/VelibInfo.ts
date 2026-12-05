@@ -1,4 +1,4 @@
-import { VelibReservation } from './VelibReservation.js'
+import { VelibReservation } from './VelibReservation.ts'
 
 export const VelibInfo = {
   canBook(marker) {

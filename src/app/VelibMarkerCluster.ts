@@ -1,6 +1,6 @@
 import { MarkerClusterer } from '@googlemaps/markerclusterer'
-import { VelibMap } from './VelibMap.js'
-import { VelibMarker } from './VelibMarker.js'
+import { VelibMap } from './VelibMap.ts'
+import { VelibMarker } from './VelibMarker.ts'
 
 export const VelibMarkerCluster = {
   clusterer: null,

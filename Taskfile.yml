@@ -89,11 +89,12 @@ tasks:
       - docker compose down
 
   lint:
-    desc: Check formatting and lint the code
+    desc: Check formatting, lint the code and check the types
     deps: [host-deps]
     cmds:
       - pnpm format:check
       - pnpm lint
+      - pnpm typecheck
 
   test:
     desc: Run the unit and end-to-end tests
