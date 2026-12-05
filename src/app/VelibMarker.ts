@@ -2,6 +2,7 @@ import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarkerCluster } from './VelibMarkerCluster.ts'
 import { VelibOpenData } from './VelibOpenData.ts'
 import { VelibReservation } from './VelibReservation.ts'
+import { markerIcon, stationColor } from './station.ts'
 import type { Station, StationColor, StationMarker } from './types.ts'
 
 export const VelibMarker = {
@@ -15,7 +16,7 @@ export const VelibMarker = {
     const sessionStation = sessionStorage.getItem('station')
     const station = marker.name
     if (sessionStation == station) {
-      marker.icon = 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png'
+      marker.icon = markerIcon('reserved')
       VelibMarker.animate(marker)
     }
   },
@@ -30,19 +31,9 @@ export const VelibMarker = {
     })
   },
   icon(marker: Pick<Station, 'status' | 'available_bikes'>) {
-    if (marker.status === 'OPEN' && marker.available_bikes > 0) {
-      this.image = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
-      this.bgcolor = 'green'
-      return this.image
-    } else if (marker.status === 'OPEN' && marker.available_bikes == 0) {
-      this.image = 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png'
-      this.bgcolor = 'blue'
-      return this.image
-    } else {
-      this.image = 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'
-      this.bgcolor = 'red'
-      return this.image
-    }
+    this.bgcolor = stationColor(marker)
+    this.image = markerIcon(this.bgcolor)
+    return this.image
   },
   initMarkers() {
     VelibOpenData.locations.forEach((s) => {
