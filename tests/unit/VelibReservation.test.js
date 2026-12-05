@@ -5,13 +5,13 @@ describe('VelibReservation.countDown', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     sessionStorage.setItem('date', String(Date.now()))
-    globalThis.$ = () => ({ html: () => {} })
+    document.body.innerHTML = '<p id="isReservation"></p>'
   })
 
   afterEach(() => {
     vi.useRealTimers()
     sessionStorage.clear()
-    delete globalThis.$
+    document.body.innerHTML = ''
   })
 
   it('keeps a single countdown after several reservations', () => {
