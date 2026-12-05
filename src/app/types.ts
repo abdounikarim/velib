@@ -1,6 +1,6 @@
 import type { MapMarker } from './maps/map-provider.ts'
 
-/** A station, as the JCDecaux API returns it. */
+/** A station, as the app uses it (see sources/ for where it comes from). */
 export interface Station {
   number: number
   contract_name: string
