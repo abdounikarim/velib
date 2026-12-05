@@ -1,21 +1,15 @@
 import { VelibInfo } from './VelibInfo.ts'
-import { VelibMarkerCluster } from './VelibMarkerCluster.ts'
+import { VelibMap } from './VelibMap.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import { state } from './state.ts'
-import { pinColors, stationColor } from './station.ts'
+import { stationColor } from './station.ts'
 import type { StationMarker } from './types.ts'
 
 export const VelibMarker = {
   locations: [] as StationMarker[],
   /** Shows the marker as reserved (bigger, other color, bouncing) or not. */
   setReserved(marker: StationMarker, reserved: boolean) {
-    const pin = new google.maps.marker.PinElement({
-      ...pinColors(reserved ? 'reserved' : marker.bgcolor),
-      scale: reserved ? 1.3 : 1,
-    })
-    pin.element.dataset.state = reserved ? 'reserved' : marker.bgcolor
-    pin.element.classList.toggle('marker-reserved', reserved)
-    marker.element.content = pin.element
+    marker.pin.setState(reserved ? 'reserved' : marker.bgcolor)
   },
   check(marker: StationMarker) {
     if (state.isReserved(marker.name)) {
@@ -23,7 +17,7 @@ export const VelibMarker = {
     }
   },
   click(marker: StationMarker) {
-    marker.element.addEventListener('gmp-click', () => {
+    marker.pin.onClick(() => {
       VelibInfo.show(marker)
       VelibReservation.destroyBlock()
       VelibReservation.checkStation(marker)
@@ -33,10 +27,7 @@ export const VelibMarker = {
   initMarkers() {
     state.stations.forEach((s) => {
       const marker: StationMarker = {
-        element: new google.maps.marker.AdvancedMarkerElement({
-          position: { lat: s.position.lat, lng: s.position.lng },
-          title: s.name,
-        }),
+        pin: VelibMap.provider.addMarker(s.position, s.name),
         address: s.address,
         available_bike_stands: s.available_bike_stands,
         available_bikes: s.available_bikes,
@@ -53,7 +44,7 @@ export const VelibMarker = {
       VelibMarker.click(marker)
       VelibMarker.locations.push(marker)
     })
-    VelibMarkerCluster.init()
+    VelibMap.provider.cluster(VelibMarker.locations.map((marker) => marker.pin))
   },
   stop() {
     // The station of the previous reservation, if any, looks normal again.
