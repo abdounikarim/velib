@@ -18,7 +18,7 @@ async function audit(page) {
 test.describe('WCAG 2.2 AA audit', () => {
   test('home page', async ({ page }) => {
     await page.goto('/')
-    await expect.poll(() => page.evaluate(() => window.__markers.length)).toBeGreaterThan(0)
+    await expect.poll(() => page.evaluate(() => (window.__markers || []).length)).toBeGreaterThan(0)
     await audit(page)
   })
 

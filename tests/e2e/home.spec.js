@@ -1,4 +1,4 @@
-import { test, expect, stations } from './support/fixtures.js'
+import { test, expect, stations, TILES_URL } from './support/fixtures.js'
 
 test.describe('Home page', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,18 +16,19 @@ test.describe('Home page', () => {
   })
 
   test('initializes the map centered on Lyon', async ({ page }) => {
-    const map = page.locator('#map')
-    await expect(map).toHaveAttribute('data-test-map', 'ready')
-    await expect(map).toHaveAttribute('data-test-center', '45.7621258,4.8576067')
+    // At zoom 13, the center of Lyon is on OpenStreetMap tile 4206/2922.
+    const tile = page.waitForRequest(`${TILES_URL}/13/4206/2922.png`)
+    await page.reload()
+    await tile
+    await expect(page.locator('#map')).toHaveClass(/leaflet-container/)
   })
 
   test('creates one marker per station', async ({ page }) => {
     await expect
       .poll(() => page.evaluate(() => (window.__markers || []).length))
       .toBe(stations.length)
-    await expect
-      .poll(() => page.evaluate(() => window.__clusterers.map((c) => c.markers.length)))
-      .toEqual([stations.length])
+    // Clusters or single pins: something shows the stations on the map.
+    await expect(page.locator('#map .leaflet-marker-icon').first()).toBeVisible()
   })
 
   test('says there is no reservation yet', async ({ page }) => {

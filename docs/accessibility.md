@@ -9,7 +9,7 @@ the WCAG 2.0, 2.1 and 2.2 A and AA rules on the home page, the station panel and
 reservation block, the station list, the message dialog, the mobile menu and the
 legal notice. Any violation fails the end-to-end tests.
 
-The map itself (`#map`) is left out: its markup comes from Google Maps.
+The map itself (`#map`) is left out: its markup comes from Leaflet.
 
 ## What the app does
 
@@ -33,7 +33,7 @@ The map itself (`#map`) is left out: its markup comes from Google Maps.
 
 ## Known limits
 
-- Google Maps markers are not reachable with the keyboard one by one: the station
-  list is the accessible way to the stations.
+- On the map, station pins and clusters can be reached with the keyboard, but with
+  hundreds of stations the station list is the practical way to them.
 - The slideshow images contain French text; their alt texts are translated.
 - A manual check with a screen reader (NVDA, VoiceOver) is still to do.

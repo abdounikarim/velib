@@ -9,10 +9,7 @@ export default [
   {
     files: ['src/app/**/*.ts'],
     languageOptions: {
-      globals: {
-        ...globals.browser,
-        google: 'readonly',
-      },
+      globals: globals.browser,
     },
     rules: {
       // Modern syntax.

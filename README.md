@@ -20,8 +20,8 @@ task install
 
 This one command sets up everything and starts the app in Docker:
 
-1. creates `.env` from `.env.example` and asks for each API key that is still empty (press Enter
-   to skip one and fill it in `.env` later);
+1. creates `.env` from `.env.example` and asks for each variable that is still empty (there is
+   none for now: the app needs no API key);
 2. creates a local HTTPS certificate with mkcert, trusted by your browsers;
 3. builds the Docker image and installs the dependencies in it, and on the host when pnpm is
    there;
@@ -30,14 +30,13 @@ This one command sets up everything and starts the app in Docker:
 The app then runs on https://localhost:5173. Run `task install` again at any time: it keeps your
 `.env` and your certificate.
 
-| Variable                   | Where to get it                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------------- |
-| `VITE_GOOGLE_MAPS_API_KEY` | [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials) |
+The map is drawn with [Leaflet](https://leafletjs.com/) and
+[OpenStreetMap](https://www.openstreetmap.org/copyright) tiles, which need no key: the credit to
+OpenStreetMap shown on the map is required. The public OpenStreetMap tile servers are run by
+volunteers for moderate traffic, see their
+[tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
-A key exported in your shell is used without asking, for example
-`VITE_GOOGLE_MAPS_API_KEY=... task install`.
-
-Station data comes from the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
+Station data comes the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
 of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 
 ## Tasks
@@ -48,7 +47,7 @@ of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 | `task up`      | Starts the dev server in Docker and waits until it answers                                           |
 | `task logs`    | Follows the dev server logs                                                                          |
 | `task down`    | Stops the Docker containers                                                                          |
-| `task env`     | Creates `.env` and asks for the API keys that are still empty                                        |
+| `task env`     | Creates `.env` and asks for the variables that are still empty                                       |
 | `task cert`    | Creates the local HTTPS certificate                                                                  |
 | `task deps`    | Builds the Docker image and installs the dependencies                                                |
 | `task dev`     | Starts the dev server on the host, without Docker                                                    |
@@ -63,7 +62,7 @@ also run directly.
 
 - Unit tests: `pnpm test:unit` (Vitest, `tests/unit/`).
 - End-to-end tests: `pnpm test:e2e` (Playwright, `tests/e2e/`). They build the site and run it in
-  Chromium, Firefox, WebKit and two phones, with Google Maps and the station data stubbed. Run
+  Chromium, Firefox, WebKit and two phones, with the map tiles and the station data stubbed. Run
   `pnpm exec playwright install` once to download the browsers.
 
 Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions.
