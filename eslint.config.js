@@ -31,6 +31,11 @@ export default [
     rules: {
       // Each file defines one of the shared globals above.
       'no-redeclare': ['error', { builtinGlobals: false }],
+      // Modern syntax.
+      'no-var': 'error',
+      'prefer-const': 'error',
+      'object-shorthand': 'error',
+      'prefer-arrow-callback': 'error',
     },
   },
   {

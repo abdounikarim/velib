@@ -1,27 +1,27 @@
-var VelibMarker = {
+const VelibMarker = {
   locations: [],
-  animate: function (marker) {
+  animate(marker) {
     marker.setAnimation(google.maps.Animation.BOUNCE)
   },
-  check: function (marker) {
-    var sessionStation = sessionStorage.getItem('station')
-    var station = marker.name
+  check(marker) {
+    const sessionStation = sessionStorage.getItem('station')
+    const station = marker.name
     if (sessionStation == station) {
       marker.icon = 'https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png'
       VelibMarker.animate(marker)
     }
   },
-  click: function (marker) {
+  click(marker) {
     //Recharger les données au clic sur un marker
     //OpenData.getData();
-    marker.addListener('click', function () {
+    marker.addListener('click', () => {
       VelibInfo.show(marker)
       VelibReservation.destroyBlock()
       VelibReservation.checkStation(marker)
       VelibReservation.removeBike(marker)
     })
   },
-  icon: function (marker) {
+  icon(marker) {
     if (marker.status === 'OPEN' && marker.available_bikes > 0) {
       this.image = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
       this.bgcolor = 'green'
@@ -36,10 +36,10 @@ var VelibMarker = {
       return this.image
     }
   },
-  initMarkers: function () {
-    VelibOpenData.locations.forEach(function (s) {
+  initMarkers() {
+    VelibOpenData.locations.forEach((s) => {
       VelibMarker.icon(s)
-      var marker = new google.maps.Marker({
+      const marker = new google.maps.Marker({
         address: s.address,
         available_bike_stands: s.available_bike_stands,
         available_bikes: s.available_bikes,
@@ -64,9 +64,9 @@ var VelibMarker = {
     })
     VelibMarkerCluster.init()
   },
-  stop: function () {
-    var sessionStation = sessionStorage.getItem('station')
-    for (var i = 0; i < VelibMarker.locations.length; i++) {
+  stop() {
+    const sessionStation = sessionStorage.getItem('station')
+    for (let i = 0; i < VelibMarker.locations.length; i++) {
       if (sessionStation == VelibMarker.locations[i].name) {
         VelibMarker.locations[i].setAnimation(null)
         VelibMarker.locations[i].icon = VelibMarker.locations[i].defaultIcon
