@@ -1,5 +1,5 @@
 import { test, expect, clickStation } from './support/fixtures.js'
-import { signWithMouse, canvasHasDrawing } from './support/signature.js'
+import { signWithMouse, canvasHasDrawing, canvasIsDrawnAt } from './support/signature.js'
 
 const STATION = '10001 - PLACE BELLECOUR'
 
@@ -36,6 +36,21 @@ test.describe('Reservation', () => {
 
     await page.locator('#deleteCanvas').click()
     expect(await canvasHasDrawing(page)).toBe(false)
+  })
+
+  test('draws exactly under the pointer', async ({ page }) => {
+    await openReservation(page)
+    const canvas = page.locator('#canvas')
+    await canvas.scrollIntoViewIfNeeded()
+    const box = await canvas.boundingBox()
+
+    await page.mouse.move(box.x + 40, box.y + 150)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 240, box.y + 150, { steps: 20 })
+    await page.mouse.up()
+
+    expect(await canvasIsDrawnAt(page, 140, 150)).toBe(true)
+    expect(await canvasIsDrawnAt(page, 140, 100)).toBe(false)
   })
 
   test('confirms the reservation and starts a 20-minute countdown', async ({ page }) => {

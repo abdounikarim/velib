@@ -17,3 +17,20 @@ export function canvasHasDrawing(page) {
     return data.some((value, index) => index % 4 === 3 && value > 0)
   })
 }
+
+/**
+ * Returns true when the canvas pixel under the given point, in CSS pixels
+ * from the top-left corner of the canvas, is drawn.
+ */
+export function canvasIsDrawnAt(page, x, y) {
+  return page.locator('#canvas').evaluate(
+    (canvas, point) => {
+      const rect = canvas.getBoundingClientRect()
+      const pixelX = Math.round((point.x * canvas.width) / rect.width)
+      const pixelY = Math.round((point.y * canvas.height) / rect.height)
+      const { data } = canvas.getContext('2d').getImageData(pixelX - 1, pixelY - 1, 3, 3)
+      return data.some((value, index) => index % 4 === 3 && value > 0)
+    },
+    { x, y },
+  )
+}
