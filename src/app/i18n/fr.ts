@@ -6,6 +6,7 @@ export const fr = {
   'nav.menu': 'Menu',
   'nav.closeMenu': 'Fermer le menu',
   'nav.language': 'Langue',
+  'nav.skip': 'Aller au contenu',
   'intro.heading': 'Avant de réserver !',
   'intro.text': 'Voici les informations concernant notre application de réservation de vélibs :',
   'intro.tips': 'Quelques informations utiles',
@@ -67,6 +68,9 @@ export const fr = {
   'button.reserved': 'Réservation en cours',
   'button.confirm': 'Valider la réservation',
   'button.clear': 'Effacer la signature',
+  'signature.label':
+    'Zone de signature : dessinez votre signature avec la souris, le doigt ou un stylet',
+  'signature.typed': 'Ou signez en saisissant votre nom :',
   'notice.closed': 'Cette station est fermée, pas de réservation possible',
   'notice.noBike': "Cette station n'a pas de vélo disponible, pas de réservation possible",
   'notice.alreadyBooked': 'Vous avez déjà réservé un vélo dans cette station',
