@@ -20,6 +20,8 @@ export const VelibMap = {
     const { Map } = await importLibrary('maps')
     await importLibrary('marker')
     VelibMap.map = new Map(element, {
+      // Advanced markers need a map ID. Google's demo ID until it is configurable.
+      mapId: 'DEMO_MAP_ID',
       zoom: VelibMap.zoom,
       center: {
         lat: VelibMap.lat,

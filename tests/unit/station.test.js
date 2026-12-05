@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   bikesLeftAfterReservation,
   bonusLabel,
-  markerIcon,
+  pinColors,
   remainingTime,
   RESERVATION_DURATION_MS,
   stationColor,
@@ -20,15 +20,12 @@ describe('stationColor', () => {
   })
 })
 
-describe('markerIcon', () => {
-  it('uses a light blue icon for the reserved station', () => {
-    expect(markerIcon('reserved')).toBe('https://maps.google.com/mapfiles/ms/icons/ltblue-dot.png')
-  })
-
-  it('serves every icon over HTTPS', () => {
-    for (const color of ['green', 'blue', 'red', 'reserved']) {
-      expect(markerIcon(color)).toMatch(/^https:\/\//)
-    }
+describe('pinColors', () => {
+  it('gives each state its own color', () => {
+    const backgrounds = ['green', 'blue', 'red', 'reserved'].map(
+      (color) => pinColors(color).background,
+    )
+    expect(new Set(backgrounds).size).toBe(4)
   })
 })
 

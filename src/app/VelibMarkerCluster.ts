@@ -7,7 +7,7 @@ export const VelibMarkerCluster = {
   init() {
     VelibMarkerCluster.clusterer = new MarkerClusterer({
       map: VelibMap.map,
-      markers: VelibMarker.locations,
+      markers: VelibMarker.locations.map((marker) => marker.element),
     })
 
     return VelibMarkerCluster.clusterer
