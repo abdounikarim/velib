@@ -1,0 +1,99 @@
+import { test, expect, clickStation } from './support/fixtures.js'
+import { signWithMouse, canvasHasDrawing } from './support/signature.js'
+
+const STATION = '10001 - PLACE BELLECOUR'
+
+async function openReservation(page) {
+  await clickStation(page, STATION)
+  await page.locator('#btnreservation').click()
+  await expect(page.locator('#reservation')).toBeVisible()
+}
+
+test.describe('Reservation', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+  })
+
+  test('opens the reservation block with a signature pad', async ({ page }) => {
+    await openReservation(page)
+
+    await expect(page.locator('#reservation')).toContainText(
+      `Réserver un vélo à la station : ${STATION}`
+    )
+    await expect(page.locator('#canvas')).toBeVisible()
+    await expect(page.locator('#valider')).toHaveText(/Valider la réservation/)
+    await expect(page.locator('#deleteCanvas')).toHaveText(/Effacer la signature/)
+    await expect(page.locator('#btnback2')).toHaveText(/Retour à la carte/)
+    await expect(page.locator('#btnreservation')).toHaveClass(/disabled/)
+  })
+
+  test('draws the signature and clears it', async ({ page }) => {
+    await openReservation(page)
+    expect(await canvasHasDrawing(page)).toBe(false)
+
+    await signWithMouse(page)
+    expect(await canvasHasDrawing(page)).toBe(true)
+
+    await page.locator('#deleteCanvas').click()
+    expect(await canvasHasDrawing(page)).toBe(false)
+  })
+
+  test('confirms the reservation and starts a 20-minute countdown', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    await expect(page.locator('#isReservation')).toHaveText(
+      new RegExp(`^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes$`)
+    )
+    const storage = await page.evaluate(() => ({ ...sessionStorage }))
+    expect(storage.station).toBe(STATION)
+    expect(Number(storage.date)).toBeGreaterThan(0)
+  })
+
+  test('takes one bike off the station and highlights its marker', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    await expect(page.locator('#available_bike')).toHaveText('4')
+    const animation = await page.evaluate(
+      (name) => window.__markers.find((marker) => marker.name === name).animation,
+      STATION
+    )
+    expect(animation).toBe(1)
+  })
+
+  test('closes the reservation block after confirmation', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    await expect(page.locator('#reservation')).toHaveCount(0)
+  })
+
+  test('shows the reservation in progress when the station is opened again', async ({ page }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+    await clickStation(page, STATION)
+
+    await expect(page.locator('#btnreservation')).toHaveText(/Réservation en cours/)
+    await expect(page.locator('#btnreservation')).toHaveClass(/disabled/)
+  })
+
+})
+
+test.describe('Reservation expiry', () => {
+  test('expires the reservation after 20 minutes', async ({ page }) => {
+    await page.clock.install()
+    await page.goto('/')
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    await page.clock.runFor('20:02')
+
+    await expect(page.locator('#isReservation')).toHaveText('Réservation expirée')
+  })
+})
