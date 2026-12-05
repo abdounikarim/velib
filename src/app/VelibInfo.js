@@ -1,6 +1,6 @@
-var VelibInfo = {
-  canBook: function (marker) {
-    var button
+const VelibInfo = {
+  canBook(marker) {
+    let button
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
       button =
         '<div id="blockReservation"><button class="waves-effect waves-light btn" id="btnreservation"><span class="span_btn">Réserver</span> <i class="material-icons">check_circle</i></button></div>'
@@ -18,7 +18,7 @@ var VelibInfo = {
       this.closed()
     }
   },
-  checkBonus: function (marker) {
+  checkBonus(marker) {
     // The API sends a boolean. 'Oui' when the panel was already shown.
     if (marker.bonus === true || marker.bonus === 'Oui') {
       marker.bonus = 'Oui'
@@ -27,7 +27,7 @@ var VelibInfo = {
     marker.bonus = 'Non'
     return marker.bonus
   },
-  checkStatus: function (marker) {
+  checkStatus(marker) {
     if (marker.status == 'OPEN' || marker.status == 'Ouverte') {
       marker.status = 'Ouverte'
       return marker.status
@@ -35,12 +35,12 @@ var VelibInfo = {
     marker.status = 'Fermée'
     return marker.status
   },
-  closed: function () {
-    $('#btnclosed').click(function () {
+  closed() {
+    $('#btnclosed').click(() => {
       alert('Cette station est fermée, pas de réservation possible')
     })
   },
-  createBlock: function (marker, bgcolor) {
+  createBlock(marker, bgcolor) {
     if (bgcolor == 'green') {
       bgcolor = 'green accent-3'
     } else if (bgcolor == 'blue') {
@@ -81,22 +81,22 @@ var VelibInfo = {
     $('#infos').hide().fadeIn(2000)
     this.canBook(marker)
     if (this.responsive() < 600) {
-      var backToMap =
+      const backToMap =
         '<br><div id="backToMap"><button class="blue darken-1 waves-effect waves-light btn" id="btnback"><span class="span_btn">Retour à la carte</span> <i class="material-icons">map</i></button></div>'
       $('#infos').append(backToMap)
       this.move()
     }
   },
-  destroyBlock: function () {
+  destroyBlock() {
     $('#infos').remove()
   },
   // Station names and addresses come from the API: never insert them as HTML.
-  escape: function (text) {
+  escape(text) {
     return $('<div>').text(text).html()
   },
-  move: function () {
-    $('#btnback').click(function () {
-      var elem = $('#map')
+  move() {
+    $('#btnback').click(() => {
+      const elem = $('#map')
       $('html, body').animate(
         {
           scrollTop: elem.offset().top,
@@ -104,7 +104,7 @@ var VelibInfo = {
         1000,
       )
     })
-    var elem = $('#infos')
+    const elem = $('#infos')
     $('html, body').animate(
       {
         scrollTop: elem.offset().top,
@@ -112,28 +112,28 @@ var VelibInfo = {
       1000,
     )
   },
-  noReservation: function () {
-    $('#btnnoreservation').click(function () {
+  noReservation() {
+    $('#btnnoreservation').click(() => {
       alert("Cette station n'a pas de vélo disponible, pas de réservation possible")
     })
   },
-  reduceMap: function () {
+  reduceMap() {
     $('#map').removeClass('l12 xl12')
     $('#map').addClass('l8 xl9')
   },
-  responsive: function () {
-    var width = $(window).width()
+  responsive() {
+    const width = $(window).width()
     return width
   },
-  reservation: function (marker) {
+  reservation(marker) {
     $('#btnreservation')
       .off('click')
-      .on('click', function () {
+      .on('click', () => {
         $('#btnreservation').addClass('disabled')
         VelibReservation.createBlock(marker)
       })
   },
-  show: function (marker) {
+  show(marker) {
     this.destroyBlock()
     this.reduceMap()
     this.createBlock(marker, marker.bgcolor)

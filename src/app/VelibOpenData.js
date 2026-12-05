@@ -1,17 +1,17 @@
-var VelibOpenData = {
+const VelibOpenData = {
   url:
     'https://api.jcdecaux.com/vls/v1/stations?contract=Lyon&apiKey=' +
     window.VELIB_CONFIG.jcdecauxApiKey,
   locations: [],
-  getData: function () {
+  getData() {
     $('#dataError').prop('hidden', true)
-    $.getJSON(VelibOpenData.url, function (data) {
+    $.getJSON(VelibOpenData.url, (data) => {
       VelibOpenData.locations = []
-      $.each(data, function (key, value) {
+      $.each(data, (key, value) => {
         VelibOpenData.locations.push(value)
       })
       VelibMarker.initMarkers(VelibOpenData.locations)
-    }).fail(function () {
+    }).fail(() => {
       $('#dataError').prop('hidden', false)
     })
   },
