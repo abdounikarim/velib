@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Réservation de vélibs</title>
 
     <!-- CSS  -->
@@ -15,26 +15,30 @@
     <nav class="light-blue lighten-1" role="navigation">
       <div class="nav-wrapper container">
         <a id="logo-container" href="index.html" class="brand-logo"
-          ><i class="material-icons logoBike">directions_bike</i> Velib</a
+          ><i aria-hidden="true" class="material-icons logoBike">directions_bike</i> Velib</a
         >
-        <a href="#" data-activates="nav-mobile" class="button-collapse"
-          ><i class="material-icons">menu</i></a
+        <a href="#" data-activates="nav-mobile" class="button-collapse" aria-label="Menu"
+          ><i aria-hidden="true" class="material-icons">menu</i></a
         >
         <ul class="right hide-on-med-and-down">
           <li>
-            <a href="#index-banner"><i class="material-icons">slideshow</i> Diaporama</a>
+            <a href="#index-banner"
+              ><i aria-hidden="true" class="material-icons">slideshow</i> Diaporama</a
+            >
           </li>
           <li>
-            <a href="#map"><i class="material-icons">map</i> Carte</a>
+            <a href="#map"><i aria-hidden="true" class="material-icons">map</i> Carte</a>
           </li>
         </ul>
 
         <ul class="side-nav" id="nav-mobile">
           <li>
-            <a href="#index-banner"><i class="material-icons">slideshow</i> Diaporama</a>
+            <a href="#index-banner"
+              ><i aria-hidden="true" class="material-icons">slideshow</i> Diaporama</a
+            >
           </li>
           <li>
-            <a href="#map"><i class="material-icons">map</i> Carte</a>
+            <a href="#map"><i aria-hidden="true" class="material-icons">map</i> Carte</a>
           </li>
         </ul>
       </div>
@@ -56,7 +60,7 @@
             <li>Étape 4 : Signez et validez</li>
           </ul>
           <p class="center-align">Vous pouvez récupérez votre vélib</p>
-          <p class="center-align"><img class="bike" src="images/bike.svg" /></p>
+          <p class="center-align"><img class="bike" src="images/bike.svg" alt="" /></p>
         </div>
         <div
           id="index-banner"
@@ -64,22 +68,40 @@
           data-indicators="true"
         >
           <div class="carousel-item blue darken-1 white-text" href="#one!">
-            <img src="images/slider/image1.png" />
+            <img
+              src="images/slider/image1.png"
+              alt="Légende de la carte : regroupements de 1000 stations ou plus en rose, de 100 ou plus en rouge, de 10 ou plus en jaune, de moins de 10 en bleu"
+            />
           </div>
           <div class="carousel-item blue darken-1 white-text" href="#two!">
-            <img src="images/slider/image2.png" />
+            <img
+              src="images/slider/image2.png"
+              alt="Légende de la carte : marqueur vert, station ouverte avec vélos disponibles ; bleu, station ouverte sans vélos disponibles ; rouge, station fermée ; turquoise, réservation en cours"
+            />
           </div>
           <div class="carousel-item blue darken-1 white-text" href="#three!">
-            <img src="images/slider/image3.png" />
+            <img
+              src="images/slider/image3.png"
+              alt="Carte de la ville avec les stations regroupées : chaque cercle indique le nombre de stations qu'il contient"
+            />
           </div>
           <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img src="images/slider/image4.png" />
+            <img
+              src="images/slider/image4.png"
+              alt="Carte zoomée sur un quartier : chaque marqueur est une station, de la couleur de son état"
+            />
           </div>
           <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img src="images/slider/image5.png" />
+            <img
+              src="images/slider/image5.png"
+              alt="Fiche d'une station : nom, adresse, vélos et emplacements disponibles, station bonus, état, et bouton Réserver"
+            />
           </div>
           <div class="carousel-item blue darken-1 white-text" href="#four!">
-            <img src="images/slider/image6.png" />
+            <img
+              src="images/slider/image6.png"
+              alt="Bloc de réservation : zone de signature, boutons Valider la réservation et Effacer la signature"
+            />
           </div>
         </div>
       </div>

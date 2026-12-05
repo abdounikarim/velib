@@ -16,7 +16,7 @@ export const VelibReservation = {
     if (state.isReserved(marker.name)) {
       $('#btnreservation')
         .html(
-          '<span class="span_btn">Réservation en cours</span> <i class="material-icons">directions_bike</i>',
+          '<span class="span_btn">Réservation en cours</span> <i aria-hidden="true" class="material-icons">directions_bike</i>',
         )
         .addClass('disabled')
         // Replaces the handler that opens a reservation, without stacking.
