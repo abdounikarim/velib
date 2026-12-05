@@ -1,7 +1,8 @@
 import { VelibReservation } from './VelibReservation.ts'
+import type { StationColor, StationMarker } from './types.ts'
 
 export const VelibInfo = {
-  canBook(marker) {
+  canBook(marker: StationMarker) {
     let button
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
       button =
@@ -20,7 +21,7 @@ export const VelibInfo = {
       this.closed()
     }
   },
-  checkBonus(marker) {
+  checkBonus(marker: Pick<StationMarker, 'bonus'>) {
     // The API sends a boolean. 'Oui' when the panel was already shown.
     if (marker.bonus === true || marker.bonus === 'Oui') {
       marker.bonus = 'Oui'
@@ -29,7 +30,7 @@ export const VelibInfo = {
     marker.bonus = 'Non'
     return marker.bonus
   },
-  checkStatus(marker) {
+  checkStatus(marker: Pick<StationMarker, 'status'>) {
     if (marker.status == 'OPEN' || marker.status == 'Ouverte') {
       marker.status = 'Ouverte'
       return marker.status
@@ -42,10 +43,11 @@ export const VelibInfo = {
       alert('Cette station est fermée, pas de réservation possible')
     })
   },
-  createBlock(marker, bgcolor) {
-    if (bgcolor == 'green') {
+  createBlock(marker: StationMarker, color: StationColor) {
+    let bgcolor
+    if (color == 'green') {
       bgcolor = 'green accent-3'
-    } else if (bgcolor == 'blue') {
+    } else if (color == 'blue') {
       bgcolor = 'light-blue lighten-1'
     } else {
       bgcolor = 'red lighten-1'
@@ -93,7 +95,7 @@ export const VelibInfo = {
     $('#infos').remove()
   },
   // Station names and addresses come from the API: never insert them as HTML.
-  escape(text) {
+  escape(text: string) {
     return $('<div>').text(text).html()
   },
   move() {
@@ -101,7 +103,7 @@ export const VelibInfo = {
       const elem = $('#map')
       $('html, body').animate(
         {
-          scrollTop: elem.offset().top,
+          scrollTop: elem.offset()?.top ?? 0,
         },
         1000,
       )
@@ -109,7 +111,7 @@ export const VelibInfo = {
     const elem = $('#infos')
     $('html, body').animate(
       {
-        scrollTop: elem.offset().top,
+        scrollTop: elem.offset()?.top ?? 0,
       },
       1000,
     )
@@ -124,10 +126,10 @@ export const VelibInfo = {
     $('#map').addClass('l8 xl9')
   },
   responsive() {
-    const width = $(window).width()
+    const width = $(window).width() ?? 0
     return width
   },
-  reservation(marker) {
+  reservation(marker: StationMarker) {
     $('#btnreservation')
       .off('click')
       .on('click', () => {
@@ -135,7 +137,7 @@ export const VelibInfo = {
         VelibReservation.createBlock(marker)
       })
   },
-  show(marker) {
+  show(marker: StationMarker) {
     this.destroyBlock()
     this.reduceMap()
     this.createBlock(marker, marker.bgcolor)

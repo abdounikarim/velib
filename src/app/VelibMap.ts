@@ -2,10 +2,13 @@ export const VelibMap = {
   zoom: 13,
   lat: 45.7621258,
   lng: 4.8576067,
-  locations: [],
-  map: null,
+  map: null as google.maps.Map | null,
   initMap() {
-    VelibMap.map = new google.maps.Map(document.getElementById('map'), {
+    const element = document.getElementById('map')
+    if (!element) {
+      throw new Error('The map element is missing')
+    }
+    VelibMap.map = new google.maps.Map(element, {
       zoom: VelibMap.zoom,
       center: {
         lat: VelibMap.lat,
