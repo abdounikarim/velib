@@ -17,8 +17,11 @@ var VelibReservation = {
         })
     }
   },
+  interval: null,
   countDown: function () {
-    var interval = setInterval(function () {
+    // Only one countdown at a time, even after a new reservation.
+    clearInterval(VelibReservation.interval)
+    VelibReservation.interval = setInterval(function () {
       var dateExp = Number(sessionStorage.getItem('date')) + 1000 * 60 * 20
       var dateNow = new Date().getTime()
       var expiration = dateExp - dateNow
@@ -35,7 +38,7 @@ var VelibReservation = {
             ' secondes',
         )
       } else {
-        clearInterval(interval)
+        clearInterval(VelibReservation.interval)
         $('#isReservation').html('Réservation expirée')
       }
     }, 1000)
