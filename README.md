@@ -67,3 +67,27 @@ also run directly.
   `pnpm exec playwright install` once to download the browsers.
 
 Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions.
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com/), configured by `vercel.json`: Vercel installs
+the dependencies with the pnpm version pinned in `package.json` (through Corepack), runs
+`pnpm build` and serves `dist/` with a few security headers.
+
+Every push gets its own deployment:
+
+- each pull request gets a preview URL, posted on the pull request;
+- `dev` is the pre-production: its deployment is always at the same branch URL.
+
+### Set up the Vercel project (once)
+
+1. On Vercel, **Add New… > Project** and import this GitHub repository. Vercel detects Vite and
+   reads `vercel.json`: keep the defaults.
+2. In **Settings > Environment Variables**, add `VITE_GOOGLE_MAPS_API_KEY` (and, if you have one,
+   `VITE_GOOGLE_MAPS_MAP_ID`) for the **Preview** and **Production** environments.
+3. In **Settings > Environments > Production**, set the production branch to `production`. No such
+   branch exists yet, so nothing goes to production until the release step: `dev` and the pull
+   requests only get preview deployments.
+4. In the Google Cloud console, allow the Vercel domains in the key's website restrictions, for
+   example `https://*.vercel.app/*`. The key ends up in the public JavaScript like any browser key:
+   the restrictions are what protect it.
