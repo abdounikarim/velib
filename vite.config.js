@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // Local HTTPS: certificates created by `pnpm cert` (mkcert), if any.
@@ -12,6 +13,7 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
   : undefined
 
 export default defineConfig({
+  plugins: [tailwindcss()],
   server: { https },
   // The tests run the preview server over plain HTTP.
   preview: { https: false },
