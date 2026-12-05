@@ -5,6 +5,47 @@ export const stations = JSON.parse(
   readFileSync(new URL('./stations.json', import.meta.url), 'utf8'),
 )
 
+/** Base URL of the Vélo'v GBFS feed, the default station source. */
+export const GBFS_URL = 'https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov'
+
+/** The test stations as the GBFS station_information and station_status feeds give them. */
+export function gbfsFeeds(list = stations) {
+  const feed = (items) => ({ last_updated: 0, ttl: 60, version: '2.3', data: { stations: items } })
+  return {
+    station_information: feed(
+      list.map((s) => ({
+        station_id: String(s.number),
+        name: s.name,
+        lat: s.position.lat,
+        lon: s.position.lng,
+        address: s.address,
+        capacity: s.bike_stands,
+        _is_bonus: s.bonus,
+      })),
+    ),
+    station_status: feed(
+      list.map((s) => ({
+        station_id: String(s.number),
+        num_bikes_available: s.available_bikes,
+        num_docks_available: s.available_bike_stands,
+        is_installed: true,
+        is_renting: s.status === 'OPEN',
+        is_returning: s.status === 'OPEN',
+        last_reported: Math.floor(s.last_update / 1000),
+      })),
+    ),
+  }
+}
+
+/** Serves the given stations from the GBFS feed. */
+export async function routeStations(page, list = stations) {
+  const feeds = gbfsFeeds(list)
+  await page.route(`${GBFS_URL}/*.json`, (route) => {
+    const name = new URL(route.request().url()).pathname.split('/').pop().replace('.json', '')
+    return feeds[name] ? route.fulfill({ json: feeds[name] }) : route.fulfill({ status: 404 })
+  })
+}
+
 /**
  * Fake Google Maps API, installed before any page script runs. It records
  * every marker in window.__markers so tests can trigger marker clicks.
@@ -74,9 +115,7 @@ export const test = base.extend({
         body: mapsScript(callback),
       })
     })
-    await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
-      route.fulfill({ json: stations }),
-    )
+    await routeStations(page)
     await use(page)
   },
 })

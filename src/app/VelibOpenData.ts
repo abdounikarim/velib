@@ -1,11 +1,13 @@
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
-import { JcDecauxSource } from './sources/jcdecaux-source.ts'
-import type { StationSource } from './sources/station-source.ts'
+import { createStationSource } from './sources/index.ts'
 import { state } from './state.ts'
 
 export const VelibOpenData = {
-  source: new JcDecauxSource(window.VELIB_CONFIG.jcdecauxApiKey) as StationSource,
+  source: createStationSource(
+    import.meta.env.VITE_STATION_SOURCE,
+    window.VELIB_CONFIG.jcdecauxApiKey,
+  ),
   async getData() {
     $('#dataError').prop('hidden', true)
     try {
