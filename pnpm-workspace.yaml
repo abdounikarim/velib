@@ -1,0 +1,4 @@
+# simple-git-hooks installs the hooks from the prepare script in
+# package.json: its own install script is not needed.
+allowBuilds:
+  simple-git-hooks: false
