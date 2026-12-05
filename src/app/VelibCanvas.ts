@@ -1,4 +1,5 @@
 import { byId, html, scrollToElement } from './dom.ts'
+import { stationView } from './station-list.ts'
 import { VelibReservation } from './VelibReservation.ts'
 import type { StationMarker } from './types.ts'
 
@@ -143,6 +144,6 @@ export const VelibCanvas = {
     }
   },
   move() {
-    byId('btnback2').addEventListener('click', () => scrollToElement(byId('map')))
+    byId('btnback2').addEventListener('click', () => scrollToElement(stationView()))
   },
 }
