@@ -19,7 +19,8 @@ var VelibInfo = {
     }
   },
   checkBonus: function (marker) {
-    if (marker.bonus == 'True' || marker.bonus == 'Oui') {
+    // The API sends a boolean. 'Oui' when the panel was already shown.
+    if (marker.bonus === true || marker.bonus === 'Oui') {
       marker.bonus = 'Oui'
       return marker.bonus
     }
