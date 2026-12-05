@@ -22,5 +22,8 @@
     "@playwright/test": "^1.65.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@googlemaps/markerclusterer": "^2.6.2"
   }
 }
