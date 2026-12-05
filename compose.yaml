@@ -9,9 +9,6 @@ services:
       - .:/app
       # Keep the container's dependencies apart from the host's.
       - node_modules:/app/node_modules
-    env_file:
-      - path: .env
-        required: false
     environment:
       # Git hooks are installed from the host, not from the container.
       SKIP_INSTALL_SIMPLE_GIT_HOOKS: '1'

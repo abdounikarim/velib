@@ -9,18 +9,11 @@ tasks:
     silent: true
 
   install:
-    desc: Set up everything and start the app in Docker (API keys, HTTPS, dependencies, server)
+    desc: Set up everything and start the app in Docker (HTTPS, dependencies, server)
     cmds:
-      - task: env
       - task: cert
       - task: deps
       - task: up
-
-  env:
-    desc: Create .env and ask for the API keys that are still empty
-    interactive: true
-    cmds:
-      - sh scripts/setup-env.sh
 
   cert:
     desc: Create a trusted certificate for https://localhost (needs mkcert)
