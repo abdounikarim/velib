@@ -20,7 +20,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "cert": "mkdir -p .certs && mkcert -install && mkcert -cert-file .certs/cert.pem -key-file .certs/key.pem localhost 127.0.0.1 ::1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
