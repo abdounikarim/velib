@@ -1,0 +1,11 @@
+{
+  "name": "velib",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Map of Lyon's bike-sharing stations with bike reservation",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  }
+}
