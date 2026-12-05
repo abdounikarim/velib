@@ -1,9 +1,9 @@
-var VelibMap = {
+const VelibMap = {
   zoom: 13,
   lat: 45.7621258,
   lng: 4.8576067,
   locations: [],
-  initMap: function () {
+  initMap() {
     VelibMap.map = new google.maps.Map(document.getElementById('map'), {
       zoom: VelibMap.zoom,
       center: {

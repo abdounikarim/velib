@@ -1,6 +1,6 @@
-var VelibMarkerCluster = {
+const VelibMarkerCluster = {
   clusterer: null,
-  init: function () {
+  init() {
     VelibMarkerCluster.clusterer = new markerClusterer.MarkerClusterer({
       map: VelibMap.map,
       markers: VelibMarker.locations,

@@ -1,11 +1,11 @@
-var VelibCanvas = {
-  clearCanvas: function () {
-    $('#deleteCanvas').click(function () {
+const VelibCanvas = {
+  clearCanvas() {
+    $('#deleteCanvas').click(() => {
       VelibCanvas.ctx.clearRect(0, 0, VelibCanvas.width, VelibCanvas.height)
     })
   },
-  createCanvas: function (marker) {
-    var block =
+  createCanvas(marker) {
+    const block =
       '<div id="divCanvas">' +
       '<canvas id="canvas" height="290" width="300"></canvas>' +
       '<div id="blockSubmit"><button class="btn" id="valider"><span class="span_btn">Valider la réservation</span> <i class="material-icons">check_circle</i></button></div><br>' +
@@ -17,7 +17,7 @@ var VelibCanvas = {
     this.init()
     VelibReservation.validate(marker)
   },
-  draw: function () {
+  draw() {
     VelibCanvas.ctx.beginPath()
     VelibCanvas.ctx.moveTo(VelibCanvas.prevX, VelibCanvas.prevY)
     VelibCanvas.ctx.lineTo(VelibCanvas.currX, VelibCanvas.currY)
@@ -26,36 +26,36 @@ var VelibCanvas = {
     VelibCanvas.ctx.stroke()
     VelibCanvas.ctx.closePath()
   },
-  events: function () {
+  events() {
     // Pointer Events cover the mouse, fingers and pens alike.
-    var actions = {
+    const actions = {
       pointerdown: 'down',
       pointermove: 'move',
       pointerup: 'up',
       pointercancel: 'up',
       pointerleave: 'out',
     }
-    Object.keys(actions).forEach(function (type) {
-      VelibCanvas.canvas.addEventListener(type, function (e) {
+    Object.keys(actions).forEach((type) => {
+      VelibCanvas.canvas.addEventListener(type, (e) => {
         VelibCanvas.launch(actions[type], e)
       })
     })
   },
-  hasSignature: function () {
-    var pixels = VelibCanvas.ctx.getImageData(0, 0, VelibCanvas.width, VelibCanvas.height).data
-    for (var i = 3; i < pixels.length; i += 4) {
+  hasSignature() {
+    const pixels = VelibCanvas.ctx.getImageData(0, 0, VelibCanvas.width, VelibCanvas.height).data
+    for (let i = 3; i < pixels.length; i += 4) {
       if (pixels[i] > 0) {
         return true
       }
     }
     return false
   },
-  init: function () {
+  init() {
     VelibCanvas.initCanvas()
     VelibCanvas.events()
     VelibCanvas.clearCanvas()
   },
-  initCanvas: function () {
+  initCanvas() {
     VelibCanvas.canvas = document.querySelector('#canvas')
     VelibCanvas.ctx = VelibCanvas.canvas.getContext('2d')
     VelibCanvas.height = VelibCanvas.canvas.height
@@ -67,12 +67,12 @@ var VelibCanvas = {
     VelibCanvas.flag = false
     VelibCanvas.dot_flag = false
   },
-  launch: function (action, e) {
+  launch(action, e) {
     e.preventDefault()
     // The canvas is drawn at a different size than its pixel size.
-    var rect = VelibCanvas.canvas.getBoundingClientRect()
-    var eX = ((e.clientX - rect.left) * VelibCanvas.canvas.width) / rect.width
-    var eY = ((e.clientY - rect.top) * VelibCanvas.canvas.height) / rect.height
+    const rect = VelibCanvas.canvas.getBoundingClientRect()
+    const eX = ((e.clientX - rect.left) * VelibCanvas.canvas.width) / rect.width
+    const eY = ((e.clientY - rect.top) * VelibCanvas.canvas.height) / rect.height
     if (action == 'down') {
       VelibCanvas.prevX = VelibCanvas.currX
       VelibCanvas.prevY = VelibCanvas.currY
@@ -101,9 +101,9 @@ var VelibCanvas = {
       }
     }
   },
-  move: function () {
-    $('#btnback2').click(function () {
-      var elem = $('#map')
+  move() {
+    $('#btnback2').click(() => {
+      const elem = $('#map')
       $('html, body').animate(
         {
           scrollTop: elem.offset().top,
@@ -112,8 +112,8 @@ var VelibCanvas = {
       )
     })
   },
-  responsive: function () {
-    var width = $(window).width()
+  responsive() {
+    const width = $(window).width()
     return width
   },
 }
