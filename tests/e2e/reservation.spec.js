@@ -1,4 +1,4 @@
-import { test, expect, clickStation } from './support/fixtures.js'
+import { test, expect, clickStation, markerState } from './support/fixtures.js'
 import { signWithMouse, canvasHasDrawing, canvasIsDrawnAt } from './support/signature.js'
 
 const STATION = '10001 - PLACE BELLECOUR'
@@ -87,11 +87,7 @@ test.describe('Reservation', () => {
     await page.locator('#valider').click()
 
     await expect(page.locator('#available_bike')).toHaveText('4')
-    const animation = await page.evaluate(
-      (name) => window.__markers.find((marker) => marker.name === name).animation,
-      STATION,
-    )
-    expect(animation).toBe(1)
+    expect(await markerState(page, STATION)).toBe('reserved')
   })
 
   test('closes the reservation block after confirmation', async ({ page }) => {
@@ -171,5 +167,22 @@ test.describe('Reservation block', () => {
     await expect(page.locator('#available_bike')).toHaveText('4')
     await clickStation(page, STATION)
     await expect(page.locator('#available_bike')).toHaveText('4')
+  })
+
+  test('gives the previous station its own color back after a new reservation', async ({
+    page,
+  }) => {
+    await openReservation(page)
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+    expect(await markerState(page, STATION)).toBe('reserved')
+
+    await clickStation(page, '10004 - OPERA')
+    await page.locator('#btnreservation').click()
+    await signWithMouse(page)
+    await page.locator('#valider').click()
+
+    expect(await markerState(page, '10004 - OPERA')).toBe('reserved')
+    expect(await markerState(page, STATION)).toBe('green')
   })
 })
