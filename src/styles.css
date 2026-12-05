@@ -10,11 +10,11 @@
   --color-station-green: #00e676;
   --color-station-blue: #29b6f6;
   --color-station-red: #ef5350;
-  /* App colors. */
-  --color-brand: #29b6f6;
-  --color-brand-strong: #00b0ff;
-  --color-action: #26a69a;
-  --color-secondary: #1e88e5;
+  /* App colors, dark enough for white text (WCAG AA contrast). */
+  --color-brand: #0277bd;
+  --color-brand-strong: #01579b;
+  --color-action: #00796b;
+  --color-secondary: #1565c0;
   --color-danger: #d32f2f;
   /* The app's breakpoints (those of its former Materialize grid). */
   --breakpoint-md: 600px;
@@ -50,7 +50,12 @@
     margin: 1rem 0;
   }
   a {
-    color: #039be5;
+    color: #01579b;
+  }
+  /* Links in a text stand out by more than their color. */
+  p a,
+  #mentions li a {
+    text-decoration: underline;
   }
 }
 
