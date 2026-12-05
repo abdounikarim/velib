@@ -122,10 +122,12 @@ var VelibInfo = {
     return width
   },
   reservation: function (marker) {
-    $('#btnreservation').click(function () {
-      $('#btnreservation').addClass('disabled')
-      VelibReservation.createBlock(marker)
-    })
+    $('#btnreservation')
+      .off('click')
+      .on('click', function () {
+        $('#btnreservation').addClass('disabled')
+        VelibReservation.createBlock(marker)
+      })
   },
   show: function (marker) {
     this.destroyBlock()

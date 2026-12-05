@@ -11,7 +11,9 @@ var VelibReservation = {
           '<span class="span_btn">Réservation en cours</span> <i class="material-icons">directions_bike</i>',
         )
         .addClass('disabled')
-        .click(function () {
+        // Replaces the handler that opens a reservation, without stacking.
+        .off('click')
+        .on('click', function () {
           alert('Vous avez déjà réservé un vélo dans cette station')
           $('#reservation').remove()
         })
@@ -56,10 +58,11 @@ var VelibReservation = {
     VelibCanvas.createCanvas(marker)
   },
   destroyBlock: function () {
-    $('#reservation').fadeOut(2000)
-    setTimeout(function () {
-      VelibReservation.removeBlock()
-    }, 800)
+    // Removes this block only, not one opened meanwhile for another station.
+    var block = $('#reservation')
+    block.fadeOut(800, function () {
+      block.remove()
+    })
   },
   move: function () {
     var elem = $('#reservation')
