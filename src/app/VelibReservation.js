@@ -1,4 +1,8 @@
-const VelibReservation = {
+import { VelibCanvas } from './VelibCanvas.js'
+import { VelibInfo } from './VelibInfo.js'
+import { VelibMarker } from './VelibMarker.js'
+
+export const VelibReservation = {
   checkSession() {
     if (sessionStorage.getItem('date')) {
       this.countDown()
@@ -107,6 +111,3 @@ const VelibReservation = {
     })
   },
 }
-
-// Shared as a global until the app is split into ES modules.
-window.VelibReservation = VelibReservation

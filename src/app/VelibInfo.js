@@ -1,4 +1,6 @@
-const VelibInfo = {
+import { VelibReservation } from './VelibReservation.js'
+
+export const VelibInfo = {
   canBook(marker) {
     let button
     if (marker.status == 'Ouverte' && marker.available_bikes > 0) {
@@ -139,6 +141,3 @@ const VelibInfo = {
     this.createBlock(marker, marker.bgcolor)
   },
 }
-
-// Shared as a global until the app is split into ES modules.
-window.VelibInfo = VelibInfo

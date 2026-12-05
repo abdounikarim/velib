@@ -26,8 +26,8 @@ test.describe('Home page', () => {
       .poll(() => page.evaluate(() => (window.__markers || []).length))
       .toBe(stations.length)
     await expect
-      .poll(() => page.evaluate(() => window.VelibMarkerCluster.clusterer?.markers.length))
-      .toBe(stations.length)
+      .poll(() => page.evaluate(() => window.__clusterers.map((c) => c.markers.length)))
+      .toEqual([stations.length])
   })
 
   test('says there is no reservation yet', async ({ page }) => {
