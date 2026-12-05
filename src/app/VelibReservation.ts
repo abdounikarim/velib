@@ -1,17 +1,18 @@
 import { VelibCanvas } from './VelibCanvas.ts'
 import { VelibInfo } from './VelibInfo.ts'
 import { VelibMarker } from './VelibMarker.ts'
+import { state } from './state.ts'
 import { bikesLeftAfterReservation, remainingTime } from './station.ts'
 import type { StationMarker } from './types.ts'
 
 export const VelibReservation = {
   checkSession() {
-    if (sessionStorage.getItem('date')) {
+    if (state.reservation()) {
       this.countDown()
     }
   },
   checkStation(marker: StationMarker) {
-    if (sessionStorage.getItem('station') == marker.name) {
+    if (state.isReserved(marker.name)) {
       $('#btnreservation')
         .html(
           '<span class="span_btn">Réservation en cours</span> <i class="material-icons">directions_bike</i>',
@@ -30,11 +31,12 @@ export const VelibReservation = {
     // Only one countdown at a time, even after a new reservation.
     clearInterval(VelibReservation.interval)
     VelibReservation.interval = window.setInterval(() => {
-      const left = remainingTime(Number(sessionStorage.getItem('date')), Date.now())
-      if (left) {
+      const reservation = state.reservation()
+      const left = reservation && remainingTime(reservation.startedAt, Date.now())
+      if (reservation && left) {
         $('#isReservation').html(
           '1 réservation à la station : ' +
-            VelibInfo.escape(sessionStorage.getItem('station') ?? '') +
+            VelibInfo.escape(reservation.station) +
             ' pendant ' +
             left.minutes +
             ' minutes et ' +
@@ -78,19 +80,12 @@ export const VelibReservation = {
   removeBike(marker: StationMarker) {
     // Computed from the station data, not from the number on screen, so
     // that showing the panel again never takes off another bike.
-    if (sessionStorage.getItem('station') == marker.name) {
-      const left = bikesLeftAfterReservation(marker.available_bikes)
-      $('#available_bike').text(left)
-      sessionStorage.setItem('bikes', String(left))
+    if (state.isReserved(marker.name)) {
+      $('#available_bike').text(bikesLeftAfterReservation(marker.available_bikes))
     }
   },
   removeBlock() {
     $('#reservation').remove()
-  },
-  sessionSave(date: number, marker: StationMarker) {
-    sessionStorage.setItem('date', String(date))
-    sessionStorage.setItem('station', marker.name)
-    sessionStorage.setItem('bikes', String(marker.available_bikes))
   },
   validate(marker: StationMarker) {
     $('#valider').click(() => {
@@ -99,8 +94,7 @@ export const VelibReservation = {
         return
       }
       VelibMarker.stop()
-      const dateNow = new Date().getTime()
-      VelibReservation.sessionSave(dateNow, marker)
+      state.reserve(marker.name, Date.now(), bikesLeftAfterReservation(marker.available_bikes))
       VelibReservation.checkStation(marker)
       VelibReservation.countDown()
       VelibReservation.removeBike(marker)
