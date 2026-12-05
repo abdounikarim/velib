@@ -18,4 +18,13 @@ test.describe('Station data error', () => {
     await expect(error).toBeHidden()
     await expect.poll(() => page.evaluate(() => window.__markers.length)).toBe(stations.length)
   })
+
+  test('explains the error when the server answers with an error status', async ({ page }) => {
+    await page.route('https://api.jcdecaux.com/vls/v1/stations**', (route) =>
+      route.fulfill({ status: 503, body: 'Service Unavailable' }),
+    )
+    await page.goto('/')
+
+    await expect(page.getByRole('alert')).toContainText('Impossible de charger les stations.')
+  })
 })
