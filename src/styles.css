@@ -1,14 +1,8 @@
 /*
- * Tailwind CSS (decision 0001), next to Materialize until step 66.
- * No Tailwind preflight yet: it would reset Materialize's own base styles.
- * Layers, lowest first: Materialize loses to Tailwind utilities, and the
- * unlayered app styles of css/style.css win over both.
+ * Tailwind CSS (decision 0001). The unlayered app styles of css/style.css
+ * win over Tailwind's layers.
  */
-@layer theme, base, materialize, components, utilities;
-
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
-@import 'materialize-css/dist/css/materialize.min.css' layer(materialize);
+@import 'tailwindcss';
 @import '../css/style.css';
 
 @theme {
@@ -37,6 +31,26 @@
   }
   @variant lg {
     width: 70%;
+  }
+}
+
+@layer base {
+  html {
+    color: rgb(0 0 0 / 0.87);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 1.5rem 0 1rem;
+    line-height: 1.1;
+  }
+  p {
+    margin: 1rem 0;
+  }
+  a {
+    color: #039be5;
   }
 }
 
