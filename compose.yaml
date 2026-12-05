@@ -15,6 +15,16 @@ services:
     environment:
       # Git hooks are installed from the host, not from the container.
       SKIP_INSTALL_SIMPLE_GIT_HOOKS: '1'
+    # Healthy once the dev server listens (HTTP or HTTPS): `docker compose up --wait` waits for it.
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('node:net').connect(5173, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"
+      interval: 10s
+      start_period: 5m
+      start_interval: 2s
 
 volumes:
   node_modules:
