@@ -17,7 +17,9 @@ test.describe('Station data loading', () => {
 
     release()
     await expect(loading).toBeHidden()
-    await expect.poll(() => page.evaluate(() => window.__markers.length)).toBe(stations.length)
+    await expect
+      .poll(() => page.evaluate(() => (window.__markers || []).length))
+      .toBe(stations.length)
   })
 })
 
@@ -33,13 +35,15 @@ test.describe('Station data error', () => {
     const error = page.getByRole('alert')
     await expect(error).toContainText('Impossible de charger les stations.')
     await expect(page.locator('#dataLoading')).toBeHidden()
-    expect(await page.evaluate(() => window.__markers.length)).toBe(0)
+    expect(await page.evaluate(() => (window.__markers || []).length)).toBe(0)
 
     failing = false
     await page.getByRole('button', { name: 'Réessayer' }).click()
 
     await expect(error).toBeHidden()
-    await expect.poll(() => page.evaluate(() => window.__markers.length)).toBe(stations.length)
+    await expect
+      .poll(() => page.evaluate(() => (window.__markers || []).length))
+      .toBe(stations.length)
   })
 
   test('explains the error when the server answers with an error status', async ({ page }) => {

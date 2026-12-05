@@ -111,13 +111,39 @@ footer a {
   }
 }
 
+/* Station pins on the map, in the colors set by --pin-bg and --pin-border. */
+.station-marker {
+  background: none;
+  border: none;
+}
+.station-pin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--pin-border);
+  border-radius: 50% 50% 50% 0;
+  background: var(--pin-bg);
+  transform: rotate(-45deg);
+  position: relative;
+}
+.station-pin::after {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #fff;
+}
+.leaflet-marker-icon:focus-visible .station-pin {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
 /* The marker of the reserved station bounces. */
 .marker-reserved {
   animation: marker-bounce 0.6s ease-in-out infinite alternate;
 }
 @keyframes marker-bounce {
   to {
-    transform: translateY(-8px);
+    transform: translateY(-8px) rotate(-45deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {

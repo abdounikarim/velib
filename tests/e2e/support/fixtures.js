@@ -46,86 +46,33 @@ export async function routeStations(page, list = stations) {
   })
 }
 
-/**
- * Fake Google Maps API, installed before any page script runs. It records
- * every marker in window.__markers so tests can trigger marker clicks.
- *
- * It is defined before the page scripts run, then the stand-in Maps script
- * below makes it available through google.maps.importLibrary.
- */
-function installFakeGoogleMaps() {
-  window.__markers = []
-  function AdvancedMarkerElement(options) {
-    Object.assign(this, options)
-    this.listeners = {}
-    window.__markers.push(this)
-  }
-  AdvancedMarkerElement.prototype.addEventListener = function (event, handler) {
-    this.listeners[event] = handler
-  }
-  function PinElement(options) {
-    Object.assign(this, options)
-    this.element = document.createElement('div')
-  }
-  // The marker clusterer extends OverlayView. The fake records each
-  // clusterer in window.__clusterers when it is attached to the map.
-  window.__clusterers = []
-  function OverlayView() {}
-  OverlayView.prototype.setMap = function (map) {
-    this.fakeMap = map
-    window.__clusterers.push(this)
-  }
-  OverlayView.prototype.getMap = function () {
-    return this.fakeMap
-  }
-  window.google = {
-    maps: {
-      Map: function (element, options) {
-        this.options = options
-        element.dataset.testMap = 'ready'
-        element.dataset.testCenter = options.center.lat + ',' + options.center.lng
-        element.dataset.testMapId = options.mapId
-      },
-      marker: { AdvancedMarkerElement, PinElement },
-      OverlayView: OverlayView,
-    },
-  }
-}
+/** OpenStreetMap tile server, used by the Leaflet map. */
+export const TILES_URL = 'https://tile.openstreetmap.org'
 
-/**
- * Stand-in for the Maps script loaded by @googlemaps/js-api-loader: like the
- * real one, it installs google.maps.importLibrary, then calls the callback
- * given in the script URL.
- */
-function mapsScript(callback) {
-  return `
-    google.maps.importLibrary = async () => google.maps;
-    ${callback}();
-  `
-}
+// A transparent 1x1 PNG, served for every map tile.
+const BLANK_TILE = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64',
+)
 
 export const test = base.extend({
   // Stub every third-party service so tests are fast, free and stable.
   page: async ({ page }, use) => {
-    await page.addInitScript(installFakeGoogleMaps)
-    await page.route('https://maps.googleapis.com/maps/api/js**', (route) => {
-      const callback = new URL(route.request().url()).searchParams.get('callback')
-      return route.fulfill({
-        contentType: 'text/javascript',
-        body: mapsScript(callback),
-      })
-    })
+    await page.route(`${TILES_URL}/**`, (route) =>
+      route.fulfill({ contentType: 'image/png', body: BLANK_TILE }),
+    )
     await routeStations(page)
     await use(page)
   },
 })
 
+// The app lists its map markers in window.__markers when built for the tests
+// (VITE_E2E, see playwright.config.js): clustered markers are not in the page.
+
 /** Returns the state the marker of a station shows: green, blue, red or reserved. */
 export function markerState(page, name) {
   return page.evaluate(
-    (stationName) =>
-      (window.__markers || []).find((marker) => marker.title === stationName)?.content?.dataset
-        .state,
+    (stationName) => (window.__markers || []).find((marker) => marker.title === stationName)?.state,
     name,
   )
 }
@@ -137,7 +84,7 @@ export async function clickStation(page, name) {
     name,
   )
   await page.evaluate((stationName) => {
-    window.__markers.find((marker) => marker.title === stationName).listeners['gmp-click']()
+    window.__markers.find((marker) => marker.title === stationName).marker.fire('click')
   }, name)
 }
 
