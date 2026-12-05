@@ -1,14 +1,25 @@
+import { importLibrary, setOptions } from '@googlemaps/js-api-loader'
+
 export const VelibMap = {
   zoom: 13,
   lat: 45.7621258,
   lng: 4.8576067,
   map: null as google.maps.Map | null,
-  initMap() {
+  /** Resolves once the map is shown. Markers must wait for it. */
+  ready: null as Promise<google.maps.Map> | null,
+  initMap(): Promise<google.maps.Map> {
+    VelibMap.ready ??= VelibMap.load()
+    return VelibMap.ready
+  },
+  async load(): Promise<google.maps.Map> {
     const element = document.getElementById('map')
     if (!element) {
       throw new Error('The map element is missing')
     }
-    VelibMap.map = new google.maps.Map(element, {
+    setOptions({ key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY, v: 'weekly' })
+    const { Map } = await importLibrary('maps')
+    await importLibrary('marker')
+    VelibMap.map = new Map(element, {
       zoom: VelibMap.zoom,
       center: {
         lat: VelibMap.lat,
@@ -18,6 +29,3 @@ export const VelibMap = {
     return VelibMap.map
   },
 }
-
-// Google Maps calls VelibMap.initMap by name, see index.html.
-window.VelibMap = VelibMap
