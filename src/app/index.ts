@@ -1,10 +1,13 @@
 import { VelibMap } from './VelibMap.ts'
 import { VelibOpenData } from './VelibOpenData.ts'
 import { VelibReservation } from './VelibReservation.ts'
+import { initMenu } from './menu.ts'
+import { initSlideshow } from './slideshow.ts'
 
 $(document).ready(() => {
-  $('.button-collapse').sideNav()
-  $('.carousel.carousel-slider').carousel({ indicators: true })
+  initMenu()
+  const slideshow = document.getElementById('index-banner')
+  if (slideshow) initSlideshow(slideshow)
   VelibReservation.checkSession()
   // The map and the stations load at the same time.
   VelibMap.initMap()

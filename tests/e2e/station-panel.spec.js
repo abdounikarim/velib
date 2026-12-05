@@ -71,8 +71,13 @@ test.describe('Station panel', () => {
     await clickStation(page, OPEN)
     await expect(page.locator('#infos')).toBeVisible()
 
-    const map = await page.locator('#map').boundingBox()
-    const infos = await page.locator('#infos').boundingBox()
+    // Measured together: the page scrolls to the panel meanwhile.
+    const [map, infos] = await page.evaluate(() =>
+      ['#map', '#infos'].map((selector) => {
+        const box = document.querySelector(selector).getBoundingClientRect()
+        return { y: box.top, height: box.height, width: box.width }
+      }),
+    )
     expect(infos.y).toBeGreaterThanOrEqual(map.y + map.height - 1)
     expect(infos.width).toBeCloseTo(map.width, 0)
   })
