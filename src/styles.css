@@ -12,6 +12,16 @@
 @import '../css/style.css';
 
 @theme {
+  /* Station colors, on the markers and the station panel. */
+  --color-station-green: #00e676;
+  --color-station-blue: #29b6f6;
+  --color-station-red: #ef5350;
+  /* App colors. */
+  --color-brand: #29b6f6;
+  --color-brand-strong: #00b0ff;
+  --color-action: #26a69a;
+  --color-secondary: #1e88e5;
+  --color-danger: #d32f2f;
   /* The app's breakpoints (those of its former Materialize grid). */
   --breakpoint-md: 600px;
   --breakpoint-lg: 992px;
@@ -27,5 +37,44 @@
   }
   @variant lg {
     width: 70%;
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 2px;
+    background-color: var(--color-action);
+    box-shadow:
+      0 2px 2px rgb(0 0 0 / 0.14),
+      0 1px 5px rgb(0 0 0 / 0.12);
+    color: white;
+    font: inherit;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .button:hover {
+    filter: brightness(1.1);
+  }
+  .button-secondary {
+    background-color: var(--color-secondary);
+  }
+  .button-danger {
+    background-color: var(--color-danger);
+  }
+  /* Still focusable and clickable, to explain why it does nothing. */
+  .button[aria-disabled='true'] {
+    background-color: #dfdfdf;
+    box-shadow: none;
+    color: #9f9f9f;
+    cursor: not-allowed;
+    filter: none;
   }
 }

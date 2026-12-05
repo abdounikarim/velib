@@ -20,7 +20,7 @@ test.describe('Station panel', () => {
     await expect(panel).toContainText('Emplacements disponibles : 15')
     await expect(panel).toContainText('Emplacements de vélos : 20')
     await expect(panel).toContainText('Station : Ouverte')
-    await expect(panel).toHaveClass(/green/)
+    await expect(panel).toHaveClass(/bg-station-green/)
   })
 
   test('offers to book a bike at an open station with bikes', async ({ page }) => {
@@ -29,16 +29,16 @@ test.describe('Station panel', () => {
     const button = page.locator('#btnreservation')
     await expect(button).toHaveText(/Réserver/)
     await expect(button).toBeEnabled()
-    await expect(button).not.toHaveClass(/disabled/)
+    await expect(button).not.toHaveAttribute('aria-disabled')
   })
 
   test('disables booking at an open station without bikes', async ({ page }) => {
     await clickStation(page, EMPTY)
 
     await expect(page.locator('#infos')).toContainText('Vélos disponibles : 0')
-    await expect(page.locator('#infos')).toHaveClass(/light-blue/)
+    await expect(page.locator('#infos')).toHaveClass(/bg-station-blue/)
     await expect(page.locator('#btnnoreservation')).toHaveText(/Aucun vélo disponible/)
-    await expect(page.locator('#btnnoreservation')).toHaveClass(/disabled/)
+    await expect(page.locator('#btnnoreservation')).toHaveAttribute('aria-disabled', 'true')
     await expect(page.locator('#btnreservation')).toHaveCount(0)
   })
 
@@ -46,9 +46,9 @@ test.describe('Station panel', () => {
     await clickStation(page, CLOSED)
 
     await expect(page.locator('#infos')).toContainText('Station : Fermée')
-    await expect(page.locator('#infos')).toHaveClass(/red/)
+    await expect(page.locator('#infos')).toHaveClass(/bg-station-red/)
     await expect(page.locator('#btnclosed')).toHaveText(/Fermée/)
-    await expect(page.locator('#btnclosed')).toHaveClass(/disabled/)
+    await expect(page.locator('#btnclosed')).toHaveAttribute('aria-disabled', 'true')
     await expect(page.locator('#btnreservation')).toHaveCount(0)
   })
 
@@ -89,5 +89,39 @@ test.describe('Station panel', () => {
     await expect(page.locator('#infos')).toHaveCount(1)
     await expect(page.locator('#infos')).toContainText(CLOSED)
     await expect(page.locator('#infos')).not.toContainText(OPEN)
+  })
+})
+
+// Playwright waits for aria-disabled elements to be enabled before a click:
+// force the click, as a user can still click them.
+test.describe('Unavailable booking buttons', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+  })
+
+  test('explain why a closed station cannot be booked', async ({ page }) => {
+    await clickStation(page, CLOSED)
+    await page.locator('#btnclosed').click({ force: true })
+
+    await expect(page.getByRole('dialog')).toHaveText(
+      /Cette station est fermée, pas de réservation possible/,
+    )
+  })
+
+  test('explain why a station without bikes cannot be booked', async ({ page }) => {
+    await clickStation(page, EMPTY)
+    await page.locator('#btnnoreservation').click({ force: true })
+
+    await expect(page.getByRole('dialog')).toHaveText(
+      /Cette station n'a pas de vélo disponible, pas de réservation possible/,
+    )
+  })
+
+  test('open a single reservation block, however many clicks', async ({ page }) => {
+    await clickStation(page, OPEN)
+    await page.locator('#btnreservation').click()
+    await page.locator('#btnreservation').click({ force: true })
+
+    await expect(page.locator('#reservation')).toHaveCount(1)
   })
 })

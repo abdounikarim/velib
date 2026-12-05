@@ -24,7 +24,7 @@ test.describe('Reservation', () => {
     await expect(page.locator('#valider')).toHaveText(/Valider la réservation/)
     await expect(page.locator('#deleteCanvas')).toHaveText(/Effacer la signature/)
     await expect(page.locator('#btnback2')).toHaveText(/Retour à la carte/)
-    await expect(page.locator('#btnreservation')).toHaveClass(/disabled/)
+    await expect(page.locator('#btnreservation')).toHaveAttribute('aria-disabled', 'true')
   })
 
   test('draws the signature and clears it', async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe('Reservation', () => {
     await clickStation(page, STATION)
 
     await expect(page.locator('#btnreservation')).toHaveText(/Réservation en cours/)
-    await expect(page.locator('#btnreservation')).toHaveClass(/disabled/)
+    await expect(page.locator('#btnreservation')).toHaveAttribute('aria-disabled', 'true')
   })
 })
 
