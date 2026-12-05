@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
@@ -13,7 +14,7 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
   : undefined
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), svelte()],
   server: { https },
   // The tests run the preview server over plain HTTP.
   preview: { https: false },
