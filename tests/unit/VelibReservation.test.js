@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
-import { loadScript } from './support/load-script.js'
-
-const VelibReservation = loadScript('VelibReservation.js', 'VelibReservation')
+import { VelibReservation } from '../../src/app/VelibReservation.js'
 
 describe('VelibReservation.countDown', () => {
   beforeEach(() => {

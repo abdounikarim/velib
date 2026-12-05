@@ -1,5 +1,7 @@
+import { VelibInfo } from './VelibInfo.js'
 import { VelibMarkerCluster } from './VelibMarkerCluster.js'
 import { VelibOpenData } from './VelibOpenData.js'
+import { VelibReservation } from './VelibReservation.js'
 
 export const VelibMarker = {
   locations: [],
@@ -77,6 +79,3 @@ export const VelibMarker = {
     }
   },
 }
-
-// Still used as a global by VelibReservation until the next step.
-window.VelibMarker = VelibMarker

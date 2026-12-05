@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { loadScript } from './support/load-script.js'
-
-const VelibInfo = loadScript('VelibInfo.js', 'VelibInfo')
+import { VelibInfo } from '../../src/app/VelibInfo.js'
 
 describe('VelibInfo.checkStatus', () => {
   it('translates an open station to "Ouverte"', () => {
