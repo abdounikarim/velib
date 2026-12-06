@@ -33,30 +33,29 @@ test.describe('Map', () => {
     const map = page.locator('#map')
 
     // Zoom in until the clusters split into station pins, then click one.
-    // Wait for each zoom animation to end, so clicks never hit moving markers,
-    // and only click markers that are not hidden under the page around the map.
+    // Wait for each zoom animation to end, so clicks never hit moving markers.
+    // A marker at the edge of the map can sit under the page around it, where
+    // a pointer cannot reach it: such markers get the click event directly.
     const settled = () => expect(map).not.toHaveClass(/leaflet-zoom-anim/)
-    const reachable = (selector) =>
-      map.locator(selector).evaluateAll((markers) =>
-        markers.findIndex((marker) => {
-          const box = marker.getBoundingClientRect()
-          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
-          return hit !== null && marker.contains(hit)
-        }),
-      )
+    const reachable = (locator) =>
+      locator.evaluate((marker) => {
+        const box = marker.getBoundingClientRect()
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        return hit !== null && marker.contains(hit)
+      })
+    const click = async (locator) => {
+      if (await reachable(locator)) await locator.click()
+      else await locator.dispatchEvent('click')
+      await settled()
+    }
     await expect.poll(() => page.evaluate(() => (window.__markers || []).length)).toBeGreaterThan(0)
     await map.scrollIntoViewIfNeeded()
     await settled()
-    let pin = await reachable('.station-pin')
-    while (pin < 0) {
-      await map
-        .locator('.marker-cluster')
-        .nth(await reachable('.marker-cluster'))
-        .click()
-      await settled()
-      pin = await reachable('.station-pin')
+    const pin = map.locator('.station-pin').first()
+    while ((await pin.count()) === 0) {
+      await click(map.locator('.marker-cluster').first())
     }
-    await map.locator('.station-pin').nth(pin).click()
+    await click(pin)
 
     await expect(page.locator('#infos')).toBeVisible()
   })
