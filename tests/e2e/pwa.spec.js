@@ -15,3 +15,28 @@ test.describe('Installable app', () => {
     expect(manifest.icons.some((icon) => icon.purpose === 'maskable')).toBe(true)
   })
 })
+
+test.describe('Offline', () => {
+  test('says that the map shows the last data known', async ({ page, context }) => {
+    await page.goto('/')
+    await expect(page.locator('#dataOffline')).toBeHidden()
+
+    await context.setOffline(true)
+    await expect(page.locator('#dataOffline')).toHaveText(
+      'Vous êtes hors ligne : la carte montre les dernières données connues.',
+    )
+
+    await context.setOffline(false)
+    await expect(page.locator('#dataOffline')).toBeHidden()
+  })
+})
+
+test.describe('Service worker', () => {
+  test.use({ serviceWorkers: 'allow' })
+
+  test('keeps the app for offline use', async ({ page }) => {
+    await page.goto('/')
+    const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)
+    expect(new URL(scope).pathname).toBe('/')
+  })
+})

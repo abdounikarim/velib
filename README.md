@@ -51,6 +51,11 @@ Address search uses OpenStreetMap's [Nominatim](https://nominatim.org/), through
 the app follows the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/)
 (no search while typing, one request per search).
 
+The app can be installed (`public/manifest.webmanifest`) and works offline: a service worker,
+built by [vite-plugin-pwa](https://vite-pwa-org.netlify.app/), keeps the app, the last stations and
+the map tiles already seen. The end-to-end tests block it, so that their stubs answer, except in
+`tests/e2e/pwa.spec.js`.
+
 ## Tasks
 
 | Task           | What it does                                                                                         |
