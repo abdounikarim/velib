@@ -1,9 +1,8 @@
-import { VelibInfo } from './VelibInfo.ts'
 import { VelibMap } from './VelibMap.ts'
-import { VelibReservation } from './VelibReservation.ts'
 import { state } from './state.ts'
 import { stationColor } from './station.ts'
 import type { Station, StationMarker } from './types.ts'
+import { ui } from './ui.svelte.ts'
 
 export const VelibMarker = {
   locations: [] as StationMarker[],
@@ -18,10 +17,7 @@ export const VelibMarker = {
   },
   /** Shows the station panel of a marker, from the map or the list. */
   select(marker: StationMarker) {
-    VelibInfo.show(marker)
-    VelibReservation.destroyBlock()
-    VelibReservation.checkStation(marker)
-    VelibReservation.removeBike(marker)
+    ui.select(marker)
   },
   click(marker: StationMarker) {
     marker.pin.onClick(() => VelibMarker.select(marker))

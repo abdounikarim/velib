@@ -1,4 +1,5 @@
 // What the page shows, as Svelte state: the components follow it.
+import { state, type Reservation } from './state.ts'
 import type { StationMarker } from './types.ts'
 
 class Ui {
@@ -18,9 +19,32 @@ class Ui {
    */
   markers = $state.raw<StationMarker[]>([])
 
+  /** Id of the station whose panel is open, if any. */
+  selectedId = $state<string | null>(null)
+  /** Whether the reservation block, with the signature, is open. */
+  booking = $state(false)
+  /** The reservation in progress or expired, if any. */
+  reservation = $state<Reservation | null>(state.reservation())
+
   /** Shows these markers, or their new data after a refresh. */
   show(markers: StationMarker[]) {
     this.markers = [...markers]
+  }
+
+  /** Opens a station's panel, with its reservation block closed. */
+  select(marker: StationMarker) {
+    this.selectedId = marker.id
+    this.booking = false
+  }
+
+  /** The open station, as a copy, so that its panel follows each refresh. */
+  get selected(): StationMarker | null {
+    const marker = this.markers.find((m) => m.id === this.selectedId)
+    return marker ? { ...marker } : null
+  }
+
+  isReserved(stationName: string): boolean {
+    return this.reservation?.station === stationName
   }
 }
 
