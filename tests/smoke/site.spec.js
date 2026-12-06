@@ -27,3 +27,12 @@ test('the security headers are sent', async ({ request }) => {
   expect(response.headers()['x-content-type-options']).toBe('nosniff')
   expect(response.headers()['x-frame-options']).toBe('DENY')
 })
+
+test('the station feed relay answers with fresh data', async ({ request }) => {
+  const response = await request.get('/api/gbfs/station_status.json')
+  expect(response.status()).toBe(200)
+  const feed = await response.json()
+  expect(feed.data.stations.length).toBeGreaterThan(100)
+  // The feed says when it was made: not more than an hour ago.
+  expect(Date.now() / 1000 - feed.last_updated).toBeLessThan(3600)
+})

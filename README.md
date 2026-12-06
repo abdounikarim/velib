@@ -140,6 +140,11 @@ release.
 3. Vercel protects preview deployments, so the smoke tests and Lighthouse need a way in: in **Settings >
    Deployment Protection > Protection Bypass for Automation**, create a secret, then add it to the
    GitHub repository as the Actions secret `VERCEL_AUTOMATION_BYPASS_SECRET`.
+4. Once production is live, add its address as the repository variable `PRODUCTION_URL`
+   (**Settings > Secrets and variables > Actions > Variables**), for instance
+   `https://velib.vercel.app`. The Production monitor (`.github/workflows/monitor.yml`) then runs
+   the smoke tests against it every hour, and opens an issue labelled `production-down` when they
+   fail.
 
 The app needs no environment variable to run. One is optional:
 
