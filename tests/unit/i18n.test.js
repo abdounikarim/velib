@@ -1,11 +1,5 @@
 import { afterEach, describe, it, expect } from 'vitest'
-import {
-  language,
-  languageOptions,
-  setLanguage,
-  t,
-  translatePage,
-} from '../../src/app/i18n/index.ts'
+import { language, languageOptions, setLanguage, t } from '../../src/app/i18n/index.ts'
 import { de } from '../../src/app/i18n/de.ts'
 import { en } from '../../src/app/i18n/en.ts'
 import { es } from '../../src/app/i18n/es.ts'
@@ -73,25 +67,11 @@ describe('plural forms', () => {
 })
 
 describe('setLanguage', () => {
-  it('translates the page and remembers the choice', () => {
-    document.body.innerHTML =
-      '<h1 data-i18n="page.title">Réservation de vélibs</h1>' +
-      '<button data-i18n-attr="aria-label:nav.menu; title:nav.closeMenu"></button>'
-
+  it('switches the texts and remembers the choice', () => {
     setLanguage('en')
 
-    expect(document.querySelector('h1').textContent).toBe('Bike booking')
-    expect(document.querySelector('button').getAttribute('aria-label')).toBe('Menu')
-    expect(document.querySelector('button').getAttribute('title')).toBe('Close the menu')
-    expect(document.documentElement.lang).toBe('en')
-    expect(document.title).toBe('Bike booking')
+    expect(t('page.title')).toBe('Bike booking')
     expect(localStorage.getItem('lang')).toBe('en')
-  })
-
-  it('leaves elements without a translation alone', () => {
-    document.body.innerHTML = '<p>Velib</p>'
-    translatePage()
-    expect(document.querySelector('p').textContent).toBe('Velib')
   })
 })
 

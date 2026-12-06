@@ -26,6 +26,9 @@ class Ui {
   /** The reservation in progress or expired, if any. */
   reservation = $state<Reservation | null>(state.reservation())
 
+  /** The message of the notice dialog, while it is open. */
+  notice = $state<string | null>(null)
+
   /** Shows these markers, or their new data after a refresh. */
   show(markers: StationMarker[]) {
     this.markers = [...markers]
