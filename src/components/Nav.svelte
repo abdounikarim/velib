@@ -20,15 +20,15 @@
 
 {#snippet links()}
   <li>
-    <a href="#index-banner">
-      <Icon name="slideshow" />
-      <span>{tr('nav.slideshow')}</span>
-    </a>
-  </li>
-  <li>
     <a href="#map">
       <Icon name="map" />
       <span>{tr('nav.map')}</span>
+    </a>
+  </li>
+  <li>
+    <a href="#help">
+      <Icon name="help" />
+      <span>{tr('nav.help')}</span>
     </a>
   </li>
 {/snippet}

@@ -10,9 +10,8 @@ test.describe('Home page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Réservation de vélibs')
   })
 
-  test('shows the reservation steps', async ({ page }) => {
-    await expect(page.getByText('Étape 1')).toBeVisible()
-    await expect(page.getByText('Étape 4')).toBeVisible()
+  test('shows the help, folded', async ({ page }) => {
+    await expect(page.getByText('Comment ça marche ?')).toBeVisible()
   })
 
   test('initializes the map centered on Lyon', async ({ page }) => {

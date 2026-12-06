@@ -47,8 +47,8 @@ export default defineConfig({
       manifest: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // Not kept ahead: the slideshow pictures, and Sentry, loaded only when it is set up.
-        globIgnores: ['images/slider/**', 'assets/sentry-*.js'],
+        // Not kept ahead: Sentry, loaded only when it is set up.
+        globIgnores: ['assets/sentry-*.js'],
         runtimeCaching: [
           {
             // The stations: fresh when online, the last ones known offline.

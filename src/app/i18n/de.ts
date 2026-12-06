@@ -2,40 +2,23 @@ import type { Messages } from './fr.ts'
 
 export const de: Messages = {
   'page.title': 'Fahrradreservierung',
-  'nav.slideshow': 'Diashow',
   'nav.map': 'Karte',
+  'nav.help': 'Hilfe',
   'nav.menu': 'Menü',
   'nav.closeMenu': 'Menü schließen',
   'nav.language': 'Sprache',
   'nav.skip': 'Zum Inhalt springen',
-  'intro.heading': 'Bevor Sie reservieren!',
-  'intro.text': 'So funktioniert unsere App zur Fahrradreservierung:',
-  'intro.tips': 'Ein paar nützliche Hinweise',
-  'intro.step1': 'Schritt 1: Klicken Sie auf eine Gruppe von Markierungen',
-  'intro.step2': 'Schritt 2: Wählen Sie Ihre Station',
-  'intro.step3': 'Schritt 3: Tippen Sie auf Reservieren',
-  'intro.step4': 'Schritt 4: Unterschreiben und bestätigen',
-  'intro.pickup': 'Sie können Ihr Fahrrad abholen',
-  'slideshow.label': 'Diashow: So nutzen Sie die App',
-  'slideshow.roledescription': 'Karussell',
-  'slideshow.slides': 'Folien',
-  'slideshow.slide': 'Folie',
-  'slideshow.position': '{n} von {total}',
-  'slideshow.goTo': 'Folie {n}',
-  'slideshow.previous': 'Vorherige Folie',
-  'slideshow.next': 'Nächste Folie',
-  'slideshow.alt1':
-    'Kartenlegende: Gruppen ab 1000 Stationen in Rosa, ab 100 in Rot, ab 10 in Gelb, unter 10 in Blau',
-  'slideshow.alt2':
-    'Kartenlegende: grüne Markierung, geöffnete Station mit Fahrrädern; blau, geöffnete Station ohne Fahrräder; rot, geschlossene Station; türkis, laufende Reservierung',
-  'slideshow.alt3':
-    'Stadtkarte mit gruppierten Stationen: Jeder Kreis zeigt, wie viele Stationen er enthält',
-  'slideshow.alt4':
-    'Vergrößerte Karte eines Viertels: Jede Markierung ist eine Station, in der Farbe ihres Zustands',
-  'slideshow.alt5':
-    'Stationsinfo: Name, Adresse, verfügbare Fahrräder und Stellplätze, Bonusstation, Zustand und Schaltfläche Reservieren',
-  'slideshow.alt6':
-    'Reservierungsbereich: Unterschriftsfeld, Schaltflächen Reservierung bestätigen und Unterschrift löschen',
+  'help.title': 'Wie funktioniert es?',
+  'help.step1':
+    'Suchen Sie eine Adresse oder zoomen Sie in die Karte, bis Sie die Stationen sehen.',
+  'help.step2': 'Tippen Sie auf eine Station, um ihre Fahrräder und freien Stellplätze zu sehen.',
+  'help.step3': 'Tippen Sie auf Reservieren, unterschreiben und bestätigen Sie.',
+  'help.step4': 'Das Fahrrad wartet 20 Minuten auf Sie (simulierte Reservierung).',
+  'help.legend': 'Farben der Stationen',
+  'help.green': 'Fahrräder verfügbar',
+  'help.blue': 'keine Fahrräder',
+  'help.red': 'Station geschlossen',
+  'help.reserved': 'Ihre Reservierung',
   'data.loading': 'Stationen werden geladen…',
   'data.stale':
     'Die Aktualisierung der Stationen ist fehlgeschlagen: Die angezeigten Daten stammen von {time}. Neuer Versuch in einer Minute.',

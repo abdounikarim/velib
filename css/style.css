@@ -32,23 +32,8 @@ nav .icon {
   height: 36px;
 }
 
-.block_infos_slider {
-  background-color: var(--color-brand);
-  padding: 20px 0;
-  width: 100%;
-  height: 100vh;
-}
-.infos_slider {
-  color: white;
-  font-weight: bold;
-  font-size: 18px;
-}
 .italic {
   font-style: italic;
-}
-.bike {
-  width: 100px;
-  margin: auto;
 }
 
 #map {
@@ -104,9 +89,6 @@ footer a {
 }
 
 @media (min-width: 992px) {
-  .block_infos_slider {
-    height: 450px;
-  }
   #map {
     height: 700px;
   }
@@ -232,72 +214,43 @@ canvas:focus-visible,
   cursor: pointer;
 }
 
-/* Slideshow: slides scroll horizontally and snap into place. */
-.slideshow {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* Help (components/Help.svelte): folded under the title, the map comes first. */
+.help {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 16px;
 }
-.slideshow-track {
+.help summary {
+  cursor: pointer;
+  font-weight: bold;
+  min-height: 24px;
+}
+.help ol {
+  margin: 8px 0;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.help-legend-title {
+  font-weight: bold;
+}
+.help-legend {
   display: flex;
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 4px 0;
   padding: 0;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  background-color: #1e88e5;
-}
-.slideshow-track::-webkit-scrollbar {
-  display: none;
-}
-.slideshow-slide {
-  display: flex;
-  flex: 0 0 100%;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  padding: 16px 0;
-  scroll-snap-align: center;
   list-style: none;
 }
-.slideshow-slide img {
-  width: 70%;
-}
-.slideshow-controls {
+.help-legend li {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
 }
-.slideshow-controls button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-.slideshow-dots {
-  display: flex;
-  gap: 4px;
-}
-.slideshow-dots button::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border: 2px solid black;
-  border-radius: 50%;
-}
-.slideshow-dots button[aria-current='true']::before {
-  background: black;
-}
-@media (prefers-reduced-motion: reduce) {
-  .slideshow-track {
-    scroll-behavior: auto;
-  }
+.help-pin {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
 }
 
 /* Navigation bar. */

@@ -46,7 +46,9 @@ describe('t', () => {
   })
 
   it('fills in placeholders', () => {
-    expect(t('slideshow.position', { n: 2, total: 6 })).toBe('2 sur 6')
+    expect(t('nearby.found', { station: 'Part-Dieu', distance: '200 m' })).toBe(
+      'Part-Dieu, à 200 m de vous',
+    )
   })
 
   it('picks the plural form of the language', () => {
