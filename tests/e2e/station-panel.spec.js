@@ -142,3 +142,26 @@ test.describe('Electric bikes', () => {
     )
   })
 })
+
+test.describe('Station trend', () => {
+  test('shows the bikes of the last 24 hours, as bars and as a table', async ({ page }) => {
+    await page.goto('/')
+    await clickStation(page, '10004 - OPERA')
+
+    const trend = page.locator('.station-trend')
+    await expect(trend.locator('figcaption')).toHaveText(
+      "Vélos ces dernières 24 heures (jusqu'à 11)",
+    )
+    await expect(trend.locator('.station-trend-bar')).toHaveCount(24)
+    await expect(trend.getByRole('table')).toBeAttached()
+    await expect(trend.locator('tbody tr')).toHaveCount(24)
+  })
+
+  test('says when the history is unavailable', async ({ page }) => {
+    await page.route('**/api/history?*', (route) => route.fulfill({ status: 502, json: {} }))
+    await page.goto('/')
+    await clickStation(page, '10004 - OPERA')
+
+    await expect(page.getByText('Historique de la station indisponible')).toBeVisible()
+  })
+})

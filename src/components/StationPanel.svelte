@@ -11,6 +11,8 @@
   import { ui } from '../app/ui.svelte.ts'
   import { favorites } from '../app/favorites.svelte.ts'
   import { shareStation, stationUrl } from '../app/station-link.ts'
+  import { isDefaultCity } from '../app/city.ts'
+  import StationTrend from './StationTrend.svelte'
 
   let { marker }: { marker: StationMarker } = $props()
 
@@ -95,6 +97,9 @@
   {@render row(tr('panel.capacity'), marker.bike_stands)}
   {@render row(tr('panel.bonus'), tr(marker.bonus ? 'panel.yes' : 'panel.no'))}
   {@render row(tr('panel.status'), tr(marker.status === 'OPEN' ? 'panel.open' : 'panel.closed'))}
+  {#if isDefaultCity()}
+    <StationTrend station={marker.number} />
+  {/if}
 
   {#if marker.status === 'OPEN' && (reserved || marker.available_bikes > 0)}
     <div id="blockReservation">
