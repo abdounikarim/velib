@@ -33,16 +33,30 @@ test.describe('Map', () => {
     const map = page.locator('#map')
 
     // Zoom in until the clusters split into station pins, then click one.
-    // Wait for each zoom animation to end, so clicks never hit moving markers.
-    const pin = map.locator('.station-pin').first()
+    // Wait for each zoom animation to end, so clicks never hit moving markers,
+    // and only click markers that are not hidden under the page around the map.
     const settled = () => expect(map).not.toHaveClass(/leaflet-zoom-anim/)
+    const reachable = (selector) =>
+      map.locator(selector).evaluateAll((markers) =>
+        markers.findIndex((marker) => {
+          const box = marker.getBoundingClientRect()
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+          return hit !== null && marker.contains(hit)
+        }),
+      )
     await expect.poll(() => page.evaluate(() => (window.__markers || []).length)).toBeGreaterThan(0)
+    await map.scrollIntoViewIfNeeded()
     await settled()
-    while (!(await pin.isVisible())) {
-      await map.locator('.marker-cluster').first().click()
+    let pin = await reachable('.station-pin')
+    while (pin < 0) {
+      await map
+        .locator('.marker-cluster')
+        .nth(await reachable('.marker-cluster'))
+        .click()
       await settled()
+      pin = await reachable('.station-pin')
     }
-    await pin.click()
+    await map.locator('.station-pin').nth(pin).click()
 
     await expect(page.locator('#infos')).toBeVisible()
   })
