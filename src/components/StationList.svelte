@@ -15,7 +15,7 @@
 
 <section
   id="stationList"
-  class="station-view col-span-12 px-3"
+  class={['station-view col-span-12 px-3', ui.selectedId && 'lg:col-span-8 xl:col-span-9']}
   aria-labelledby="stationListTitle"
   hidden={ui.view !== 'list'}
 >
