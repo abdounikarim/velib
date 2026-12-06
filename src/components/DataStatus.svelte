@@ -3,7 +3,12 @@
   import { timeLabel } from '../app/station.ts'
   import { ui } from '../app/ui.svelte.ts'
   import { VelibOpenData } from '../app/VelibOpenData.ts'
+
+  // Offline, the service worker serves the last stations it kept.
+  let online = $state(navigator.onLine)
 </script>
+
+<svelte:window ononline={() => (online = true)} onoffline={() => (online = false)} />
 
 <div
   id="dataLoading"
@@ -13,6 +18,14 @@
 >
   <p>{tr('data.loading')}</p>
   <progress class="w-full" aria-label={tr('data.loading')}></progress>
+</div>
+<div
+  id="dataOffline"
+  class="col-span-12 mx-3 my-2 rounded-sm bg-amber-100 p-6 text-center shadow"
+  role="status"
+  hidden={online}
+>
+  <p>{tr('data.offline')}</p>
 </div>
 <div
   id="dataStale"

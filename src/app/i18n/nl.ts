@@ -42,6 +42,7 @@ export const nl: Messages = {
   'data.error':
     'De stations konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw.',
   'data.retry': 'Opnieuw proberen',
+  'data.offline': 'U bent offline: de kaart toont de laatst bekende gegevens.',
   'view.group': 'Weergave van de stations',
   'view.map': 'Kaart',
   'view.list': 'Lijst',

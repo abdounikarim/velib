@@ -40,6 +40,7 @@ export const en: Messages = {
     'The station update failed: the data shown dates from {time}. Next try in one minute.',
   'data.error': 'Could not load the stations. Check your connection, then try again.',
   'data.retry': 'Try again',
+  'data.offline': 'You are offline: the map shows the last data known.',
   'view.group': 'Station display',
   'view.map': 'Map',
   'view.list': 'List',
