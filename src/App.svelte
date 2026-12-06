@@ -1,9 +1,13 @@
 <script lang="ts">
   // The map page. The modules in src/app/ still drive the parts that are not
   // components yet, through their element ids.
+  import { ui } from './app/ui.svelte.ts'
+  import DataStatus from './components/DataStatus.svelte'
   import Nav from './components/Nav.svelte'
   import Notice from './components/Notice.svelte'
   import Slideshow from './components/Slideshow.svelte'
+  import StationList from './components/StationList.svelte'
+  import ViewSwitch from './components/ViewSwitch.svelte'
 </script>
 
 <a href="#main" class="skip-link" data-i18n="nav.skip">Aller au contenu</a>
@@ -35,65 +39,10 @@
   </div>
 
   <div id="mapRow" class="mb-5 grid grid-cols-12">
-    <div id="dataLoading" class="col-span-12 px-3 text-center" role="status" hidden>
-      <p data-i18n="data.loading">Chargement des stations…</p>
-      <progress
-        class="w-full"
-        aria-label="Chargement des stations"
-        data-i18n-attr="aria-label:data.loading"
-      ></progress>
-    </div>
-    <div
-      id="dataStale"
-      class="col-span-12 mx-3 my-2 rounded-sm bg-amber-100 p-6 text-center shadow"
-      role="status"
-      hidden
-    >
-      <p id="dataStaleText"></p>
-    </div>
-    <div
-      id="dataError"
-      class="col-span-12 mx-3 my-2 rounded-sm bg-red-100 p-6 text-center shadow"
-      role="alert"
-      hidden
-    >
-      <p data-i18n="data.error">
-        Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.
-      </p>
-      <button id="retryData" class="button button-danger" type="button" data-i18n="data.retry">
-        Réessayer
-      </button>
-    </div>
-    <div
-      class="col-span-12 mb-2 flex gap-2 px-3"
-      role="group"
-      aria-label="Affichage des stations"
-      data-i18n-attr="aria-label:view.group"
-    >
-      <button id="viewMap" class="button button-secondary" type="button" aria-pressed="true">
-        <i aria-hidden="true" class="material-icons">map</i>
-        <span data-i18n="view.map">Carte</span>
-      </button>
-      <button id="viewList" class="button button-secondary" type="button" aria-pressed="false">
-        <i aria-hidden="true" class="material-icons">list</i>
-        <span data-i18n="view.list">Liste</span>
-      </button>
-    </div>
-    <section
-      id="stationList"
-      class="station-view col-span-12 px-3"
-      aria-labelledby="stationListTitle"
-      hidden
-    >
-      <h3 id="stationListTitle" data-i18n="list.title">Liste des stations</h3>
-      <label for="stationSearch" data-i18n="list.search">
-        Rechercher une station (nom ou adresse)
-      </label>
-      <input id="stationSearch" type="search" class="station-search" autocomplete="off" />
-      <p id="stationCount" aria-live="polite"></p>
-      <ul id="stations" class="station-items"></ul>
-    </section>
-    <div id="map" class="station-view col-span-12"></div>
+    <DataStatus />
+    <ViewSwitch />
+    <StationList />
+    <div id="map" class="station-view col-span-12" hidden={ui.view !== 'map'}></div>
   </div>
   <br />
 </main>
