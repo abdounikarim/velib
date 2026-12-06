@@ -7,6 +7,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { GET as gbfs } from './api/gbfs/[feed].js'
 import { GET as geocode } from './api/geocode.js'
+import { GET as history } from './api/history.js'
 import { CONTENT_SECURITY_POLICY } from './csp.config.js'
 
 // Local HTTPS: certificates created by `pnpm cert` (mkcert), if any.
@@ -23,6 +24,7 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
 const apiFunctions = {
   '/api/gbfs/': gbfs,
   '/api/geocode': geocode,
+  '/api/history': history,
 }
 
 /** @type {import('vite').Connect.NextHandleFunction} */

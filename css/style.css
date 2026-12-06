@@ -266,6 +266,37 @@ canvas:focus-visible,
   width: 100%;
 }
 
+/* A station's last 24 hours (components/StationTrend.svelte), in the
+   panel's dark ink on its station color. */
+.station-trend {
+  margin: 8px 0;
+}
+.station-trend figcaption {
+  font-size: 14px;
+}
+.station-trend svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.station-trend-bar path {
+  fill: #1b1b1b;
+}
+.station-trend-bar:hover path {
+  fill: #000;
+}
+.station-trend-axis {
+  stroke: rgb(0 0 0 / 0.35);
+  stroke-width: 1;
+}
+.station-trend-scale {
+  display: flex;
+  justify-content: space-between;
+  max-width: 240px;
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
 /* Help (components/Help.svelte): folded under the title, the map comes first. */
 .help {
   border: 1px solid #ccc;

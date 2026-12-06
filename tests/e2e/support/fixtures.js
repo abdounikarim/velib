@@ -57,6 +57,15 @@ export async function routeStations(page, list = stations) {
   })
 }
 
+/** A station's last 24 hours, as api/history.js gives them: 0 to 11 bikes. */
+export function historyPoints(now = Date.parse('2026-12-06T10:00:00Z')) {
+  return Array.from({ length: 24 }, (_, i) => ({
+    time: new Date(now - (23 - i) * 3_600_000).toISOString(),
+    bikes: i % 12,
+    docks: 20 - (i % 12),
+  }))
+}
+
 /** OpenStreetMap tile server, used by the Leaflet map. */
 export const TILES_URL = 'https://tile.openstreetmap.org'
 
@@ -73,6 +82,9 @@ export const test = base.extend({
       route.fulfill({ contentType: 'image/png', body: BLANK_TILE }),
     )
     await routeStations(page)
+    await page.route('**/api/history?*', (route) =>
+      route.fulfill({ json: { station: 0, points: historyPoints() } }),
+    )
     // The preview server sends the production Content Security Policy: any
     // resource it blocks fails the test.
     const blocked = []
