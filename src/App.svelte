@@ -7,6 +7,7 @@
   import MapView from './components/MapView.svelte'
   import AddressSearch from './components/AddressSearch.svelte'
   import DataStatus from './components/DataStatus.svelte'
+  import Filters from './components/Filters.svelte'
   import Nav from './components/Nav.svelte'
   import Nearby from './components/Nearby.svelte'
   import ReservationBlock from './components/ReservationBlock.svelte'
@@ -63,6 +64,7 @@
     <AddressSearch />
     <ViewSwitch />
     <Nearby />
+    <Filters />
     <StationList />
     <MapView narrow={selected !== null} />
     {#if selected}

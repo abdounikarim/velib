@@ -20,6 +20,22 @@ export function filterStations(markers: StationMarker[], query: string): Station
     .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
 }
 
+/** Which stations users want to see: all, or only those with a bike or a free dock. */
+export interface StationFilters {
+  bikes: boolean
+  docks: boolean
+}
+
+/** Whether a station passes the filters: open, with a bike and/or a free dock as asked. */
+export function passesFilters(marker: StationMarker, filters: StationFilters): boolean {
+  if (!filters.bikes && !filters.docks) return true
+  if (marker.status !== 'OPEN') return false
+  return (
+    (!filters.bikes || marker.available_bikes > 0) &&
+    (!filters.docks || marker.available_bike_stands > 0)
+  )
+}
+
 /** What the list says about a station's bikes and stands. */
 export function availabilityLabel(marker: StationMarker, translate: typeof t = t): string {
   if (marker.bgcolor === 'red') return translate('panel.closed')
