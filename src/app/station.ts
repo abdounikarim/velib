@@ -1,6 +1,5 @@
 import { locale, t } from './i18n/index.ts'
 // Pure functions: no DOM, no Google Maps, no storage. Covered by unit tests.
-import type { MarkerState } from './maps/map-provider.ts'
 import type { Station, StationColor } from './types.ts'
 
 /** How long a reservation lasts. */
@@ -12,20 +11,6 @@ export function stationColor(station: Pick<Station, 'status' | 'available_bikes'
     return 'red'
   }
   return station.available_bikes > 0 ? 'green' : 'blue'
-}
-
-/** Pin colors for a station color, or for the reserved station. */
-export function pinColors(color: MarkerState): {
-  background: string
-  borderColor: string
-  glyphColor: string
-} {
-  return {
-    green: { background: '#00c853', borderColor: '#007e33', glyphColor: '#ffffff' },
-    blue: { background: '#29b6f6', borderColor: '#0277bd', glyphColor: '#ffffff' },
-    red: { background: '#ef5350', borderColor: '#b71c1c', glyphColor: '#ffffff' },
-    reserved: { background: '#7c4dff', borderColor: '#4527a0', glyphColor: '#ffffff' },
-  }[color]
 }
 
 /** Yes or No for the bonus flag, in the current language. */
