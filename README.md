@@ -44,7 +44,9 @@ Station data comes from the [Vélo'v open data feed](https://transport.data.gouv
 of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 The app reads it through the site's own relay, `/api/gbfs/` (a Vercel Function in `api/gbfs/`),
 which Vercel caches: one request a minute to the Métropole for the bikes and docks, one a day for
-the station list, whatever the number of visitors. In development, Vite's proxy plays that part.
+the station list, whatever the number of visitors. Vite's dev and preview servers call the same
+functions. The city menu also shows 18 other cities whose feed JCDecaux publishes
+(`cities.config.js`).
 
 Address search uses OpenStreetMap's [Nominatim](https://nominatim.org/), through another relay,
 `/api/geocode` (`api/geocode.js`): searches stay within the Lyon area, answers are cached a day, and
@@ -172,6 +174,11 @@ The app needs no environment variable to run. One is optional:
 | `tests/e2e/`     | End-to-end tests (Playwright), with stubbed data                            |
 | `tests/smoke/`   | Smoke tests against a deployed site                                         |
 | `.github/`       | CI, smoke tests, releases and Dependabot                                    |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), and the decisions behind the project in
+[`docs/decisions/`](docs/decisions/).
 
 ## License
 
