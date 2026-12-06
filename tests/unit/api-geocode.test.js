@@ -28,6 +28,17 @@ describe('GET /api/geocode', () => {
     expect(response.headers.get('CDN-Cache-Control')).toContain('s-maxage=86400')
   })
 
+  it('searches around another city, in its country', async () => {
+    const fetch = vi.fn(async () => Response.json([]))
+    vi.stubGlobal('fetch', fetch)
+
+    await GET(request('q=place%20royale&lang=fr&city=nantes'))
+
+    const called = new URL(fetch.mock.calls[0][0])
+    expect(called.searchParams.get('countrycodes')).toBe('fr')
+    expect(called.searchParams.get('viewbox')).toBe('-1.8,47.4,-1.3,47.04')
+  })
+
   it('refuses a query that is too short', async () => {
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)

@@ -1,6 +1,7 @@
 import { VelibMap } from './VelibMap.ts'
 import { VelibMarker } from './VelibMarker.ts'
-import { GbfsSource } from './sources/gbfs-source.ts'
+import { city, cityQuery, isDefaultCity } from './city.ts'
+import { GbfsSource, GBFS_RELAY_URL } from './sources/gbfs-source.ts'
 import type { StationSource } from './sources/station-source.ts'
 import { state } from './state.ts'
 import { openStationFromHash } from './station-link.ts'
@@ -10,7 +11,7 @@ import { ui } from './ui.svelte.ts'
 export const REFRESH_INTERVAL_MS = 60_000
 
 export const VelibOpenData = {
-  source: new GbfsSource() as StationSource,
+  source: new GbfsSource(GBFS_RELAY_URL, cityQuery(city.id)) as StationSource,
   async getData() {
     ui.status = 'loading'
     try {
@@ -26,6 +27,8 @@ export const VelibOpenData = {
     await VelibMap.ready
     VelibMarker.initMarkers()
     ui.show(VelibMarker.locations)
+    // Another city than Lyon: frame all its stations.
+    if (!isDefaultCity()) VelibMap.provider.fitTo(state.stations.map((s) => s.position))
     // A shared link to a station opens it.
     openStationFromHash()
     VelibOpenData.startAutoRefresh()

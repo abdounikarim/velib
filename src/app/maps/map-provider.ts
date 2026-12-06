@@ -25,6 +25,8 @@ export interface MapProvider {
   cluster(markers: MapMarker[]): void
   /** Shows only these markers, among those given to cluster(). */
   showOnly(markers: MapMarker[]): void
+  /** Frames these places on the map. */
+  fitTo(positions: LatLng[]): void
   /** Zooms in until the marker shows outside its cluster, and centers it. */
   reveal(marker: MapMarker): void
 }

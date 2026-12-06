@@ -69,13 +69,16 @@ export function toStation(info: GbfsStationInformation, status: GbfsStationStatu
 /** Stations from a GBFS 2.x feed, by default the Vélo'v one through the relay. */
 export class GbfsSource implements StationSource {
   private readonly baseUrl: string
+  private readonly query: string
 
-  constructor(baseUrl = GBFS_RELAY_URL) {
+  /** query: added to each feed's address, such as ?city=nantes for the relay. */
+  constructor(baseUrl = GBFS_RELAY_URL, query = '') {
     this.baseUrl = baseUrl
+    this.query = query
   }
 
   private async feed<T>(name: string): Promise<T[]> {
-    const response = await fetch(`${this.baseUrl}/${name}.json`)
+    const response = await fetch(`${this.baseUrl}/${name}.json${this.query}`)
     if (!response.ok) {
       throw new Error(`Station request failed: HTTP ${response.status}`)
     }

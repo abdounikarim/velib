@@ -7,6 +7,7 @@ export const es: Messages = {
   'nav.menu': 'Menú',
   'nav.closeMenu': 'Cerrar el menú',
   'nav.language': 'Idioma',
+  'city.label': 'Ciudad',
   'nav.skip': 'Ir al contenido',
   'help.title': '¿Cómo funciona?',
   'help.step1': 'Busque una dirección o acerque el mapa hasta ver las estaciones.',
@@ -45,9 +46,9 @@ export const es: Messages = {
   'nearby.unavailable':
     'No es posible localizarle en este momento. Inténtelo de nuevo en un instante.',
   'nearby.none': 'Ninguna estación es adecuada en este momento.',
-  'search.label': 'Buscar una dirección en Lyon',
+  'search.label': 'Buscar una dirección en {city}',
   'search.submit': 'Buscar',
-  'search.none': 'No se ha encontrado ninguna dirección en la zona de Lyon.',
+  'search.none': 'No se ha encontrado ninguna dirección en la zona de {city}.',
   'search.error': 'La búsqueda de direcciones no está disponible en este momento.',
   'search.results': {
     one: '{count} dirección encontrada: elíjala',

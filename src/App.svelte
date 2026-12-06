@@ -3,6 +3,7 @@
   import { onMount } from 'svelte'
   import { current, tr } from './app/i18n/reactive.svelte.ts'
   import { ui } from './app/ui.svelte.ts'
+  import { city } from './app/city.ts'
   import { VelibOpenData } from './app/VelibOpenData.ts'
   import {
     clearStationFromAddress,
@@ -12,6 +13,7 @@
   import MapView from './components/MapView.svelte'
   import AddressSearch from './components/AddressSearch.svelte'
   import DataStatus from './components/DataStatus.svelte'
+  import CitySelect from './components/CitySelect.svelte'
   import Filters from './components/Filters.svelte'
   import Help from './components/Help.svelte'
   import Nav from './components/Nav.svelte'
@@ -59,6 +61,7 @@
   <Help />
 
   <div id="mapRow" class="mb-5 grid grid-cols-12">
+    <CitySelect />
     <DataStatus />
     <AddressSearch />
     <ViewSwitch />
@@ -91,11 +94,7 @@
       <span><a href="mentions.html">{tr('footer.legal')}</a></span>
       <span>
         · <span>{tr('footer.data')}</span>
-        <a
-          href="https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel"
-        >
-          Vélo'v, Métropole de Lyon
-        </a>
+        <a href={city.credit.url}>{city.credit.label}</a>
         (<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">
           {tr('footer.license')}
         </a>)

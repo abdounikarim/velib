@@ -16,8 +16,11 @@ describe('station links', () => {
 
   it('builds the hash and the full link from the marker id', () => {
     expect(stationHash('#10001')).toBe('#station=10001')
-    const page = { origin: 'https://velib.example', pathname: '/' }
+    const page = { origin: 'https://velib.example', pathname: '/', search: '' }
     expect(stationUrl('#10001', page)).toBe('https://velib.example/#station=10001')
+    expect(stationUrl('#5', { ...page, search: '?city=nantes' })).toBe(
+      'https://velib.example/?city=nantes#station=5',
+    )
   })
 
   it('round-trips', () => {
