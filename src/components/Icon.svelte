@@ -12,6 +12,7 @@
   import menu from '@material-design-icons/svg/filled/menu.svg?raw'
   import my_location from '@material-design-icons/svg/filled/my_location.svg?raw'
   import search from '@material-design-icons/svg/filled/search.svg?raw'
+  import share from '@material-design-icons/svg/filled/share.svg?raw'
   import star from '@material-design-icons/svg/filled/star.svg?raw'
   import star_border from '@material-design-icons/svg/filled/star_border.svg?raw'
 
@@ -27,6 +28,7 @@
     menu,
     my_location,
     search,
+    share,
     star,
     star_border,
   }

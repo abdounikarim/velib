@@ -10,6 +10,7 @@
   import type { StationMarker } from '../app/types.ts'
   import { ui } from '../app/ui.svelte.ts'
   import { favorites } from '../app/favorites.svelte.ts'
+  import { shareStation, stationUrl } from '../app/station-link.ts'
 
   let { marker }: { marker: StationMarker } = $props()
 
@@ -33,6 +34,12 @@
     }
   }
 
+  async function share() {
+    const result = await shareStation(marker.id, marker.name)
+    if (result === 'copied') showNotice(tr('share.copied'))
+    else if (result === 'failed') showNotice(tr('share.failed', { url: stationUrl(marker.id) }))
+  }
+
   // On small screens, the panel is below the map: bring it into view.
   function scrollIntoViewOnNarrowScreen(element: HTMLElement) {
     if (narrow) scrollToElement(element)
@@ -51,16 +58,27 @@
 >
   <div class="flex items-start justify-between gap-2">
     <h3>{tr('panel.title')}</h3>
-    <button
-      id="favorite"
-      class="favorite-toggle"
-      type="button"
-      aria-pressed={favorites.has(marker.id) ? 'true' : 'false'}
-      aria-label={tr('favorites.toggle')}
-      onclick={() => favorites.toggle(marker.id)}
-    >
-      <Icon name={favorites.has(marker.id) ? 'star' : 'star_border'} />
-    </button>
+    <div class="flex">
+      <button
+        id="shareStation"
+        class="favorite-toggle"
+        type="button"
+        aria-label={tr('share.button')}
+        onclick={share}
+      >
+        <Icon name="share" />
+      </button>
+      <button
+        id="favorite"
+        class="favorite-toggle"
+        type="button"
+        aria-pressed={favorites.has(marker.id) ? 'true' : 'false'}
+        aria-label={tr('favorites.toggle')}
+        onclick={() => favorites.toggle(marker.id)}
+      >
+        <Icon name={favorites.has(marker.id) ? 'star' : 'star_border'} />
+      </button>
+    </div>
   </div>
   {@render row(tr('panel.name'), marker.name)}
   {@render row(tr('panel.address'), marker.address)}
