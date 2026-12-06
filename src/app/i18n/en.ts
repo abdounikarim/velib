@@ -98,6 +98,7 @@ export const en: Messages = {
     '1 booking at the station: {station} for {minutes} minutes and {seconds} seconds',
   'reservation.expired': 'Booking expired',
   'footer.legal': 'Legal notice',
+  'footer.accessibility': 'Accessibility',
   'footer.data': 'Data:',
   'footer.license': 'Licence Ouverte 2.0 (open license)',
 }

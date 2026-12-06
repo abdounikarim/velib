@@ -1,6 +1,6 @@
 import { test, expect } from './support/fixtures.js'
 
-for (const path of ['/', '/mentions.html']) {
+for (const path of ['/', '/mentions.html', '/accessibilite.html']) {
   test.describe(`Accessibility basics on ${path}`, () => {
     test.beforeEach(async ({ page }) => {
       await page.goto(path)

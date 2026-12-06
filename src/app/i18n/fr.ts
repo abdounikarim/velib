@@ -100,6 +100,7 @@ export const fr = {
     '1 réservation à la station : {station} pendant {minutes} minutes et {seconds} secondes',
   'reservation.expired': 'Réservation expirée',
   'footer.legal': 'Mentions légales',
+  'footer.accessibility': 'Accessibilité',
   'footer.data': 'Données :',
   'footer.license': 'Licence Ouverte 2.0',
 }

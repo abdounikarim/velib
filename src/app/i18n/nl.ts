@@ -101,6 +101,7 @@ export const nl: Messages = {
     '1 reservering bij het station: {station} nog {minutes} minuten en {seconds} seconden',
   'reservation.expired': 'Reservering verlopen',
   'footer.legal': 'Juridische informatie',
+  'footer.accessibility': 'Toegankelijkheid',
   'footer.data': 'Gegevens:',
   'footer.license': 'Licence Ouverte 2.0 (open licentie)',
 }

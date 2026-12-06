@@ -92,6 +92,7 @@
   <div class="footer-copyright">
     <div class="page-container">
       <span><a href="mentions.html">{tr('footer.legal')}</a></span>
+      · <span><a href="accessibilite.html">{tr('footer.accessibility')}</a></span>
       <span>
         · <span>{tr('footer.data')}</span>
         <a href={city.credit.url}>{city.credit.label}</a>
