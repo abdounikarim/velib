@@ -14,6 +14,8 @@ updates:
         dependency-type: production
         update-types: [minor, patch]
 
+  # GitHub Actions, pinned to a commit in the workflows: Dependabot updates the
+  # commit and the version in the comment next to it.
   - package-ecosystem: github-actions
     directory: /
     target-branch: dev

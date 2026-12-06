@@ -75,7 +75,9 @@ also run directly.
   against a deployed site, with the real Vélo'v feed: the stations show on the map, the legal page
   is online, the security headers are sent.
 
-Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions. Once
+Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions, and CodeQL
+looks for security flaws in the code. OpenSSF Scorecard rates the repository's security practices
+each week. The workflows pin each action to a commit, which Dependabot keeps up to date. Once
 Vercel has deployed a pull request, `dev` or production, GitHub Actions runs the smoke tests against
 that deployment (`.github/workflows/smoke.yml`): a failure shows on the commit and the pull request.
 
