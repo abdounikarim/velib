@@ -67,6 +67,13 @@ for (const colorScheme of ['light', 'dark']) {
       await audit(page)
     })
 
+    test('account dialog', async ({ page }) => {
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Mon compte' }).click()
+      await expect(page.getByRole('dialog', { name: 'Mon compte' })).toBeVisible()
+      await audit(page)
+    })
+
     test('accessibility statement', async ({ page }) => {
       await page.goto('/accessibilite.html')
       await audit(page)

@@ -1,7 +1,8 @@
 // Checks that what the browser downloads first stays small: the gzipped
 // size of the JavaScript and CSS in dist/assets, against a budget.
-// Run after `pnpm build`: `pnpm size`. Sentry is left out: it loads only
-// when error tracking is set up (src/app/error-tracking.ts).
+// Run after `pnpm build`: `pnpm size`. Left out: Sentry, which loads only when
+// error tracking is set up (src/app/error-tracking.ts), and Supabase, which
+// loads after the page, for accounts (src/app/supabase.ts).
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -17,7 +18,7 @@ export function measure(dir, files) {
   const rows = []
   for (const file of files) {
     const kind = file.endsWith('.js') ? 'js' : file.endsWith('.css') ? 'css' : null
-    if (!kind || file.startsWith('sentry-')) continue
+    if (!kind || file.startsWith('sentry-') || file.startsWith('supabase-')) continue
     const size = gzipSync(readFileSync(join(dir, file))).length
     sizes[kind] += size
     rows.push({ file, kind, size })

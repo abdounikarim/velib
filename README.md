@@ -161,6 +161,19 @@ Audience measure: in the Vercel project, open the **Analytics** tab and enable W
 production site then counts page views, without cookies (`src/app/analytics.ts`); previews are not
 measured.
 
+### User accounts (optional)
+
+Accounts use [Supabase Auth](https://supabase.com/docs/guides/auth): users sign in with a link sent
+by email, without a password. Without the two variables below, the app has no account button and
+never loads Supabase.
+
+1. Create a Supabase project in an EU region (Frankfurt or Paris).
+2. In **Authentication > URL Configuration**, set the **Site URL** to the production address, and
+   add the preview addresses to **Redirect URLs**, for instance
+   `https://velib-git-*-abdounikarims-projects.vercel.app/**` and `http://localhost:5173/**`.
+3. On Vercel, set `VITE_SUPABASE_URL` (the project URL) and `VITE_SUPABASE_ANON_KEY` (its public
+   anon key, safe in the page: the database rules protect the data), then deploy again.
+
 The app needs no environment variable to run. One is optional:
 
 - `VITE_SENTRY_DSN`: the key of a [Sentry](https://sentry.io/) project. With it, errors in the

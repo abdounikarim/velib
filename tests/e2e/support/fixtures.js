@@ -66,6 +66,59 @@ export function historyPoints(now = Date.parse('2026-12-06T10:00:00Z')) {
   }))
 }
 
+/** The Supabase project of the end-to-end build (playwright.config.js). */
+export const SUPABASE_URL = 'https://e2e.supabase.co'
+
+/** A signed-in user, as Supabase gives it. */
+export const USER = { id: '00000000-0000-4000-8000-000000000001', email: 'ada@example.com' }
+
+/**
+ * Stubs Supabase: sign-in links are "sent", the user is USER, and the tables
+ * (rest/v1) hold what `tables` holds, changed by the app's writes.
+ */
+export async function routeSupabase(page, tables = {}) {
+  await page.route(`${SUPABASE_URL}/**`, async (route) => {
+    const request = route.request()
+    const url = new URL(request.url())
+    if (url.pathname === '/auth/v1/otp') return route.fulfill({ json: {} })
+    if (url.pathname === '/auth/v1/user') return route.fulfill({ json: USER })
+    if (url.pathname === '/auth/v1/logout') return route.fulfill({ status: 204 })
+    if (url.pathname.startsWith('/rest/v1/')) {
+      const table = url.pathname.split('/').pop()
+      tables[table] ??= []
+      if (request.method() === 'GET') return route.fulfill({ json: tables[table] })
+      if (request.method() === 'POST') {
+        const rows = [request.postDataJSON()].flat()
+        tables[table].push(...rows)
+        return route.fulfill({ status: 201, json: rows })
+      }
+      if (request.method() === 'DELETE') {
+        tables[table] = []
+        return route.fulfill({ status: 204 })
+      }
+    }
+    return route.fulfill({ status: 404, json: {} })
+  })
+}
+
+/** Starts the page signed in as USER, with a session Supabase keeps in localStorage. */
+export async function signIn(page) {
+  await page.addInitScript((user) => {
+    const expires = Math.floor(Date.now() / 1000) + 3600
+    localStorage.setItem(
+      'sb-e2e-auth-token',
+      JSON.stringify({
+        access_token: 'e2e-access-token',
+        refresh_token: 'e2e-refresh-token',
+        token_type: 'bearer',
+        expires_in: 3600,
+        expires_at: expires,
+        user: { ...user, aud: 'authenticated', role: 'authenticated' },
+      }),
+    )
+  }, USER)
+}
+
 /** OpenStreetMap tile server, used by the Leaflet map. */
 export const TILES_URL = 'https://tile.openstreetmap.org'
 
@@ -82,6 +135,7 @@ export const test = base.extend({
       route.fulfill({ contentType: 'image/png', body: BLANK_TILE }),
     )
     await routeStations(page)
+    await routeSupabase(page)
     await page.route('**/api/history?*', (route) =>
       route.fulfill({ json: { station: 0, points: historyPoints() } }),
     )

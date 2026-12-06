@@ -9,6 +9,18 @@ export const de: Messages = {
   'nav.language': 'Sprache',
   'city.label': 'Stadt',
   'nav.skip': 'Zum Inhalt springen',
+  'account.open': 'Mein Konto',
+  'account.title': 'Mein Konto',
+  'account.close': 'Schließen',
+  'account.intro':
+    'Melden Sie sich an, um Ihre Favoriten und Einstellungen auf allen Geräten zu haben. Kein Passwort: Sie erhalten einen Link per E-Mail.',
+  'account.email': 'E-Mail-Adresse',
+  'account.send': 'Anmeldelink senden',
+  'account.sent': 'Ein Anmeldelink wurde an {email} gesendet. Öffnen Sie ihn in diesem Browser.',
+  'account.error':
+    'Der Link kann gerade nicht gesendet werden. Versuchen Sie es gleich noch einmal.',
+  'account.signedIn': 'Angemeldet als {email}',
+  'account.signOut': 'Abmelden',
   'help.title': 'Wie funktioniert es?',
   'help.step1':
     'Suchen Sie eine Adresse oder zoomen Sie in die Karte, bis Sie die Stationen sehen.',

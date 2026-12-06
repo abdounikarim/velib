@@ -1,6 +1,7 @@
 <script lang="ts" module>
   // Material Design icons (Apache 2.0), bundled as SVG: no icon font to load
   // from Google, and the icon shows at once.
+  import account_circle from '@material-design-icons/svg/filled/account_circle.svg?raw'
   import cancel from '@material-design-icons/svg/filled/cancel.svg?raw'
   import check_circle from '@material-design-icons/svg/filled/check_circle.svg?raw'
   import close from '@material-design-icons/svg/filled/close.svg?raw'
@@ -18,6 +19,7 @@
   import star_border from '@material-design-icons/svg/filled/star_border.svg?raw'
 
   const icons = {
+    account_circle,
     cancel,
     check_circle,
     close,

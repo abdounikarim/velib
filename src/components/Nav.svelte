@@ -2,6 +2,8 @@
   import Icon from './Icon.svelte'
   import { tr } from '../app/i18n/reactive.svelte.ts'
   import LanguageSelect from './LanguageSelect.svelte'
+  import Account from './Account.svelte'
+  import { auth } from '../app/auth.svelte.ts'
 
   // The mobile menu: a button opens the links in a modal panel (B16).
   let menu: HTMLDialogElement
@@ -52,8 +54,11 @@
     <ul class="ml-auto hidden lg:flex">
       {@render links()}
     </ul>
-    <div class="ml-auto flex items-center lg:ml-4">
+    <div class="ml-auto flex items-center gap-2 lg:ml-4">
       <LanguageSelect />
+      {#if auth.enabled}
+        <Account />
+      {/if}
     </div>
   </div>
 </nav>
