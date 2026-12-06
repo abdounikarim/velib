@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte'
   import { fade } from 'svelte/transition'
   import { tr } from '../app/i18n/reactive.svelte.ts'
   import { duration, isNarrowScreen } from '../app/motion.ts'
@@ -40,7 +41,7 @@
     <div id="blockSubmit">
       <button class="button" id="valider" type="button" onclick={confirm}>
         <span>{tr('button.confirm')}</span>
-        <i aria-hidden="true" class="material-icons">check_circle</i>
+        <Icon name="check_circle" />
       </button>
     </div>
     <br />
@@ -52,7 +53,7 @@
         onclick={() => signature.clear()}
       >
         <span>{tr('button.clear')}</span>
-        <i aria-hidden="true" class="material-icons">cancel</i>
+        <Icon name="cancel" />
       </button>
     </div>
     <br />
@@ -64,7 +65,7 @@
         onclick={() => scrollToElement(stationView())}
       >
         <span>{tr('button.back')}</span>
-        <i aria-hidden="true" class="material-icons">map</i>
+        <Icon name="map" />
       </button>
     </div>
   </div>

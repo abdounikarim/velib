@@ -19,10 +19,17 @@ h3 {
 h4 {
   font-size: 24px;
 }
-nav i.material-icons {
-  font-size: 36px;
+/* Icons (components/Icon.svelte): the size of the former icon font. */
+.icon {
   display: inline-block;
+  width: 24px;
+  height: 24px;
   vertical-align: middle;
+  fill: currentColor;
+}
+nav .icon {
+  width: 36px;
+  height: 36px;
 }
 
 .block_infos_slider {
