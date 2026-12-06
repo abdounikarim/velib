@@ -1,0 +1,47 @@
+name: Release
+
+# A version tag (v1.2.3) puts that commit in production: the workflow moves
+# the `production` branch to it, and Vercel deploys that branch.
+# Rollback: run this workflow by hand with an earlier tag.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version to put in production, for instance v0.1.0
+        required: true
+
+# One release at a time, in order.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Put ${{ inputs.tag || github.ref_name }} in production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check that the version is a tag on dev
+        run: |
+          git rev-parse --verify --quiet "refs/tags/$TAG" > /dev/null \
+            || { echo "::error::$TAG is not a tag"; exit 1; }
+          git merge-base --is-ancestor "$TAG^{commit}" origin/dev \
+            || { echo "::error::$TAG is not on dev: release only what pre-production has run"; exit 1; }
+      - name: Move the production branch to the version
+        # --force lets a rollback move it back to an earlier version.
+        run: git push --force origin "$TAG^{commit}:refs/heads/production"
+      - name: Publish the release notes
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
