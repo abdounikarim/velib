@@ -1,0 +1,15 @@
+name: Idea
+description: Something the app could do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: Who needs it, and what for.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: An idea of how
