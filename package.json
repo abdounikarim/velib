@@ -47,6 +47,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@sentry/svelte": "^11.23.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^2.0.0",
     "signature_pad": "^5.1.8",
