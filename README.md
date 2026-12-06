@@ -46,6 +46,11 @@ The app reads it through the site's own relay, `/api/gbfs/` (a Vercel Function i
 which Vercel caches: one request a minute to the Métropole for the bikes and docks, one a day for
 the station list, whatever the number of visitors. In development, Vite's proxy plays that part.
 
+Address search uses OpenStreetMap's [Nominatim](https://nominatim.org/), through another relay,
+`/api/geocode` (`api/geocode.js`): searches stay within the Lyon area, answers are cached a day, and
+the app follows the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/)
+(no search while typing, one request per search).
+
 ## Tasks
 
 | Task           | What it does                                                                                         |
