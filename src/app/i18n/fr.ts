@@ -46,6 +46,10 @@ export const fr = {
   'nearby.none': 'Aucune station ne convient pour le moment.',
   'search.label': 'Rechercher une adresse à {city}',
   'search.submit': 'Rechercher',
+  'search.need': 'Près de cette adresse, je cherche :',
+  'search.needBike': "un vélo, pour partir d'ici",
+  'search.needDock': 'une place libre, pour y aller',
+  'search.nearestDock': 'Place libre la plus proche : {station}, à {distance}',
   'search.none': 'Aucune adresse trouvée autour de {city}.',
   'search.error': "La recherche d'adresse est indisponible pour le moment.",
   'search.results': {

@@ -48,6 +48,10 @@ export const es: Messages = {
   'nearby.none': 'Ninguna estación es adecuada en este momento.',
   'search.label': 'Buscar una dirección en {city}',
   'search.submit': 'Buscar',
+  'search.need': 'Cerca de esta dirección, busco:',
+  'search.needBike': 'una bicicleta, para salir de aquí',
+  'search.needDock': 'un anclaje libre, para ir allí',
+  'search.nearestDock': 'Anclaje libre más cercano: {station}, a {distance}',
   'search.none': 'No se ha encontrado ninguna dirección en la zona de {city}.',
   'search.error': 'La búsqueda de direcciones no está disponible en este momento.',
   'search.results': {

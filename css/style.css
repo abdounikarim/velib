@@ -255,6 +255,17 @@ canvas:focus-visible,
   cursor: pointer;
 }
 
+/* What the address search looks for near the address: a bike or a free dock. */
+.search-need {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0;
+}
+.search-need legend {
+  width: 100%;
+}
+
 /* Help (components/Help.svelte): folded under the title, the map comes first. */
 .help {
   border: 1px solid #ccc;
