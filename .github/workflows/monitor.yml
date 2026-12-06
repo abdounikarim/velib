@@ -1,0 +1,50 @@
+name: Production monitor
+
+# Every hour, the smoke tests check the production site and the Vélo'v feed
+# behind it. A failure opens an issue (or comments on the open one), so that
+# it does not go unnoticed; set the PRODUCTION_URL repository variable first.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    name: Check production
+    if: vars.PRODUCTION_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:smoke
+        env:
+          SMOKE_URL: ${{ vars.PRODUCTION_URL }}
+      - name: Report the failure in an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --label production-down --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Still failing: $RUN_URL"
+          else
+            gh label create production-down --color B60205 --force
+            gh issue create --label production-down \
+              --title "Production check failed" \
+              --body "The hourly smoke tests failed against ${{ vars.PRODUCTION_URL }}: $RUN_URL"
+          fi
