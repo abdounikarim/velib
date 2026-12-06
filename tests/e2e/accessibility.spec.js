@@ -16,9 +16,9 @@ for (const path of ['/', '/mentions.html']) {
       expect(withoutAlt).toBe(0)
     })
 
-    test('hides icon ligatures from screen readers', async ({ page }) => {
-      const icons = page.locator('i.material-icons')
-      const visibleToScreenReaders = page.locator('i.material-icons:not([aria-hidden="true"])')
+    test('hides decorative icons from screen readers', async ({ page }) => {
+      const icons = page.locator('svg.icon')
+      const visibleToScreenReaders = page.locator('svg.icon:not([aria-hidden="true"])')
       expect(await icons.count()).toBeGreaterThan(0)
       await expect(visibleToScreenReaders).toHaveCount(0)
     })

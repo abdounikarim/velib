@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte'
   import { tr } from '../app/i18n/reactive.svelte.ts'
   import LanguageSelect from './LanguageSelect.svelte'
 
@@ -20,13 +21,13 @@
 {#snippet links()}
   <li>
     <a href="#index-banner">
-      <i aria-hidden="true" class="material-icons">slideshow</i>
+      <Icon name="slideshow" />
       <span>{tr('nav.slideshow')}</span>
     </a>
   </li>
   <li>
     <a href="#map">
-      <i aria-hidden="true" class="material-icons">map</i>
+      <Icon name="map" />
       <span>{tr('nav.map')}</span>
     </a>
   </li>
@@ -35,7 +36,7 @@
 <nav class="bg-brand">
   <div class="nav-wrapper page-container">
     <a id="logo-container" href="index.html" class="brand-logo">
-      <i aria-hidden="true" class="material-icons logoBike">directions_bike</i> Velib
+      <Icon name="directions_bike" class="logoBike" /> Velib
     </a>
     <button
       id="menuButton"
@@ -46,7 +47,7 @@
       aria-expanded={open ? 'true' : 'false'}
       onclick={openMenu}
     >
-      <i aria-hidden="true" class="material-icons">menu</i>
+      <Icon name="menu" />
     </button>
     <ul class="ml-auto hidden lg:flex">
       {@render links()}
@@ -71,7 +72,7 @@
     aria-label={tr('nav.closeMenu')}
     onclick={() => menu.close()}
   >
-    <i aria-hidden="true" class="material-icons">close</i>
+    <Icon name="close" />
   </button>
   <ul>
     {@render links()}
