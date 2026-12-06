@@ -44,6 +44,7 @@ export const en: Messages = {
   'view.map': 'Map',
   'view.list': 'List',
   'nearby.bike': 'Nearest bike',
+  'nearby.dock': 'Nearest free dock',
   'nearby.found': '{station}, {distance} from you',
   'nearby.denied': 'Allow location access in your browser to find the nearest station.',
   'nearby.unavailable': 'Your location is not available right now. Try again in a moment.',

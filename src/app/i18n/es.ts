@@ -46,6 +46,7 @@ export const es: Messages = {
   'view.map': 'Mapa',
   'view.list': 'Lista',
   'nearby.bike': 'Bicicleta más cercana',
+  'nearby.dock': 'Anclaje libre más cercano',
   'nearby.found': '{station}, a {distance} de usted',
   'nearby.denied': 'Permita la ubicación en su navegador para encontrar la estación más cercana.',
   'nearby.unavailable':
