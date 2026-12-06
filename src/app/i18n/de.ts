@@ -26,6 +26,8 @@ export const de: Messages = {
     'Die Stationen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
   'data.retry': 'Erneut versuchen',
   'data.offline': 'Sie sind offline: Die Karte zeigt die zuletzt bekannten Daten.',
+  'data.updated': 'Stationen aktualisiert um {time}',
+  'data.refresh': 'Aktualisieren',
   'view.group': 'Anzeige der Stationen',
   'view.map': 'Karte',
   'view.list': 'Liste',

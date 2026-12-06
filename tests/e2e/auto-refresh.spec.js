@@ -51,4 +51,22 @@ test.describe('Station data refresh', () => {
     await next
     await expect(page.locator('#dataStale')).toBeHidden()
   })
+  test('shows when the stations were updated, and refreshes them on demand', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-06T09:30:00') })
+    await page.goto('/')
+    await expect(page.locator('#dataUpdated')).toContainText('Stations mises à jour à 09:30')
+    await expect.poll(() => markerState(page, BELLECOUR)).toBe('green')
+
+    await routeStations(
+      page,
+      stations.map((s) => (s.name === BELLECOUR ? { ...s, available_bikes: 0 } : s)),
+    )
+    await page.clock.runFor('00:20')
+    const refresh = page.waitForRequest('**/station_status.json')
+    await page.getByRole('button', { name: 'Actualiser' }).click()
+    await refresh
+
+    await expect.poll(() => markerState(page, BELLECOUR)).toBe('blue')
+    await expect(page.locator('#dataUpdated')).toContainText('Stations mises à jour à 09:30')
+  })
 })

@@ -25,6 +25,8 @@ export const es: Messages = {
     'No se pudieron cargar las estaciones. Compruebe su conexión y vuelva a intentarlo.',
   'data.retry': 'Reintentar',
   'data.offline': 'Está sin conexión: el mapa muestra los últimos datos conocidos.',
+  'data.updated': 'Estaciones actualizadas a las {time}',
+  'data.refresh': 'Actualizar',
   'view.group': 'Visualización de las estaciones',
   'view.map': 'Mapa',
   'view.list': 'Lista',
