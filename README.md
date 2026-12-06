@@ -124,7 +124,10 @@ git push origin v0.1.0
 ```
 
 The Release workflow (`.github/workflows/release.yml`) checks that the tag is on `dev`, moves the
-`production` branch to it and publishes the release notes on GitHub. Vercel then deploys
+`production` branch to it and publishes the release notes on GitHub, written by
+[git-cliff](https://git-cliff.org/) from the commit messages since the previous version (grouped by
+their `feat:`, `fix:`... prefix, see `cliff.toml`). Before tagging, `pnpm changelog` brings
+`CHANGELOG.md` up to date, in a pull request like any change. Vercel then deploys
 `production`, and the smoke tests run against it.
 
 To roll back, run the Release workflow by hand (**Actions > Release > Run workflow**) with an earlier
