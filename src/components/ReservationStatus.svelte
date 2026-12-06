@@ -14,18 +14,17 @@
   })
 
   const left = $derived(ui.reservation && remainingTime(ui.reservation.startedAt, now))
-</script>
 
-<p id="isReservation" class="text-white">
-  {#if !ui.reservation}
-    {tr('reservation.none')}
-  {:else if left}
-    {tr('reservation.running', {
+  const text = $derived.by(() => {
+    if (!ui.reservation) return tr('reservation.none')
+    if (!left) return tr('reservation.expired')
+    const running = tr('reservation.running', {
       station: ui.reservation.station,
       minutes: left.minutes,
       seconds: left.seconds,
-    })}
-  {:else}
-    {tr('reservation.expired')}
-  {/if}
-</p>
+    })
+    return `${running} (${tr('reservation.simulatedShort')})`
+  })
+</script>
+
+<p id="isReservation" class="text-white">{text}</p>

@@ -98,6 +98,10 @@ export const fr = {
   'notice.sign': 'Veuillez signer avant de valider la réservation',
   'notice.ok': 'OK',
   'reservation.title': 'Réservation',
+  'reservation.simulatedTitle': 'Démonstration :',
+  'reservation.simulated':
+    "cette réservation est simulée. Aucun vélo n'est bloqué pour vous à la station.",
+  'reservation.simulatedShort': 'simulation',
   'reservation.at': 'Réserver un vélo à la station :',
   'reservation.none': 'Aucune réservation en cours',
   'reservation.running':

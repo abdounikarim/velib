@@ -35,6 +35,10 @@
   {@attach scrollIntoViewOnNarrowScreen}
 >
   <h4>{tr('reservation.title')}</h4>
+  <p id="simulationNotice" class="simulation-notice">
+    <strong>{tr('reservation.simulatedTitle')}</strong>
+    {tr('reservation.simulated')}
+  </p>
   <p>{tr('reservation.at')} <br />{marker.name}</p>
   <div id="divCanvas">
     <Signature bind:this={signature} />

@@ -96,6 +96,9 @@ export const en: Messages = {
   'notice.sign': 'Please sign before confirming the booking',
   'notice.ok': 'OK',
   'reservation.title': 'Booking',
+  'reservation.simulatedTitle': 'Demo:',
+  'reservation.simulated': 'this booking is simulated. No bike is held for you at the station.',
+  'reservation.simulatedShort': 'simulation',
   'reservation.at': 'Book a bike at the station:',
   'reservation.none': 'No booking in progress',
   'reservation.running':
