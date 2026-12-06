@@ -1,7 +1,10 @@
 <script lang="ts">
-  // The map page. The modules in src/app/ still drive the parts that are not
-  // components yet, through their element ids.
+  // The map page.
+  import { onMount } from 'svelte'
+  import { current, tr } from './app/i18n/reactive.svelte.ts'
   import { ui } from './app/ui.svelte.ts'
+  import { VelibOpenData } from './app/VelibOpenData.ts'
+  import MapView from './components/MapView.svelte'
   import DataStatus from './components/DataStatus.svelte'
   import Nav from './components/Nav.svelte'
   import ReservationBlock from './components/ReservationBlock.svelte'
@@ -12,32 +15,41 @@
   import StationList from './components/StationList.svelte'
   import ViewSwitch from './components/ViewSwitch.svelte'
 
+  // The page's language and title follow the language menu.
+  $effect(() => {
+    document.documentElement.lang = current.language
+    document.title = tr('page.title')
+  })
+
+  // The stations load while the map shows.
+  onMount(() => {
+    VelibOpenData.getData()
+  })
+
   // The open station, as a copy that follows each refresh.
   const selected = $derived(ui.selected)
 </script>
 
-<a href="#main" class="skip-link" data-i18n="nav.skip">Aller au contenu</a>
+<a href="#main" class="skip-link">{tr('nav.skip')}</a>
 <Nav />
 
 <main id="main" tabindex="-1">
-  <h1 data-i18n="page.title">Réservation de vélibs</h1>
+  <h1>{tr('page.title')}</h1>
   <div id="slider_infos" class="text-center">
-    <h2 data-i18n="intro.heading">Avant de réserver !</h2>
-    <p data-i18n="intro.text">
-      Voici les informations concernant notre application de réservation de vélibs :
-    </p>
+    <h2>{tr('intro.heading')}</h2>
+    <p>{tr('intro.text')}</p>
   </div>
   <div class="mb-5">
     <div class="block_infos_slider grid grid-cols-12">
       <div class="infos_slider col-span-12 px-3 md:col-span-4 md:col-start-3">
-        <h3 data-i18n="intro.tips">Quelques informations utiles</h3>
+        <h3>{tr('intro.tips')}</h3>
         <ul>
-          <li data-i18n="intro.step1">Étape 1 : Cliquez sur un regroupement de marqueur</li>
-          <li data-i18n="intro.step2">Étape 2 : Choisissez votre station</li>
-          <li data-i18n="intro.step3">Étape 3 : Appuyez sur réserver</li>
-          <li data-i18n="intro.step4">Étape 4 : Signez et validez</li>
+          <li>{tr('intro.step1')}</li>
+          <li>{tr('intro.step2')}</li>
+          <li>{tr('intro.step3')}</li>
+          <li>{tr('intro.step4')}</li>
         </ul>
-        <p class="text-center" data-i18n="intro.pickup">Vous pouvez récupérer votre vélib</p>
+        <p class="text-center">{tr('intro.pickup')}</p>
         <p class="text-center"><img class="bike" src="images/bike.svg" alt="" /></p>
       </div>
       <Slideshow />
@@ -48,11 +60,7 @@
     <DataStatus />
     <ViewSwitch />
     <StationList />
-    <div
-      id="map"
-      class={['station-view col-span-12', selected && 'lg:col-span-8 xl:col-span-9']}
-      hidden={ui.view !== 'map'}
-    ></div>
+    <MapView narrow={selected !== null} />
     {#if selected}
       {#key selected.id}
         <StationPanel marker={selected} />
@@ -72,19 +80,16 @@
   </div>
   <div class="footer-copyright">
     <div class="page-container">
-      <span><a href="mentions.html" data-i18n="footer.legal">Mentions légales</a></span>
+      <span><a href="mentions.html">{tr('footer.legal')}</a></span>
       <span>
-        · <span data-i18n="footer.data">Données :</span>
+        · <span>{tr('footer.data')}</span>
         <a
           href="https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel"
         >
           Vélo'v, Métropole de Lyon
         </a>
-        (<a
-          href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
-          data-i18n="footer.license"
-        >
-          Licence Ouverte 2.0
+        (<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">
+          {tr('footer.license')}
         </a>)
       </span>
     </div>

@@ -1,4 +1,4 @@
-// Translations: t() for texts in code, data-i18n attributes for the page.
+// Translations: t() for texts in code, tr() (reactive.svelte.ts) in components.
 import { de } from './de.ts'
 import { en } from './en.ts'
 import { es } from './es.ts'
@@ -76,24 +76,6 @@ export function t(key: MessageKey, vars: Record<string, string | number> = {}): 
   )
 }
 
-/**
- * Translates the page: data-i18n sets an element's text, data-i18n-attr
- * sets attributes, written "aria-label:nav.menu; alt:slideshow.alt1".
- */
-export function translatePage(root: ParentNode = document) {
-  for (const element of root.querySelectorAll<HTMLElement>('[data-i18n]')) {
-    element.textContent = t(element.dataset.i18n as MessageKey)
-  }
-  for (const element of root.querySelectorAll<HTMLElement>('[data-i18n-attr]')) {
-    for (const pair of (element.dataset.i18nAttr ?? '').split(';')) {
-      const [attribute, key] = pair.split(':').map((part) => part.trim())
-      if (attribute && key) element.setAttribute(attribute, t(key as MessageKey))
-    }
-  }
-  document.documentElement.lang = current
-  document.title = t('page.title')
-}
-
 /** Calls the listener each time the language changes. */
 export function onLanguageChange(listener: () => void) {
   listeners.push(listener)
@@ -106,7 +88,6 @@ export function setLanguage(next: Language) {
   } catch {
     // The choice then only lasts for this page.
   }
-  translatePage()
   for (const listener of listeners) listener()
 }
 
@@ -116,9 +97,4 @@ export function languageOptions(): Array<{ code: Language; label: string }> {
     code: code as Language,
     label: `${FLAGS[code as Language]} ${name}`,
   }))
-}
-
-/** Translates the page in the stored language. */
-export function initLanguage() {
-  translatePage()
 }
