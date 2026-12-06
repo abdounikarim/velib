@@ -24,10 +24,20 @@ export function filterStations(markers: StationMarker[], query: string): Station
 export interface StationFilters {
   bikes: boolean
   docks: boolean
+  /** Only the favorite stations. */
+  favorites: boolean
 }
 
-/** Whether a station passes the filters: open, with a bike and/or a free dock as asked. */
-export function passesFilters(marker: StationMarker, filters: StationFilters): boolean {
+/**
+ * Whether a station passes the filters: a favorite if asked, and open with a
+ * bike and/or a free dock as asked.
+ */
+export function passesFilters(
+  marker: StationMarker,
+  filters: StationFilters,
+  isFavorite: (id: string) => boolean = () => false,
+): boolean {
+  if (filters.favorites && !isFavorite(marker.id)) return false
   if (!filters.bikes && !filters.docks) return true
   if (marker.status !== 'OPEN') return false
   return (

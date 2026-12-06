@@ -445,3 +445,18 @@ nav ul a {
   background: white;
   color: #1b1b1b;
 }
+
+/* The star that adds a station to the favorites, in the station panel: full
+   when it is one, in the panel's text color for contrast. */
+.favorite-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}

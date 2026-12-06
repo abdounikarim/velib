@@ -48,6 +48,8 @@ export const nl: Messages = {
   'filters.legend': 'Toon alleen stations',
   'filters.bikes': 'met een fiets',
   'filters.docks': 'met een vrije plek',
+  'filters.favorites': 'favorieten',
+  'favorites.toggle': 'Favoriet station',
   'nearby.bike': 'Dichtstbijzijnde fiets',
   'nearby.dock': 'Dichtstbijzijnde vrije plek',
   'nearby.found': '{station}, op {distance} van u',
