@@ -1,5 +1,11 @@
 import { afterEach, describe, it, expect } from 'vitest'
-import { language, languageOptions, setLanguage, t } from '../../src/app/i18n/index.ts'
+import {
+  initialLanguage,
+  language,
+  languageOptions,
+  setLanguage,
+  t,
+} from '../../src/app/i18n/index.ts'
 import { de } from '../../src/app/i18n/de.ts'
 import { en } from '../../src/app/i18n/en.ts'
 import { es } from '../../src/app/i18n/es.ts'
@@ -72,6 +78,22 @@ describe('setLanguage', () => {
 
     expect(t('page.title')).toBe('Bike booking')
     expect(localStorage.getItem('lang')).toBe('en')
+  })
+})
+
+describe('initialLanguage', () => {
+  it('keeps the language users chose', () => {
+    expect(initialLanguage('de', ['en-GB'])).toBe('de')
+  })
+
+  it('otherwise takes the first browser language the app speaks', () => {
+    expect(initialLanguage(null, ['it-IT', 'es-ES', 'en'])).toBe('es')
+    expect(initialLanguage('xx', ['nl-BE'])).toBe('nl')
+  })
+
+  it('falls back to French', () => {
+    expect(initialLanguage(null, ['it', 'ja'])).toBe('fr')
+    expect(initialLanguage(null, [])).toBe('fr')
   })
 })
 
