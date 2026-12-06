@@ -40,8 +40,21 @@ jobs:
       - name: Move the production branch to the version
         # --force lets a rollback move it back to an earlier version.
         run: git push --force origin "$TAG^{commit}:refs/heads/production"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: github.event_name == 'push'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        if: github.event_name == 'push'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Write the release notes from the commits since the last version
+        if: github.event_name == 'push'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec git-cliff --latest --strip header --output release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish the release notes
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file release-notes.md

@@ -1,0 +1,42 @@
+# Release notes and CHANGELOG.md, written from the commit messages
+# (Conventional Commits: feat:, fix:, ...) by git-cliff.
+# `pnpm changelog` rewrites CHANGELOG.md; the Release workflow writes each
+# version's notes on GitHub.
+
+[changelog]
+header = """
+# Changelog
+
+What changed in each version of the site. Versions follow the release tags
+(see README, Release to production).\n
+"""
+body = """
+{% if version %}\
+## {{ version }} ({{ timestamp | date(format="%Y-%m-%d") }})
+{% else %}\
+## Not released yet
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim | upper_first }}
+{% for commit in commits %}
+- {{ commit.message | split(pat="\n") | first | upper_first | trim }}\
+{% endfor %}
+{% endfor %}\n
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+commit_parsers = [
+  { message = "^feat", group = "<!-- 0 -->New" },
+  { message = "^fix", group = "<!-- 1 -->Fixed" },
+  { message = "^perf", group = "<!-- 2 -->Faster" },
+  { message = "^docs", group = "<!-- 3 -->Documentation" },
+  { message = "^(refactor|style)", group = "<!-- 4 -->Code" },
+  { message = "^test", group = "<!-- 5 -->Tests" },
+  { message = "^(build|ci|chore)", group = "<!-- 6 -->Build and tooling" },
+]
+tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
+sort_commits = "oldest"
