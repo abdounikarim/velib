@@ -105,6 +105,10 @@ Every push gets its own deployment:
 - `dev` is the pre-production: its deployment is always at the same branch URL;
 - `production` is the production site: only a version tag moves it (see below).
 
+Once a preview is live, Lighthouse (`.github/workflows/lighthouse.yml`) audits it with the
+thresholds of `lighthouserc.cjs`: accessibility and best practices below them fail the check, speed
+and search engine scores only warn. The report link is in the job's summary.
+
 ### Release to production
 
 Production gets a version that pre-production has run: tag a commit of `dev` and push the tag.
@@ -129,7 +133,7 @@ release.
    reads `vercel.json`: keep the defaults.
 2. In **Settings > Environments > Production**, set the production branch to `production`. The
    first release creates that branch: until then, nothing goes to production.
-3. Vercel protects preview deployments, so the smoke tests need a way in: in **Settings >
+3. Vercel protects preview deployments, so the smoke tests and Lighthouse need a way in: in **Settings >
    Deployment Protection > Protection Bypass for Automation**, create a secret, then add it to the
    GitHub repository as the Actions secret `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
