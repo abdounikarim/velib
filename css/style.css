@@ -495,3 +495,67 @@ nav ul a {
   background: rgb(255 255 255 / 0.85);
   color: #000;
 }
+
+/* Dark theme, when the phone or computer is set to it. The station colors
+   keep their dark text; everything else turns light on dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    background: #121212;
+    color: #e8e8e8;
+  }
+  a {
+    color: #90caf9;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  canvas:focus-visible,
+  [tabindex]:focus-visible {
+    outline-color: #90caf9;
+  }
+  #reservation,
+  #infos a {
+    color: #1b1b1b;
+  }
+  .side-menu a {
+    color: #e8e8e8;
+  }
+  .side-menu a:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .help {
+    border-color: #555;
+  }
+  .station-search {
+    border-color: #757575;
+    background: #1e1e1e;
+  }
+  .station-item {
+    background: #1e1e1e;
+  }
+  .station-item:hover {
+    background: #263238;
+  }
+  .button[aria-pressed='false'] {
+    background-color: #1e1e1e;
+    color: #90caf9;
+  }
+  .button[aria-disabled='true'] {
+    background-color: #424242;
+    color: #bdbdbd;
+  }
+  #dataOffline,
+  #dataStale {
+    background-color: #3e2f00;
+    color: #ffe082;
+  }
+  #dataError {
+    background-color: #4a1414;
+    color: #ffcdd2;
+  }
+  .language-select option {
+    color: inherit;
+  }
+}
