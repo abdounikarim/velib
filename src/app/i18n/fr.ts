@@ -43,6 +43,12 @@ export const fr = {
   'view.group': 'Affichage des stations',
   'view.map': 'Carte',
   'view.list': 'Liste',
+  'nearby.bike': 'Vélo le plus proche',
+  'nearby.found': '{station}, à {distance} de vous',
+  'nearby.denied':
+    'Autorisez la localisation dans votre navigateur pour trouver la station la plus proche.',
+  'nearby.unavailable': 'Impossible de vous localiser pour le moment. Réessayez dans un instant.',
+  'nearby.none': 'Aucune station ne convient pour le moment.',
   'list.title': 'Liste des stations',
   'list.search': 'Rechercher une station (nom ou adresse)',
   'list.count': { one: '{count} station', other: '{count} stations' },

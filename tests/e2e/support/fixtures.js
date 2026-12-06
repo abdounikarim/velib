@@ -5,7 +5,6 @@ export const stations = JSON.parse(
   readFileSync(new URL('./stations.json', import.meta.url), 'utf8'),
 )
 
-/** Base URL of the Vélo'v GBFS feed, the default station source. */
 /** The app reads the Vélo'v feed through the site's relay (api/gbfs/). */
 export const GBFS_URL = '**/api/gbfs'
 
