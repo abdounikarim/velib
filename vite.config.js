@@ -45,9 +45,47 @@ const vercelFunctions = {
   configurePreviewServer: (server) => void server.middlewares.use(serveApi),
 }
 
+// The site's public address, for share previews and the sitemap. On Vercel,
+// the production domain; elsewhere, SITE_URL or the local preview.
+const SITE_URL = (
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:4173')
+).replace(/\/$/, '')
+// Only production is for search engines: previews stay out of them.
+const INDEXED = (process.env.VERCEL_ENV ?? 'production') === 'production'
+
+/** Fills in %SITE_URL% in the pages, and writes robots.txt and sitemap.xml. */
+const seo = {
+  name: 'seo',
+  transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL),
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'robots.txt',
+      source: INDEXED
+        ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+        : 'User-agent: *\nDisallow: /\n',
+    })
+    this.emitFile({
+      type: 'asset',
+      fileName: 'sitemap.xml',
+      source: [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...['/', '/mentions.html'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
+        '</urlset>',
+        '',
+      ].join('\n'),
+    })
+  },
+}
+
 export default defineConfig({
   plugins: [
     vercelFunctions,
+    seo,
     tailwindcss(),
     svelte(),
     // A service worker keeps the app and the last stations for offline use.
