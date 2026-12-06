@@ -57,6 +57,16 @@ export class LeafletMapProvider implements MapProvider {
       zoom: options.zoom,
     })
     new TileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(this.map)
+    // Leaflet only follows the window's size, but the map also changes size
+    // when the station panel opens next to it or the page's layout settles.
+    // A stale size hides the markers outside the area it still thinks it shows.
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => this.map?.invalidateSize()).observe(element)
+    }
+    // The end-to-end tests read the map's state through it.
+    if (import.meta.env.VITE_E2E) {
+      ;(window as { __map?: LeafletMap }).__map = this.map
+    }
   }
 
   addMarker(position: LatLng, title: string): MapMarker {
