@@ -40,9 +40,10 @@
     else if (result === 'failed') showNotice(tr('share.failed', { url: stationUrl(marker.id) }))
   }
 
-  // On small screens, the panel is below the map: bring it into view.
-  function scrollIntoViewOnNarrowScreen(element: HTMLElement) {
-    if (narrow) scrollToElement(element)
+  // On phones, the panel is a sheet over the map: closing it shows the map.
+  function backToMap() {
+    ui.close()
+    scrollToElement(stationView())
   }
 </script>
 
@@ -54,7 +55,6 @@
   id="infos"
   class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 {background}"
   in:fade={{ duration: duration(2000) }}
-  {@attach scrollIntoViewOnNarrowScreen}
 >
   <div class="flex items-start justify-between gap-2">
     <h3>{tr('panel.title')}</h3>
@@ -145,12 +145,7 @@
   {#if narrow}
     <br />
     <div id="backToMap">
-      <button
-        class="button button-secondary"
-        id="btnback"
-        type="button"
-        onclick={() => scrollToElement(stationView())}
-      >
+      <button class="button button-secondary" id="btnback" type="button" onclick={backToMap}>
         <span>{tr('button.back')}</span>
         <Icon name="map" />
       </button>

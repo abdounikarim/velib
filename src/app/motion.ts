@@ -9,7 +9,7 @@ export function duration(ms: number): number {
   return reducedMotion() ? 0 : ms
 }
 
-/** Screens narrower than this show the panels below the map and scroll to them. */
+/** Screens narrower than this show the map full screen, and the panels in a sheet over it. */
 export const NARROW_SCREEN_PX = 600
 
 export function isNarrowScreen(): boolean {

@@ -66,20 +66,15 @@ test.describe('Station panel', () => {
     expect(infos.y).toBeCloseTo(map.y, 0)
   })
 
-  test('puts the panel under the map on small screens', async ({ page }) => {
+  test('opens the panel in a sheet at the bottom of small screens', async ({ page }) => {
     await page.setViewportSize({ width: 400, height: 800 })
     await clickStation(page, OPEN)
     await expect(page.locator('#infos')).toBeVisible()
 
-    // Measured together: the page scrolls to the panel meanwhile.
-    const [map, infos] = await page.evaluate(() =>
-      ['#map', '#infos'].map((selector) => {
-        const box = document.querySelector(selector).getBoundingClientRect()
-        return { y: box.top, height: box.height, width: box.width }
-      }),
-    )
-    expect(infos.y).toBeGreaterThanOrEqual(map.y + map.height - 1)
-    expect(infos.width).toBeCloseTo(map.width, 0)
+    const sheet = await page.locator('#stationSheet').boundingBox()
+    expect(sheet.width).toBeCloseTo(400, 0)
+    expect(sheet.y + sheet.height).toBeCloseTo(800, 0)
+    expect(sheet.height).toBeLessThanOrEqual(800 * 0.6 + 1)
   })
 
   test('replaces the panel when another station is clicked', async ({ page }) => {
