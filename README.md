@@ -146,6 +146,10 @@ release.
    the smoke tests against it every hour, and opens an issue labelled `production-down` when they
    fail.
 
+Audience measure: in the Vercel project, open the **Analytics** tab and enable Web Analytics. The
+production site then counts page views, without cookies (`src/app/analytics.ts`); previews are not
+measured.
+
 The app needs no environment variable to run. One is optional:
 
 - `VITE_SENTRY_DSN`: the key of a [Sentry](https://sentry.io/) project. With it, errors in the
