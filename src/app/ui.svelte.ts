@@ -1,4 +1,5 @@
 // What the page shows, as Svelte state: the components follow it.
+import { passesFilters, type StationFilters } from './station-list.ts'
 import { state, type Reservation } from './state.ts'
 import type { StationMarker } from './types.ts'
 
@@ -11,6 +12,8 @@ class Ui {
   lastUpdate = $state<number | null>(null)
   /** The map or the list. */
   view = $state<'map' | 'list'>('map')
+  /** Only the stations with a bike, or a free dock, when users ask so. */
+  filters = $state<StationFilters>({ bikes: false, docks: false })
   /** What users typed in the list's search field. */
   query = $state('')
   /**
@@ -28,6 +31,11 @@ class Ui {
 
   /** The message of the notice dialog, while it is open. */
   notice = $state<string | null>(null)
+
+  /** The markers that pass the filters, on the map and in the list. */
+  get visibleMarkers(): StationMarker[] {
+    return this.markers.filter((marker) => passesFilters(marker, this.filters))
+  }
 
   /** Shows these markers, or their new data after a refresh. */
   show(markers: StationMarker[]) {

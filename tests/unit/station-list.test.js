@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { availabilityLabel, filterStations, normalize } from '../../src/app/station-list.ts'
+import {
+  availabilityLabel,
+  filterStations,
+  normalize,
+  passesFilters,
+} from '../../src/app/station-list.ts'
 
 const marker = (name, address, extra = {}) => ({
   name,
@@ -48,5 +53,21 @@ describe('availabilityLabel', () => {
 
   it('says when the station is closed', () => {
     expect(availabilityLabel(marker('A', '', { bgcolor: 'red' }))).toBe('Fermée')
+  })
+})
+
+describe('passesFilters', () => {
+  const open = marker('A', '', { status: 'OPEN', available_bikes: 2, available_bike_stands: 0 })
+  const closed = marker('B', '', { status: 'CLOSED' })
+
+  it('lets every station through without a filter', () => {
+    expect(passesFilters(closed, { bikes: false, docks: false })).toBe(true)
+  })
+
+  it('keeps the open stations with a bike, or with a free dock', () => {
+    expect(passesFilters(open, { bikes: true, docks: false })).toBe(true)
+    expect(passesFilters(open, { bikes: false, docks: true })).toBe(false)
+    expect(passesFilters(open, { bikes: true, docks: true })).toBe(false)
+    expect(passesFilters(closed, { bikes: true, docks: false })).toBe(false)
   })
 })
