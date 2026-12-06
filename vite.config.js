@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { svelteTesting } from '@testing-library/svelte/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -88,6 +89,8 @@ export default defineConfig({
     seo,
     tailwindcss(),
     svelte(),
+    // In Vitest only: Svelte's browser build, and clean-up after each test.
+    svelteTesting(),
     // A service worker keeps the app and the last stations for offline use.
     VitePWA({
       registerType: 'autoUpdate',
@@ -147,5 +150,14 @@ export default defineConfig({
     // A browser-like window and document for the app modules.
     environment: 'happy-dom',
     setupFiles: ['tests/unit/setup.js'],
+    // pnpm test:coverage: what the unit and component tests run, in coverage/.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**', 'api/**', 'scripts/**'],
+      reporter: ['text-summary', 'html', 'lcov'],
+      // Under these, the check fails: raise them as tests are added. The
+      // end-to-end tests cover the rest of the app.
+      thresholds: { statements: 40, branches: 45, functions: 40, lines: 40 },
+    },
   },
 })
