@@ -117,12 +117,17 @@ release.
    reads `vercel.json`: keep the defaults.
 2. In **Settings > Environments > Production**, set the production branch to `production`. The
    first release creates that branch: until then, nothing goes to production.
-
 3. Vercel protects preview deployments, so the smoke tests need a way in: in **Settings >
    Deployment Protection > Protection Bypass for Automation**, create a secret, then add it to the
    GitHub repository as the Actions secret `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
-The app needs no environment variable: there is nothing to set on Vercel.
+The app needs no environment variable to run. One is optional:
+
+- `VITE_SENTRY_DSN`: the key of a [Sentry](https://sentry.io/) project. With it, errors in the
+  browser are reported to Sentry, without personal data (no user details, cookies, headers or
+  session replay). Set it on Vercel in **Settings > Environment Variables**, then deploy again. In
+  the Sentry project, also turn on **Prevent Storing of IP Addresses** (Settings > Security &
+  Privacy).
 
 ## Project structure
 
