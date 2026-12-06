@@ -32,7 +32,15 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm size
-      - run: pnpm test:unit
+      - name: Unit and component tests, with coverage
+        run: pnpm test:coverage
+      - name: Upload the coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
 
   e2e-tests:
     name: End-to-end tests (${{ matrix.project }})

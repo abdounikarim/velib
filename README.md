@@ -76,7 +76,9 @@ also run directly.
 
 ## Tests
 
-- Unit tests: `pnpm test:unit` (Vitest, `tests/unit/`).
+- Unit and component tests: `pnpm test:unit` (Vitest, `tests/unit/`; Svelte components with
+  Testing Library in `tests/unit/components/`). `pnpm test:coverage` adds a coverage report in
+  `coverage/`, and fails under the thresholds set in `vite.config.js`.
 - End-to-end tests: `pnpm test:e2e` (Playwright, `tests/e2e/`). They build the site and run it in
   Chromium, Firefox, WebKit and two phones, with the map tiles and the station data stubbed. Run
   `pnpm exec playwright install` once to download the browsers.
