@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte'
   import { fade } from 'svelte/transition'
   import { scrollToElement } from '../app/dom.ts'
   import { tr } from '../app/i18n/reactive.svelte.ts'
@@ -67,10 +68,10 @@
       >
         {#if reserved}
           <span>{tr('button.reserved')}</span>
-          <i aria-hidden="true" class="material-icons">directions_bike</i>
+          <Icon name="directions_bike" />
         {:else}
           <span>{tr('button.book')}</span>
-          <i aria-hidden="true" class="material-icons">check_circle</i>
+          <Icon name="check_circle" />
         {/if}
       </button>
     </div>
@@ -84,7 +85,7 @@
         onclick={() => showNotice(tr('notice.noBike'))}
       >
         <span>{tr('button.noBike')}</span>
-        <i aria-hidden="true" class="material-icons">directions_bike</i>
+        <Icon name="directions_bike" />
       </button>
     </div>
   {:else}
@@ -97,7 +98,7 @@
         onclick={() => showNotice(tr('notice.closed'))}
       >
         <span>{tr('button.closed')}</span>
-        <i aria-hidden="true" class="material-icons">cancel</i>
+        <Icon name="cancel" />
       </button>
     </div>
   {/if}
@@ -112,7 +113,7 @@
         onclick={() => scrollToElement(stationView())}
       >
         <span>{tr('button.back')}</span>
-        <i aria-hidden="true" class="material-icons">map</i>
+        <Icon name="map" />
       </button>
     </div>
   {/if}
