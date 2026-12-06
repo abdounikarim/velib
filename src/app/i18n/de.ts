@@ -53,6 +53,15 @@ export const de: Messages = {
   'nearby.unavailable':
     'Ihr Standort ist gerade nicht verfügbar. Versuchen Sie es gleich noch einmal.',
   'nearby.none': 'Gerade passt keine Station.',
+  'search.label': 'Adresse in Lyon suchen',
+  'search.submit': 'Suchen',
+  'search.none': 'Keine Adresse im Großraum Lyon gefunden.',
+  'search.error': 'Die Adresssuche ist gerade nicht verfügbar.',
+  'search.results': {
+    one: '{count} Adresse gefunden: wählen Sie sie',
+    other: '{count} Adressen gefunden: wählen Sie Ihre',
+  },
+  'search.nearest': 'Nächste Station mit Fahrrad: {station}, {distance} entfernt',
   'list.title': 'Liste der Stationen',
   'list.search': 'Station suchen (Name oder Adresse)',
   'list.count': { one: '{count} Station', other: '{count} Stationen' },

@@ -52,6 +52,15 @@ export const es: Messages = {
   'nearby.unavailable':
     'No es posible localizarle en este momento. Inténtelo de nuevo en un instante.',
   'nearby.none': 'Ninguna estación es adecuada en este momento.',
+  'search.label': 'Buscar una dirección en Lyon',
+  'search.submit': 'Buscar',
+  'search.none': 'No se ha encontrado ninguna dirección en la zona de Lyon.',
+  'search.error': 'La búsqueda de direcciones no está disponible en este momento.',
+  'search.results': {
+    one: '{count} dirección encontrada: elíjala',
+    other: '{count} direcciones encontradas: elija la suya',
+  },
+  'search.nearest': 'Estación con bicicleta más cercana: {station}, a {distance}',
   'list.title': 'Lista de estaciones',
   'list.search': 'Buscar una estación (nombre o dirección)',
   'list.count': { one: '{count} estación', other: '{count} estaciones' },

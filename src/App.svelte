@@ -5,6 +5,7 @@
   import { ui } from './app/ui.svelte.ts'
   import { VelibOpenData } from './app/VelibOpenData.ts'
   import MapView from './components/MapView.svelte'
+  import AddressSearch from './components/AddressSearch.svelte'
   import DataStatus from './components/DataStatus.svelte'
   import Nav from './components/Nav.svelte'
   import Nearby from './components/Nearby.svelte'
@@ -59,6 +60,7 @@
 
   <div id="mapRow" class="mb-5 grid grid-cols-12">
     <DataStatus />
+    <AddressSearch />
     <ViewSwitch />
     <Nearby />
     <StationList />
