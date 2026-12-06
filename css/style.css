@@ -297,6 +297,38 @@ canvas:focus-visible,
   font-size: 12px;
 }
 
+/* Account (components/Account.svelte): a button in the bar, a dialog. */
+.account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+.account-dialog {
+  width: min(92vw, 480px);
+  padding: 16px 24px 24px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.account-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+.account-dialog h2 {
+  margin: 8px 0;
+  font-size: 26px;
+  text-align: left;
+}
+.account-dialog h3 {
+  margin: 16px 0 4px;
+  font-size: 20px;
+}
+
 /* Help (components/Help.svelte): folded under the title, the map comes first. */
 .help {
   border: 1px solid #ccc;

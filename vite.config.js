@@ -139,8 +139,16 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
-      // Sentry in its own file, which the service worker leaves out.
-      output: { codeSplitting: { groups: [{ name: 'sentry', test: /@sentry/ }] } },
+      // Sentry in its own file, which the service worker leaves out; Supabase
+      // in its own, loaded once the map is on its way.
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'sentry', test: /@sentry/ },
+            { name: 'supabase', test: /@supabase/ },
+          ],
+        },
+      },
       // The site's pages: the map, the legal notice and the accessibility statement.
       input: {
         main: resolve(import.meta.dirname, 'index.html'),

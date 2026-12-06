@@ -11,8 +11,9 @@ export const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data: https://tile.openstreetmap.org",
   "font-src 'self'",
   // The station feed goes through the site (api/gbfs/); errors go to Sentry;
-  // the service worker fetches map tiles to keep them offline.
-  "connect-src 'self' https://tile.openstreetmap.org https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io",
+  // the service worker fetches map tiles to keep them offline; accounts use
+  // Supabase.
+  "connect-src 'self' https://tile.openstreetmap.org https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io https://*.supabase.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

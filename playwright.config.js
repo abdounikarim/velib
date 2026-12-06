@@ -32,7 +32,12 @@ export default defineConfig({
     command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
-    // Lists the map markers in window.__markers for the tests (see support/fixtures.js).
-    env: { VITE_E2E: '1' },
+    env: {
+      // Lists the map markers in window.__markers for the tests (see support/fixtures.js).
+      VITE_E2E: '1',
+      // Accounts on, against a Supabase project that the tests stub.
+      VITE_SUPABASE_URL: 'https://e2e.supabase.co',
+      VITE_SUPABASE_ANON_KEY: 'e2e-anon-key',
+    },
   },
 })
