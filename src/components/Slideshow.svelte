@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte'
   import { tr } from '../app/i18n/reactive.svelte.ts'
   import type { MessageKey } from '../app/i18n/index.ts'
 
@@ -66,7 +67,7 @@
       aria-label={tr('slideshow.previous')}
       onclick={() => goTo(current - 1)}
     >
-      <i aria-hidden="true" class="material-icons">chevron_left</i>
+      <Icon name="chevron_left" />
     </button>
     <div class="slideshow-dots">
       {#each slides as slide, index (slide.src)}
@@ -84,7 +85,7 @@
       aria-label={tr('slideshow.next')}
       onclick={() => goTo(current + 1)}
     >
-      <i aria-hidden="true" class="material-icons">chevron_right</i>
+      <Icon name="chevron_right" />
     </button>
   </div>
 </section>
