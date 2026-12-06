@@ -75,6 +75,28 @@ nav .icon {
   display: inline-block;
   width: 100%;
 }
+/* Legal notice (mentions.html). */
+.legal {
+  max-width: 800px;
+  padding-bottom: 32px;
+}
+.legal h2 {
+  margin: 24px 0 8px;
+  font-size: 24px;
+  text-align: left;
+}
+.legal p,
+.legal li {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.legal ul {
+  padding-left: 24px;
+  list-style: disc;
+}
+.legal a {
+  text-decoration: underline;
+}
 .mlfooter {
   padding: 10px;
 }
