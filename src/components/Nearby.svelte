@@ -56,6 +56,16 @@
     <Icon name="my_location" />
     <span>{tr('nearby.bike')}</span>
   </button>
+  <button
+    id="nearestDock"
+    class="button button-secondary"
+    type="button"
+    disabled={busy || ui.markers.length === 0}
+    onclick={() => find('dock')}
+  >
+    <Icon name="local_parking" />
+    <span>{tr('nearby.dock')}</span>
+  </button>
   <p id="nearbyResult" aria-live="polite">
     {#if found}
       {tr('nearby.found', { station: found.marker.name, distance })}

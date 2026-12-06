@@ -44,6 +44,7 @@ export const fr = {
   'view.map': 'Carte',
   'view.list': 'Liste',
   'nearby.bike': 'Vélo le plus proche',
+  'nearby.dock': 'Place libre la plus proche',
   'nearby.found': '{station}, à {distance} de vous',
   'nearby.denied':
     'Autorisez la localisation dans votre navigateur pour trouver la station la plus proche.',

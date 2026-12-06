@@ -14,13 +14,13 @@ export function distanceMeters(a: LatLng, b: LatLng): number {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h))
 }
 
-/** What users look for near them. */
-export type NearbyNeed = 'bike'
+/** What users look for near them: a bike to take, or a free dock to return one. */
+export type NearbyNeed = 'bike' | 'dock'
 
-/** Whether a station meets the need: open, with a bike to take. */
+/** Whether a station meets the need: open, with a bike or a free dock. */
 export function meets(marker: StationMarker, need: NearbyNeed): boolean {
   if (marker.status !== 'OPEN') return false
-  return need === 'bike' ? marker.available_bikes > 0 : false
+  return need === 'bike' ? marker.available_bikes > 0 : marker.available_bike_stands > 0
 }
 
 /** The station nearest to a point that meets the need, with its distance, if any. */
