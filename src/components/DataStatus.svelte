@@ -1,0 +1,35 @@
+<script lang="ts">
+  import { tr } from '../app/i18n/reactive.svelte.ts'
+  import { timeLabel } from '../app/station.ts'
+  import { ui } from '../app/ui.svelte.ts'
+  import { VelibOpenData } from '../app/VelibOpenData.ts'
+</script>
+
+<div
+  id="dataLoading"
+  class="col-span-12 px-3 text-center"
+  role="status"
+  hidden={ui.status !== 'loading'}
+>
+  <p>{tr('data.loading')}</p>
+  <progress class="w-full" aria-label={tr('data.loading')}></progress>
+</div>
+<div
+  id="dataStale"
+  class="col-span-12 mx-3 my-2 rounded-sm bg-amber-100 p-6 text-center shadow"
+  role="status"
+  hidden={!ui.stale}
+>
+  <p>{tr('data.stale', { time: ui.lastUpdate === null ? '' : timeLabel(ui.lastUpdate) })}</p>
+</div>
+<div
+  id="dataError"
+  class="col-span-12 mx-3 my-2 rounded-sm bg-red-100 p-6 text-center shadow"
+  role="alert"
+  hidden={ui.status !== 'error'}
+>
+  <p>{tr('data.error')}</p>
+  <button class="button button-danger" type="button" onclick={() => VelibOpenData.getData()}>
+    {tr('data.retry')}
+  </button>
+</div>

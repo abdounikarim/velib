@@ -1,6 +1,7 @@
 import { language, onLanguageChange, t, type MessageKey } from './index.ts'
 
-const current = $state({ language: language() })
+/** The current language, as Svelte state. */
+export const current = $state({ language: language() })
 onLanguageChange(() => {
   current.language = language()
 })
