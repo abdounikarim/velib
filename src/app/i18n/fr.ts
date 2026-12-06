@@ -23,6 +23,8 @@ export const fr = {
   'data.error': 'Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.',
   'data.retry': 'Réessayer',
   'data.offline': 'Vous êtes hors ligne : la carte montre les dernières données connues.',
+  'data.updated': 'Stations mises à jour à {time}',
+  'data.refresh': 'Actualiser',
   'view.group': 'Affichage des stations',
   'view.map': 'Carte',
   'view.list': 'Liste',
