@@ -3,6 +3,7 @@ import { VelibMarker } from './VelibMarker.ts'
 import { GbfsSource } from './sources/gbfs-source.ts'
 import type { StationSource } from './sources/station-source.ts'
 import { state } from './state.ts'
+import { openStationFromHash } from './station-link.ts'
 import { ui } from './ui.svelte.ts'
 
 /** How often the stations are loaded again. */
@@ -25,6 +26,8 @@ export const VelibOpenData = {
     await VelibMap.ready
     VelibMarker.initMarkers()
     ui.show(VelibMarker.locations)
+    // A shared link to a station opens it.
+    openStationFromHash()
     VelibOpenData.startAutoRefresh()
   },
   refreshTimer: undefined as number | undefined,

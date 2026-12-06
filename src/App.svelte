@@ -4,6 +4,7 @@
   import { current, tr } from './app/i18n/reactive.svelte.ts'
   import { ui } from './app/ui.svelte.ts'
   import { VelibOpenData } from './app/VelibOpenData.ts'
+  import { openStationFromHash, showStationInAddress } from './app/station-link.ts'
   import MapView from './components/MapView.svelte'
   import AddressSearch from './components/AddressSearch.svelte'
   import DataStatus from './components/DataStatus.svelte'
@@ -27,6 +28,15 @@
   // The stations load while the map shows.
   onMount(() => {
     VelibOpenData.getData()
+    // A station link followed while the page is open.
+    const onHashChange = () => openStationFromHash()
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  })
+
+  // The address bar links to the open station.
+  $effect(() => {
+    if (ui.selectedId !== null) showStationInAddress(ui.selectedId)
   })
 
   // The open station, as a copy that follows each refresh.
