@@ -42,6 +42,9 @@ volunteers for moderate traffic, see their
 
 Station data comes from the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
 of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
+The app reads it through the site's own relay, `/api/gbfs/` (a Vercel Function in `api/gbfs/`),
+which Vercel caches: one request a minute to the Métropole for the bikes and docks, one a day for
+the station list, whatever the number of visitors. In development, Vite's proxy plays that part.
 
 ## Tasks
 

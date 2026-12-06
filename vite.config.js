@@ -13,11 +13,20 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
     }
   : undefined
 
+// On Vercel, api/gbfs/ relays the Vélo'v feed with a cache. Locally, Vite does.
+const gbfsProxy = {
+  '/api/gbfs': {
+    target: 'https://download.data.grandlyon.com',
+    changeOrigin: true,
+    rewrite: (path) => path.replace(/^\/api\/gbfs/, '/files/rdata/jcd_jcdecaux.jcdvelov'),
+  },
+}
+
 export default defineConfig({
   plugins: [tailwindcss(), svelte()],
-  server: { https },
+  server: { https, proxy: gbfsProxy },
   // The tests run the preview server over plain HTTP.
-  preview: { https: false },
+  preview: { https: false, proxy: gbfsProxy },
   build: {
     rolldownOptions: {
       // The site has two pages: the map and the legal notice.

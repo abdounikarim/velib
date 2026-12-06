@@ -4,6 +4,12 @@ import type { StationSource } from './station-source.ts'
 /** Vélo'v GBFS feed of the Métropole de Lyon: open data, no API key. */
 export const LYON_GBFS_URL = 'https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov'
 
+/**
+ * Where the app reads that feed: through the site's own relay, cached by
+ * Vercel (api/gbfs/), and by Vite's proxy in development (vite.config.js).
+ */
+export const GBFS_RELAY_URL = '/api/gbfs'
+
 /** A station in the GBFS station_information feed. */
 export interface GbfsStationInformation {
   station_id: string
@@ -48,11 +54,11 @@ export function toStation(info: GbfsStationInformation, status: GbfsStationStatu
   }
 }
 
-/** Stations from a GBFS 2.x feed, by default the Vélo'v one. */
+/** Stations from a GBFS 2.x feed, by default the Vélo'v one through the relay. */
 export class GbfsSource implements StationSource {
   private readonly baseUrl: string
 
-  constructor(baseUrl = LYON_GBFS_URL) {
+  constructor(baseUrl = GBFS_RELAY_URL) {
     this.baseUrl = baseUrl
   }
 
