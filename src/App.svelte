@@ -7,6 +7,7 @@
   import MapView from './components/MapView.svelte'
   import DataStatus from './components/DataStatus.svelte'
   import Nav from './components/Nav.svelte'
+  import Nearby from './components/Nearby.svelte'
   import ReservationBlock from './components/ReservationBlock.svelte'
   import ReservationStatus from './components/ReservationStatus.svelte'
   import StationPanel from './components/StationPanel.svelte'
@@ -59,6 +60,7 @@
   <div id="mapRow" class="mb-5 grid grid-cols-12">
     <DataStatus />
     <ViewSwitch />
+    <Nearby />
     <StationList />
     <MapView narrow={selected !== null} />
     {#if selected}

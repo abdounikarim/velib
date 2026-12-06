@@ -45,6 +45,13 @@ export const de: Messages = {
   'view.group': 'Anzeige der Stationen',
   'view.map': 'Karte',
   'view.list': 'Liste',
+  'nearby.bike': 'Nächstes Fahrrad',
+  'nearby.found': '{station}, {distance} von Ihnen entfernt',
+  'nearby.denied':
+    'Erlauben Sie den Standortzugriff in Ihrem Browser, um die nächste Station zu finden.',
+  'nearby.unavailable':
+    'Ihr Standort ist gerade nicht verfügbar. Versuchen Sie es gleich noch einmal.',
+  'nearby.none': 'Gerade passt keine Station.',
   'list.title': 'Liste der Stationen',
   'list.search': 'Station suchen (Name oder Adresse)',
   'list.count': { one: '{count} Station', other: '{count} Stationen' },
