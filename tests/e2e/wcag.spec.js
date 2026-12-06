@@ -66,6 +66,11 @@ for (const colorScheme of ['light', 'dark']) {
       await page.goto('/mentions.html')
       await audit(page)
     })
+
+    test('accessibility statement', async ({ page }) => {
+      await page.goto('/accessibilite.html')
+      await audit(page)
+    })
   })
 }
 

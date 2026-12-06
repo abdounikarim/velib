@@ -104,6 +104,7 @@ export const de: Messages = {
     '1 Reservierung an der Station: {station} für {minutes} Minuten und {seconds} Sekunden',
   'reservation.expired': 'Reservierung abgelaufen',
   'footer.legal': 'Impressum',
+  'footer.accessibility': 'Barrierefreiheit',
   'footer.data': 'Daten:',
   'footer.license': 'Licence Ouverte 2.0 (offene Lizenz)',
 }

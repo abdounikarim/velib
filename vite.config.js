@@ -75,7 +75,9 @@ const seo = {
       source: [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...['/', '/mentions.html'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
+        ...['/', '/mentions.html', '/accessibilite.html'].map(
+          (path) => `  <url><loc>${SITE_URL}${path}</loc></url>`,
+        ),
         '</urlset>',
         '',
       ].join('\n'),
@@ -137,10 +139,11 @@ export default defineConfig({
     rolldownOptions: {
       // Sentry in its own file, which the service worker leaves out.
       output: { codeSplitting: { groups: [{ name: 'sentry', test: /@sentry/ }] } },
-      // The site has two pages: the map and the legal notice.
+      // The site's pages: the map, the legal notice and the accessibility statement.
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         mentions: resolve(import.meta.dirname, 'mentions.html'),
+        accessibilite: resolve(import.meta.dirname, 'accessibilite.html'),
       },
     },
   },

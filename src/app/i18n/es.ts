@@ -101,6 +101,7 @@ export const es: Messages = {
     '1 reserva en la estación: {station} durante {minutes} minutos y {seconds} segundos',
   'reservation.expired': 'Reserva caducada',
   'footer.legal': 'Aviso legal',
+  'footer.accessibility': 'Accesibilidad',
   'footer.data': 'Datos:',
   'footer.license': 'Licence Ouverte 2.0 (licencia abierta)',
 }
