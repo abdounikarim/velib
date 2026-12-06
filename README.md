@@ -2,6 +2,10 @@
 
 Map of Lyon's bike-sharing stations, with bike reservation.
 
+Built with [Svelte 5](https://svelte.dev/) and [Vite](https://vite.dev/), styled with
+[Tailwind CSS](https://tailwindcss.com/), the map drawn by [Leaflet](https://leafletjs.com/), and
+deployed on [Vercel](https://vercel.com/).
+
 ## Requirements
 
 - [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
@@ -36,7 +40,7 @@ OpenStreetMap shown on the map is required. The public OpenStreetMap tile server
 volunteers for moderate traffic, see their
 [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
-Station data comes the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
+Station data comes from the [Vélo'v open data feed](https://transport.data.gouv.fr/datasets/stations-velov-de-la-metropole-de-lyon-disponibilites-temps-reel)
 of the Métropole de Lyon (GBFS, Licence Ouverte 2.0), which needs no key.
 
 ## Tasks
@@ -114,3 +118,20 @@ release.
    GitHub repository as the Actions secret `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
 The app needs no environment variable: there is nothing to set on Vercel.
+
+## Project structure
+
+| Path             | What it holds                                                               |
+| ---------------- | --------------------------------------------------------------------------- |
+| `src/App.svelte` | The map page, made of the components in `src/components/`                   |
+| `src/app/`       | App logic: station data (`sources/`), map (`maps/`), translations (`i18n/`) |
+| `public/`        | Files served as they are, such as images                                    |
+| `tests/unit/`    | Unit tests (Vitest)                                                         |
+| `tests/e2e/`     | End-to-end tests (Playwright), with stubbed data                            |
+| `tests/smoke/`   | Smoke tests against a deployed site                                         |
+| `.github/`       | CI, smoke tests, releases and Dependabot                                    |
+
+## License
+
+[MIT](LICENSE). Station data: Métropole de Lyon, Licence Ouverte 2.0. Map data: © OpenStreetMap
+contributors, ODbL.
