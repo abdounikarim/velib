@@ -20,6 +20,9 @@ test.describe('Reservation', () => {
     await expect(page.locator('#reservation')).toContainText(
       `Réserver un vélo à la station : ${STATION}`,
     )
+    await expect(page.locator('#simulationNotice')).toHaveText(
+      "Démonstration : cette réservation est simulée. Aucun vélo n'est bloqué pour vous à la station.",
+    )
     await expect(page.locator('#canvas')).toBeVisible()
     await expect(page.locator('#valider')).toHaveText(/Valider la réservation/)
     await expect(page.locator('#deleteCanvas')).toHaveText(/Effacer la signature/)
@@ -72,7 +75,9 @@ test.describe('Reservation', () => {
     await page.locator('#valider').click()
 
     await expect(page.locator('#isReservation')).toHaveText(
-      new RegExp(`^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes$`),
+      new RegExp(
+        `^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes \\(simulation\\)$`,
+      ),
     )
     const storage = await page.evaluate(() => ({ ...sessionStorage }))
     expect(storage.station).toBe(STATION)

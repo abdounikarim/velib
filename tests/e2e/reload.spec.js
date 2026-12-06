@@ -16,7 +16,9 @@ test.describe('Reservation after a page reload', () => {
 
   test('keeps the countdown running', async ({ page }) => {
     await expect(page.locator('#isReservation')).toHaveText(
-      new RegExp(`^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes$`),
+      new RegExp(
+        `^1 réservation à la station : ${STATION} pendant 19 minutes et \\d+ secondes \\(simulation\\)$`,
+      ),
     )
   })
 

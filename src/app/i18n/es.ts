@@ -99,6 +99,10 @@ export const es: Messages = {
   'notice.sign': 'Firme antes de confirmar la reserva',
   'notice.ok': 'Aceptar',
   'reservation.title': 'Reserva',
+  'reservation.simulatedTitle': 'Demostración:',
+  'reservation.simulated':
+    'esta reserva es simulada. No se le guarda ninguna bicicleta en la estación.',
+  'reservation.simulatedShort': 'simulación',
   'reservation.at': 'Reservar una bicicleta en la estación:',
   'reservation.none': 'Ninguna reserva en curso',
   'reservation.running':

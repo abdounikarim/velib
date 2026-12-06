@@ -460,3 +460,12 @@ nav ul a {
   color: inherit;
   cursor: pointer;
 }
+
+/* Says that the reservation is a demonstration. */
+.simulation-notice {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #000;
+  background: rgb(255 255 255 / 0.85);
+  color: #000;
+}

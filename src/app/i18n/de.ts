@@ -101,6 +101,10 @@ export const de: Messages = {
   'notice.sign': 'Bitte unterschreiben Sie, bevor Sie die Reservierung bestätigen',
   'notice.ok': 'OK',
   'reservation.title': 'Reservierung',
+  'reservation.simulatedTitle': 'Demo:',
+  'reservation.simulated':
+    'diese Reservierung ist simuliert. An der Station wird kein Fahrrad für Sie zurückgehalten.',
+  'reservation.simulatedShort': 'Simulation',
   'reservation.at': 'Ein Fahrrad an der Station reservieren:',
   'reservation.none': 'Keine laufende Reservierung',
   'reservation.running':
