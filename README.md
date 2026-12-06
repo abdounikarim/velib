@@ -18,6 +18,12 @@ deployed on [Vercel](https://vercel.com/).
 
 ## Getting started
 
+No Docker or Node on your computer? Open the repository in GitHub Codespaces (**Code > Codespaces >
+Create codespace**) or in VS Code with Dev Containers: `.devcontainer/devcontainer.json` installs
+Node, pnpm, the dependencies and Chromium for the tests. Then run `pnpm dev --host`.
+
+Otherwise, with Docker:
+
 ```sh
 task install
 ```
