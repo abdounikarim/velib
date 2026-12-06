@@ -3,6 +3,8 @@
  * win over Tailwind's layers.
  */
 @import 'tailwindcss';
+/* Noticia Text, served by the site itself rather than by Google Fonts. */
+@import '@fontsource/noticia-text/400.css';
 @import '../css/style.css';
 
 @theme {

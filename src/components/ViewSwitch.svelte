@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte'
   import { tr } from '../app/i18n/reactive.svelte.ts'
   import { ui } from '../app/ui.svelte.ts'
 </script>
@@ -11,7 +12,7 @@
     aria-pressed={ui.view === 'map' ? 'true' : 'false'}
     onclick={() => (ui.view = 'map')}
   >
-    <i aria-hidden="true" class="material-icons">map</i>
+    <Icon name="map" />
     <span>{tr('view.map')}</span>
   </button>
   <button
@@ -21,7 +22,7 @@
     aria-pressed={ui.view === 'list' ? 'true' : 'false'}
     onclick={() => (ui.view = 'list')}
   >
-    <i aria-hidden="true" class="material-icons">list</i>
+    <Icon name="list" />
     <span>{tr('view.list')}</span>
   </button>
 </div>
