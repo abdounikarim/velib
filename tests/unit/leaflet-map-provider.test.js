@@ -21,6 +21,20 @@ describe('LeafletMapProvider markers', () => {
     expect(marker.state).toBe('reserved')
   })
 
+  it('shows the number of available bikes on the pin', () => {
+    const marker = addMarker()
+    marker.setState('green')
+    expect(marker.marker.options.icon.options.html).not.toContain('station-pin-count')
+
+    marker.setCount(7)
+    expect(marker.marker.options.icon.options.html).toContain(
+      '<span class="station-pin-count">7</span>',
+    )
+
+    marker.setState('reserved')
+    expect(marker.marker.options.icon.options.html).toContain('>7</span>')
+  })
+
   it('names the marker after its station, for screen readers', () => {
     const marker = addMarker()
 

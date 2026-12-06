@@ -34,9 +34,22 @@ describe('toStation', () => {
       bike_stands: 17,
       available_bike_stands: 14,
       available_bikes: 3,
+      electric_bikes: null,
       status: 'OPEN',
       last_update: 1795227391000,
     })
+  })
+
+  it('counts the electric bikes when the feed gives the bikes by type', () => {
+    const typed = {
+      ...status,
+      vehicle_types_available: [
+        { vehicle_type_id: 'mechanical', count: 1 },
+        { vehicle_type_id: 'electrical', count: 2 },
+      ],
+    }
+    expect(toStation(info, typed).electric_bikes).toBe(2)
+    expect(toStation(info, { ...status, vehicle_types_available: [] }).electric_bikes).toBe(0)
   })
 
   it('marks a station closed when it is not installed or not renting', () => {

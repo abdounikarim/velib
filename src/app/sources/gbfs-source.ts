@@ -30,6 +30,17 @@ export interface GbfsStationStatus {
   is_installed: boolean
   is_renting: boolean
   last_reported?: number
+  /** GBFS 2.1+: the available bikes by type (Vélo'v: mechanical, electrical). */
+  vehicle_types_available?: { vehicle_type_id: string; count: number }[]
+}
+
+/** The electric bikes among the available ones, or null if the feed does not say. */
+export function electricBikes(status: GbfsStationStatus): number | null {
+  const types = status.vehicle_types_available
+  if (!Array.isArray(types)) return null
+  return types
+    .filter((type) => /elec/i.test(type.vehicle_type_id))
+    .reduce((sum, type) => sum + type.count, 0)
 }
 
 interface GbfsFeed<T> {
@@ -49,6 +60,7 @@ export function toStation(info: GbfsStationInformation, status: GbfsStationStatu
     bike_stands: info.capacity ?? status.num_bikes_available + status.num_docks_available,
     available_bike_stands: status.num_docks_available,
     available_bikes: status.num_bikes_available,
+    electric_bikes: electricBikes(status),
     status: status.is_installed && status.is_renting ? 'OPEN' : 'CLOSED',
     last_update: status.last_reported ? status.last_reported * 1000 : null,
   }

@@ -132,12 +132,31 @@ footer a {
   transform: rotate(-45deg);
   position: relative;
 }
-.station-pin::after {
+.station-pin:empty::after {
   content: '';
   position: absolute;
   inset: 30%;
   border-radius: 50%;
   background: #fff;
+}
+/* The number of available bikes, upright in a white disc: black on white
+   stays readable whatever the pin color. */
+.station-pin-count {
+  position: absolute;
+  inset: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font:
+    bold 11px/1 system-ui,
+    sans-serif;
+  transform: rotate(45deg);
+}
+.marker-reserved .station-pin-count {
+  font-size: 13px;
 }
 .leaflet-marker-icon:focus-visible .station-pin {
   outline: 3px solid #000;
