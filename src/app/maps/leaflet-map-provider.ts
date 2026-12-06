@@ -3,7 +3,6 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import { DivIcon, Map as LeafletMap, Marker, TileLayer, type Layer } from 'leaflet'
 import { MarkerClusterGroup } from 'leaflet.markercluster'
 import { t } from '../i18n/index.ts'
-import { pinColors } from '../station.ts'
 import type { LatLng, MapMarker, MapProvider, MarkerState } from './map-provider.ts'
 
 /** OpenStreetMap tiles: free, no key, attribution required. */
@@ -11,13 +10,12 @@ const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
-/** A pin in the station color, drawn in CSS (see .station-pin). */
+/** A pin in the station color, drawn in CSS (see .station-pin and its data-state). */
 function pinIcon(state: MarkerState): DivIcon {
-  const { background, borderColor } = pinColors(state)
   const size = state === 'reserved' ? 36 : 28
   return new DivIcon({
     className: 'station-marker',
-    html: `<span class="station-pin${state === 'reserved' ? ' marker-reserved' : ''}" data-state="${state}" style="--pin-bg: ${background}; --pin-border: ${borderColor}"></span>`,
+    html: `<span class="station-pin${state === 'reserved' ? ' marker-reserved' : ''}" data-state="${state}"></span>`,
     iconSize: [size, size],
     // The tip of the pin is on the station.
     iconAnchor: [size / 2, size],
