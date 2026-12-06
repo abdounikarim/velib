@@ -16,7 +16,7 @@
 
   // The filters hide the stations that do not pass them.
   $effect(() => {
-    const filtered = ui.filters.bikes || ui.filters.docks
+    const filtered = ui.filters.bikes || ui.filters.docks || ui.filters.favorites
     const pins = ui.visibleMarkers.map((marker) => marker.pin)
     if (filtered || shownFiltered) VelibMap.provider.showOnly(pins)
     shownFiltered = filtered

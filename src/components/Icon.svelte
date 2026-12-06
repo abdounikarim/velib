@@ -14,6 +14,8 @@
   import my_location from '@material-design-icons/svg/filled/my_location.svg?raw'
   import search from '@material-design-icons/svg/filled/search.svg?raw'
   import slideshow from '@material-design-icons/svg/filled/slideshow.svg?raw'
+  import star from '@material-design-icons/svg/filled/star.svg?raw'
+  import star_border from '@material-design-icons/svg/filled/star_border.svg?raw'
 
   const icons = {
     cancel,
@@ -29,6 +31,8 @@
     my_location,
     search,
     slideshow,
+    star,
+    star_border,
   }
 
   /** The inner markup of an icon's SVG file. */

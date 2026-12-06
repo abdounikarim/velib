@@ -48,6 +48,8 @@ export const es: Messages = {
   'filters.legend': 'Mostrar solo las estaciones',
   'filters.bikes': 'con bicicleta',
   'filters.docks': 'con un anclaje libre',
+  'filters.favorites': 'las favoritas',
+  'favorites.toggle': 'Estación favorita',
   'nearby.bike': 'Bicicleta más cercana',
   'nearby.dock': 'Anclaje libre más cercano',
   'nearby.found': '{station}, a {distance} de usted',

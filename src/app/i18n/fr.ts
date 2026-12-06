@@ -46,6 +46,8 @@ export const fr = {
   'filters.legend': 'Afficher seulement les stations',
   'filters.bikes': 'avec un vélo',
   'filters.docks': 'avec une place libre',
+  'filters.favorites': 'les favorites',
+  'favorites.toggle': 'Station favorite',
   'nearby.bike': 'Vélo le plus proche',
   'nearby.dock': 'Place libre la plus proche',
   'nearby.found': '{station}, à {distance} de vous',
