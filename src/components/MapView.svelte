@@ -10,6 +10,17 @@
   onMount(() => {
     VelibMap.initMap(element)
   })
+
+  // Whether the map shows filtered markers, to show them all again after.
+  let shownFiltered = false
+
+  // The filters hide the stations that do not pass them.
+  $effect(() => {
+    const filtered = ui.filters.bikes || ui.filters.docks
+    const pins = ui.visibleMarkers.map((marker) => marker.pin)
+    if (filtered || shownFiltered) VelibMap.provider.showOnly(pins)
+    shownFiltered = filtered
+  })
 </script>
 
 <div

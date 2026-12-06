@@ -6,7 +6,7 @@
 
   // New rows after each refresh or language change, so that every label follows.
   const shown = $derived(
-    filterStations(ui.markers, ui.query).map((marker) => ({
+    filterStations(ui.visibleMarkers, ui.query).map((marker) => ({
       marker,
       label: availabilityLabel(marker, tr),
     })),

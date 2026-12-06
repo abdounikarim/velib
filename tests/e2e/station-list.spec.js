@@ -68,3 +68,21 @@ test.describe('Station list', () => {
     await expect(page.locator('#stations li').first()).toContainText('1 vélo disponible')
   })
 })
+
+test.describe('Filters', () => {
+  test('show only the stations with a bike, or with a free dock', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Liste' }).click()
+    const items = page.locator('#stations li')
+    await expect(items).toHaveCount(4)
+
+    await page.getByLabel('avec un vélo').check()
+    await expect(items).toHaveCount(2)
+    await expect(page.locator('#stations')).not.toContainText('GARE PART-DIEU')
+
+    await page.getByLabel('avec un vélo').uncheck()
+    await page.getByLabel('avec une place libre').check()
+    await expect(items).toHaveCount(3)
+    await expect(page.locator('#stations')).not.toContainText('HOTEL DE VILLE')
+  })
+})

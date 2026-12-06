@@ -80,6 +80,12 @@ export class LeafletMapProvider implements MapProvider {
     this.group = group
   }
 
+  showOnly(markers: MapMarker[]) {
+    if (!this.group) return
+    this.group.clearLayers()
+    this.group.addLayers(markers.map((marker) => (marker as LeafletMapMarker).marker))
+  }
+
   reveal(marker: MapMarker) {
     const { marker: leafletMarker } = marker as LeafletMapMarker
     // The plugin's types follow Leaflet 2, as in cluster().

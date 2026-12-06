@@ -21,6 +21,8 @@ export interface MapProvider {
   addMarker(position: LatLng, title: string): MapMarker
   /** Shows the markers on the map, grouped into clusters. */
   cluster(markers: MapMarker[]): void
+  /** Shows only these markers, among those given to cluster(). */
+  showOnly(markers: MapMarker[]): void
   /** Zooms in until the marker shows outside its cluster, and centers it. */
   reveal(marker: MapMarker): void
 }
