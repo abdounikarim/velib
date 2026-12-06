@@ -19,7 +19,7 @@ test.describe('Language', () => {
     await expect(page).toHaveTitle('Bike booking')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bike booking')
     await expect(page.locator('#isReservation')).toHaveText('No booking in progress')
-    await expect(page.getByRole('button', { name: 'Next slide' })).toBeVisible()
+    await expect(page.getByText('How does it work?')).toBeVisible()
 
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bike booking')
@@ -49,17 +49,17 @@ test.describe('Language', () => {
     )
   })
 
-  for (const [lang, heading, button] of [
-    ['es', 'Reserva de bicicletas', 'Diapositiva siguiente'],
-    ['nl', 'Fietsen reserveren', 'Volgende dia'],
-    ['de', 'Fahrradreservierung', 'Nächste Folie'],
+  for (const [lang, heading, help] of [
+    ['es', 'Reserva de bicicletas', '¿Cómo funciona?'],
+    ['nl', 'Fietsen reserveren', 'Hoe werkt het?'],
+    ['de', 'Fahrradreservierung', 'Wie funktioniert es?'],
   ]) {
     test(`switches the page to ${lang}`, async ({ page }) => {
       await page.getByLabel('Langue').selectOption(lang)
 
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
-      await expect(page.getByRole('button', { name: button })).toBeVisible()
+      await expect(page.getByText(help)).toBeVisible()
     })
   }
 

@@ -1,40 +1,22 @@
 // French texts: the reference catalog. Every other language has the same keys.
 export const fr = {
   'page.title': 'Réservation de vélibs',
-  'nav.slideshow': 'Diaporama',
   'nav.map': 'Carte',
+  'nav.help': 'Aide',
   'nav.menu': 'Menu',
   'nav.closeMenu': 'Fermer le menu',
   'nav.language': 'Langue',
   'nav.skip': 'Aller au contenu',
-  'intro.heading': 'Avant de réserver !',
-  'intro.text': 'Voici les informations concernant notre application de réservation de vélibs :',
-  'intro.tips': 'Quelques informations utiles',
-  'intro.step1': 'Étape 1 : Cliquez sur un regroupement de marqueur',
-  'intro.step2': 'Étape 2 : Choisissez votre station',
-  'intro.step3': 'Étape 3 : Appuyez sur réserver',
-  'intro.step4': 'Étape 4 : Signez et validez',
-  'intro.pickup': 'Vous pouvez récupérer votre vélib',
-  'slideshow.label': "Diaporama : comment utiliser l'application",
-  'slideshow.roledescription': 'carrousel',
-  'slideshow.slides': 'Diapositives',
-  'slideshow.slide': 'diapositive',
-  'slideshow.position': '{n} sur {total}',
-  'slideshow.goTo': 'Diapositive {n}',
-  'slideshow.previous': 'Diapositive précédente',
-  'slideshow.next': 'Diapositive suivante',
-  'slideshow.alt1':
-    'Légende de la carte : regroupements de 1000 stations ou plus en rose, de 100 ou plus en rouge, de 10 ou plus en jaune, de moins de 10 en bleu',
-  'slideshow.alt2':
-    'Légende de la carte : marqueur vert, station ouverte avec vélos disponibles ; bleu, station ouverte sans vélos disponibles ; rouge, station fermée ; turquoise, réservation en cours',
-  'slideshow.alt3':
-    "Carte de la ville avec les stations regroupées : chaque cercle indique le nombre de stations qu'il contient",
-  'slideshow.alt4':
-    'Carte zoomée sur un quartier : chaque marqueur est une station, de la couleur de son état',
-  'slideshow.alt5':
-    "Fiche d'une station : nom, adresse, vélos et emplacements disponibles, station bonus, état, et bouton Réserver",
-  'slideshow.alt6':
-    'Bloc de réservation : zone de signature, boutons Valider la réservation et Effacer la signature',
+  'help.title': 'Comment ça marche ?',
+  'help.step1': "Cherchez une adresse, ou zoomez sur la carte jusqu'aux stations.",
+  'help.step2': 'Touchez une station pour voir ses vélos et ses places libres.',
+  'help.step3': 'Appuyez sur Réserver, signez, puis validez.',
+  'help.step4': 'Le vélo vous attend 20 minutes (réservation simulée).',
+  'help.legend': 'Couleur des stations',
+  'help.green': 'vélos disponibles',
+  'help.blue': 'aucun vélo',
+  'help.red': 'station fermée',
+  'help.reserved': 'votre réservation',
   'data.loading': 'Chargement des stations…',
   'data.stale':
     'La mise à jour des stations a échoué : les données affichées datent de {time}. Nouvel essai dans une minute.',

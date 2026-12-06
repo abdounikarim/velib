@@ -2,40 +2,22 @@ import type { Messages } from './fr.ts'
 
 export const nl: Messages = {
   'page.title': 'Fietsen reserveren',
-  'nav.slideshow': 'Diavoorstelling',
   'nav.map': 'Kaart',
+  'nav.help': 'Hulp',
   'nav.menu': 'Menu',
   'nav.closeMenu': 'Menu sluiten',
   'nav.language': 'Taal',
   'nav.skip': 'Naar de inhoud',
-  'intro.heading': 'Voordat u reserveert!',
-  'intro.text': 'Zo werkt onze app voor het reserveren van fietsen:',
-  'intro.tips': 'Een paar handige tips',
-  'intro.step1': 'Stap 1: Klik op een groep markeringen',
-  'intro.step2': 'Stap 2: Kies uw station',
-  'intro.step3': 'Stap 3: Druk op Reserveren',
-  'intro.step4': 'Stap 4: Onderteken en bevestig',
-  'intro.pickup': 'U kunt uw fiets ophalen',
-  'slideshow.label': 'Diavoorstelling: zo gebruikt u de app',
-  'slideshow.roledescription': 'carrousel',
-  'slideshow.slides': 'Dia’s',
-  'slideshow.slide': 'dia',
-  'slideshow.position': '{n} van {total}',
-  'slideshow.goTo': 'Dia {n}',
-  'slideshow.previous': 'Vorige dia',
-  'slideshow.next': 'Volgende dia',
-  'slideshow.alt1':
-    'Legenda van de kaart: groepen van 1000 stations of meer in roze, van 100 of meer in rood, van 10 of meer in geel, van minder dan 10 in blauw',
-  'slideshow.alt2':
-    'Legenda van de kaart: groene markering, open station met fietsen; blauw, open station zonder fietsen; rood, gesloten station; turquoise, reservering bezig',
-  'slideshow.alt3':
-    'Kaart van de stad met gegroepeerde stations: elke cirkel geeft aan hoeveel stations hij bevat',
-  'slideshow.alt4':
-    'Ingezoomde kaart van een wijk: elke markering is een station, in de kleur van zijn status',
-  'slideshow.alt5':
-    'Stationskaart: naam, adres, beschikbare fietsen en plaatsen, bonusstation, status en knop Reserveren',
-  'slideshow.alt6':
-    'Reserveringsblok: handtekeningvak, knoppen Reservering bevestigen en Handtekening wissen',
+  'help.title': 'Hoe werkt het?',
+  'help.step1': 'Zoek een adres, of zoom in op de kaart tot u de stations ziet.',
+  'help.step2': 'Tik op een station om de fietsen en vrije plaatsen te zien.',
+  'help.step3': 'Druk op Reserveren, onderteken en bevestig.',
+  'help.step4': 'De fiets wacht 20 minuten op u (gesimuleerde reservering).',
+  'help.legend': 'Kleuren van de stations',
+  'help.green': 'fietsen beschikbaar',
+  'help.blue': 'geen fietsen',
+  'help.red': 'station gesloten',
+  'help.reserved': 'uw reservering',
   'data.loading': 'Stations worden geladen…',
   'data.stale':
     'Het bijwerken van de stations is mislukt: de getoonde gegevens zijn van {time}. Nieuwe poging over een minuut.',

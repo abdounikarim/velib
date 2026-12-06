@@ -2,40 +2,22 @@ import type { Messages } from './fr.ts'
 
 export const es: Messages = {
   'page.title': 'Reserva de bicicletas',
-  'nav.slideshow': 'Presentación',
   'nav.map': 'Mapa',
+  'nav.help': 'Ayuda',
   'nav.menu': 'Menú',
   'nav.closeMenu': 'Cerrar el menú',
   'nav.language': 'Idioma',
   'nav.skip': 'Ir al contenido',
-  'intro.heading': '¡Antes de reservar!',
-  'intro.text': 'Así funciona nuestra aplicación de reserva de bicicletas:',
-  'intro.tips': 'Algunos consejos útiles',
-  'intro.step1': 'Paso 1: Haga clic en un grupo de marcadores',
-  'intro.step2': 'Paso 2: Elija su estación',
-  'intro.step3': 'Paso 3: Pulse Reservar',
-  'intro.step4': 'Paso 4: Firme y confirme',
-  'intro.pickup': 'Ya puede recoger su bicicleta',
-  'slideshow.label': 'Presentación: cómo usar la aplicación',
-  'slideshow.roledescription': 'carrusel',
-  'slideshow.slides': 'Diapositivas',
-  'slideshow.slide': 'diapositiva',
-  'slideshow.position': '{n} de {total}',
-  'slideshow.goTo': 'Diapositiva {n}',
-  'slideshow.previous': 'Diapositiva anterior',
-  'slideshow.next': 'Diapositiva siguiente',
-  'slideshow.alt1':
-    'Leyenda del mapa: grupos de 1000 estaciones o más en rosa, de 100 o más en rojo, de 10 o más en amarillo, de menos de 10 en azul',
-  'slideshow.alt2':
-    'Leyenda del mapa: marcador verde, estación abierta con bicicletas; azul, estación abierta sin bicicletas; rojo, estación cerrada; turquesa, reserva en curso',
-  'slideshow.alt3':
-    'Mapa de la ciudad con las estaciones agrupadas: cada círculo indica cuántas estaciones contiene',
-  'slideshow.alt4':
-    'Mapa ampliado de un barrio: cada marcador es una estación, del color de su estado',
-  'slideshow.alt5':
-    'Ficha de una estación: nombre, dirección, bicicletas y anclajes libres, estación bonus, estado y botón Reservar',
-  'slideshow.alt6':
-    'Bloque de reserva: zona de firma, botones Confirmar la reserva y Borrar la firma',
+  'help.title': '¿Cómo funciona?',
+  'help.step1': 'Busque una dirección o acerque el mapa hasta ver las estaciones.',
+  'help.step2': 'Toque una estación para ver sus bicicletas y anclajes libres.',
+  'help.step3': 'Pulse Reservar, firme y confirme.',
+  'help.step4': 'La bicicleta le espera 20 minutos (reserva simulada).',
+  'help.legend': 'Colores de las estaciones',
+  'help.green': 'bicicletas disponibles',
+  'help.blue': 'sin bicicletas',
+  'help.red': 'estación cerrada',
+  'help.reserved': 'su reserva',
   'data.loading': 'Cargando estaciones…',
   'data.stale':
     'La actualización de las estaciones ha fallado: los datos mostrados son de las {time}. Nuevo intento en un minuto.',
