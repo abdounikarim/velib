@@ -118,7 +118,24 @@ footer a {
   }
 }
 
-/* Station pins on the map, in the colors set by --pin-bg and --pin-border. */
+/* Station pins on the map, in the color of their state (set in CSS, not in an
+   inline style, which the Content Security Policy forbids). */
+.station-pin[data-state='green'] {
+  --pin-bg: #00c853;
+  --pin-border: #007e33;
+}
+.station-pin[data-state='blue'] {
+  --pin-bg: #29b6f6;
+  --pin-border: #0277bd;
+}
+.station-pin[data-state='red'] {
+  --pin-bg: #ef5350;
+  --pin-border: #b71c1c;
+}
+.station-pin[data-state='reserved'] {
+  --pin-bg: #7c4dff;
+  --pin-border: #4527a0;
+}
 .station-marker {
   background: none;
   border: none;

@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest'
 import {
   bikesLeftAfterReservation,
   bonusLabel,
-  pinColors,
   remainingTime,
   RESERVATION_DURATION_MS,
   stationColor,
@@ -18,15 +17,6 @@ describe('stationColor', () => {
     [{ status: 'CLOSED', available_bikes: 0 }, 'red'],
   ])('%o is %s', (station, color) => {
     expect(stationColor(station)).toBe(color)
-  })
-})
-
-describe('pinColors', () => {
-  it('gives each state its own color', () => {
-    const backgrounds = ['green', 'blue', 'red', 'reserved'].map(
-      (color) => pinColors(color).background,
-    )
-    expect(new Set(backgrounds).size).toBe(4)
   })
 })
 

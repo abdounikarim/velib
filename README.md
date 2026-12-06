@@ -73,7 +73,9 @@ Every pull request to `dev` runs the checks, the build and all tests on GitHub A
 
 The site is deployed on [Vercel](https://vercel.com/), configured by `vercel.json`: Vercel installs
 the dependencies with the pnpm version pinned in `package.json` (through Corepack), runs
-`pnpm build` and serves `dist/` with a few security headers.
+`pnpm build` and serves `dist/` with a few security headers, among which a strict Content
+Security Policy (`csp.config.js`): no inline script or style, and only the hosts the app needs. The
+preview server sends the same policy, so the end-to-end tests fail on anything it would block.
 
 Every push gets its own deployment:
 

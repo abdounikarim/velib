@@ -63,7 +63,14 @@ export const test = base.extend({
       route.fulfill({ contentType: 'image/png', body: BLANK_TILE }),
     )
     await routeStations(page)
+    // The preview server sends the production Content Security Policy: any
+    // resource it blocks fails the test.
+    const blocked = []
+    page.on('console', (message) => {
+      if (/Content Security Policy/i.test(message.text())) blocked.push(message.text())
+    })
     await use(page)
+    expect(blocked, 'blocked by the Content Security Policy').toEqual([])
   },
 })
 
