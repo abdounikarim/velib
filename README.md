@@ -67,7 +67,13 @@ also run directly.
   Chromium, Firefox, WebKit and two phones, with the map tiles and the station data stubbed. Run
   `pnpm exec playwright install` once to download the browsers.
 
-Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions.
+- Smoke tests: `SMOKE_URL=<site> pnpm test:smoke` (Playwright, `tests/smoke/`). A few checks
+  against a deployed site, with the real Vélo'v feed: the stations show on the map, the legal page
+  is online, the security headers are sent.
+
+Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions. Once
+Vercel has deployed a pull request, `dev` or production, GitHub Actions runs the smoke tests against
+that deployment (`.github/workflows/smoke.yml`): a failure shows on the commit and the pull request.
 
 ## Deployment
 
@@ -89,5 +95,9 @@ Every push gets its own deployment:
 2. In **Settings > Environments > Production**, set the production branch to `production`. No such
    branch exists yet, so nothing goes to production until the release step: `dev` and the pull
    requests only get preview deployments.
+
+3. Vercel protects preview deployments, so the smoke tests need a way in: in **Settings >
+   Deployment Protection > Protection Bypass for Automation**, create a secret, then add it to the
+   GitHub repository as the Actions secret `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
 The app needs no environment variable: there is nothing to set on Vercel.
