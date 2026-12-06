@@ -272,6 +272,38 @@ canvas:focus-visible,
   margin: 2px;
 }
 
+/* The station panel and its reservation block: next to the map on large
+   screens, in a sheet over the full-screen map on phones. */
+.station-sheet {
+  display: contents;
+}
+@media (max-width: 599.98px) {
+  #map {
+    /* The whole screen under the navigation bar. */
+    height: calc(100dvh - 56px);
+  }
+  .station-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    display: block;
+    max-height: 60dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+  }
+  /* Compact, so that more of the map shows above the sheet. */
+  .station-sheet h3 {
+    font-size: 22px;
+    margin: 8px 0;
+  }
+  .station-sheet #infos p {
+    margin: 4px 0;
+    padding: 0;
+  }
+}
+
 /* Navigation bar. */
 nav {
   color: white;

@@ -51,6 +51,12 @@ class Ui {
     this.booking = false
   }
 
+  /** Closes the station panel and its reservation block. */
+  close() {
+    this.selectedId = null
+    this.booking = false
+  }
+
   /** The open station, as a copy, so that its panel follows each refresh. */
   get selected(): StationMarker | null {
     const marker = this.markers.find((m) => m.id === this.selectedId)

@@ -2,12 +2,13 @@
   import Icon from './Icon.svelte'
   import { fade } from 'svelte/transition'
   import { tr } from '../app/i18n/reactive.svelte.ts'
-  import { duration, isNarrowScreen } from '../app/motion.ts'
+  import { duration, isNarrowScreen, reducedMotion } from '../app/motion.ts'
   import { confirmReservation } from '../app/reservation.ts'
   import { scrollToElement } from '../app/dom.ts'
   import { showNotice } from '../app/notice.ts'
   import { stationView } from '../app/station-list.ts'
   import type { StationMarker } from '../app/types.ts'
+  import { ui } from '../app/ui.svelte.ts'
   import Signature from './Signature.svelte'
 
   let { marker }: { marker: StationMarker } = $props()
@@ -21,9 +22,17 @@
     confirmReservation(marker)
   }
 
-  // On small screens, the block is below the map: bring it into view.
+  // On phones, the block opens in the station sheet: bring it into view there.
   function scrollIntoViewOnNarrowScreen(element: HTMLElement) {
-    if (isNarrowScreen()) scrollToElement(element)
+    if (isNarrowScreen()) {
+      element.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' })
+    }
+  }
+
+  // On phones, the sheet closes to show the map; elsewhere, the page scrolls to it.
+  function backToMap() {
+    if (isNarrowScreen()) ui.close()
+    scrollToElement(stationView())
   }
 </script>
 
@@ -62,12 +71,7 @@
     </div>
     <br />
     <div id="backToMap2">
-      <button
-        class="button button-secondary"
-        id="btnback2"
-        type="button"
-        onclick={() => scrollToElement(stationView())}
-      >
+      <button class="button button-secondary" id="btnback2" type="button" onclick={backToMap}>
         <span>{tr('button.back')}</span>
         <Icon name="map" />
       </button>

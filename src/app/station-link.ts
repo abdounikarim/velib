@@ -46,6 +46,13 @@ export function showStationInAddress(id: string) {
   if (location.hash !== hash) history.replaceState(history.state, '', hash)
 }
 
+/** Takes the station off the address bar once its panel is closed. */
+export function clearStationFromAddress() {
+  if (stationIdFromHash(location.hash) !== null) {
+    history.replaceState(history.state, '', location.pathname + location.search)
+  }
+}
+
 /**
  * Shares a station's link: the phone's share sheet where there is one,
  * otherwise a copy to the clipboard. Resolves to what happened.

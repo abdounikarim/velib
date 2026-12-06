@@ -4,7 +4,11 @@
   import { current, tr } from './app/i18n/reactive.svelte.ts'
   import { ui } from './app/ui.svelte.ts'
   import { VelibOpenData } from './app/VelibOpenData.ts'
-  import { openStationFromHash, showStationInAddress } from './app/station-link.ts'
+  import {
+    clearStationFromAddress,
+    openStationFromHash,
+    showStationInAddress,
+  } from './app/station-link.ts'
   import MapView from './components/MapView.svelte'
   import AddressSearch from './components/AddressSearch.svelte'
   import DataStatus from './components/DataStatus.svelte'
@@ -35,8 +39,12 @@
   })
 
   // The address bar links to the open station.
+  // A link opens its station once the data is in: until then, it stays.
+  let hadStation = false
   $effect(() => {
     if (ui.selectedId !== null) showStationInAddress(ui.selectedId)
+    else if (hadStation) clearStationFromAddress()
+    hadStation = ui.selectedId !== null
   })
 
   // The open station, as a copy that follows each refresh.
@@ -59,12 +67,15 @@
     <StationList />
     <MapView narrow={selected !== null} />
     {#if selected}
-      {#key selected.id}
-        <StationPanel marker={selected} />
-      {/key}
-      {#if ui.booking}
-        <ReservationBlock marker={selected} />
-      {/if}
+      <!-- On phones, a sheet over the full-screen map; elsewhere, next to it. -->
+      <div id="stationSheet" class="station-sheet">
+        {#key selected.id}
+          <StationPanel marker={selected} />
+        {/key}
+        {#if ui.booking}
+          <ReservationBlock marker={selected} />
+        {/if}
+      </div>
     {/if}
   </div>
   <br />
