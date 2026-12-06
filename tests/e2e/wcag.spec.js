@@ -17,50 +17,57 @@ async function audit(page) {
   expect(summary).toEqual([])
 }
 
-test.describe('WCAG 2.2 AA audit', () => {
-  test('home page', async ({ page }) => {
-    await page.goto('/')
-    await expect.poll(() => page.evaluate(() => (window.__markers || []).length)).toBeGreaterThan(0)
-    await audit(page)
-  })
+// Light and dark themes (css/style.css) both meet the contrast rules.
+for (const colorScheme of ['light', 'dark']) {
+  test.describe(`WCAG 2.2 AA audit, ${colorScheme} theme`, () => {
+    test.use({ colorScheme })
 
-  test('station panel and reservation block', async ({ page }) => {
-    await page.goto('/')
-    await clickStation(page, STATION)
-    await page.locator('#btnreservation').click()
-    await expect(page.locator('#reservation')).toBeVisible()
-    await page.waitForTimeout(2100)
-    await audit(page)
-  })
+    test('home page', async ({ page }) => {
+      await page.goto('/')
+      await expect
+        .poll(() => page.evaluate(() => (window.__markers || []).length))
+        .toBeGreaterThan(0)
+      await audit(page)
+    })
 
-  test('station list', async ({ page }) => {
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Liste' }).click()
-    await expect(page.locator('#stations li').first()).toBeVisible()
-    await audit(page)
-  })
+    test('station panel and reservation block', async ({ page }) => {
+      await page.goto('/')
+      await clickStation(page, STATION)
+      await page.locator('#btnreservation').click()
+      await expect(page.locator('#reservation')).toBeVisible()
+      await page.waitForTimeout(2100)
+      await audit(page)
+    })
 
-  test('message dialog', async ({ page }) => {
-    await page.goto('/')
-    await clickStation(page, STATION)
-    await page.locator('#btnreservation').click()
-    await page.locator('#valider').click()
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await audit(page)
-  })
+    test('station list', async ({ page }) => {
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Liste' }).click()
+      await expect(page.locator('#stations li').first()).toBeVisible()
+      await audit(page)
+    })
 
-  test('mobile menu', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 700 })
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Menu', exact: true }).click()
-    await audit(page)
-  })
+    test('message dialog', async ({ page }) => {
+      await page.goto('/')
+      await clickStation(page, STATION)
+      await page.locator('#btnreservation').click()
+      await page.locator('#valider').click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await audit(page)
+    })
 
-  test('legal notice', async ({ page }) => {
-    await page.goto('/mentions.html')
-    await audit(page)
+    test('mobile menu', async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 700 })
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Menu', exact: true }).click()
+      await audit(page)
+    })
+
+    test('legal notice', async ({ page }) => {
+      await page.goto('/mentions.html')
+      await audit(page)
+    })
   })
-})
+}
 
 test.describe('Keyboard and pointer alternatives', () => {
   test('a skip link leads to the content', async ({ page }) => {

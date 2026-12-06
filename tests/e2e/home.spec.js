@@ -47,3 +47,12 @@ test('credits the Vélo’v open data feed under its license', async ({ page }) 
   await expect(footer.getByRole('link', { name: "Vélo'v, Métropole de Lyon" })).toBeVisible()
   await expect(footer.getByRole('link', { name: 'Licence Ouverte 2.0' })).toBeVisible()
 })
+
+test('follows the dark theme of the device', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(18, 18, 18)')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).not.toHaveCSS('background-color', 'rgb(18, 18, 18)')
+})
