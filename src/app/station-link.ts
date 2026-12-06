@@ -25,8 +25,11 @@ export function stationHash(id: string): string {
 }
 
 /** The full link to this station, to share. */
-export function stationUrl(id: string, page: Location = location): string {
-  return page.origin + page.pathname + stationHash(id)
+export function stationUrl(
+  id: string,
+  page: Pick<Location, 'origin' | 'pathname' | 'search'> = location,
+): string {
+  return page.origin + page.pathname + page.search + stationHash(id)
 }
 
 /** Opens the station named in the page's hash, once the stations are shown. */

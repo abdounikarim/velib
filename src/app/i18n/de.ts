@@ -7,6 +7,7 @@ export const de: Messages = {
   'nav.menu': 'Menü',
   'nav.closeMenu': 'Menü schließen',
   'nav.language': 'Sprache',
+  'city.label': 'Stadt',
   'nav.skip': 'Zum Inhalt springen',
   'help.title': 'Wie funktioniert es?',
   'help.step1':
@@ -47,9 +48,9 @@ export const de: Messages = {
   'nearby.unavailable':
     'Ihr Standort ist gerade nicht verfügbar. Versuchen Sie es gleich noch einmal.',
   'nearby.none': 'Gerade passt keine Station.',
-  'search.label': 'Adresse in Lyon suchen',
+  'search.label': 'Adresse in {city} suchen',
   'search.submit': 'Suchen',
-  'search.none': 'Keine Adresse im Großraum Lyon gefunden.',
+  'search.none': 'Keine Adresse im Raum {city} gefunden.',
   'search.error': 'Die Adresssuche ist gerade nicht verfügbar.',
   'search.results': {
     one: '{count} Adresse gefunden: wählen Sie sie',

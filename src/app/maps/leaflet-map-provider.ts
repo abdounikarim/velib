@@ -97,6 +97,14 @@ export class LeafletMapProvider implements MapProvider {
     this.group.addLayers(markers.map((marker) => (marker as LeafletMapMarker).marker))
   }
 
+  fitTo(positions: LatLng[]) {
+    if (positions.length === 0) return
+    this.map?.fitBounds(
+      positions.map((p) => [p.lat, p.lng] as [number, number]),
+      { padding: [20, 20], maxZoom: 15 },
+    )
+  }
+
   reveal(marker: MapMarker) {
     const { marker: leafletMarker } = marker as LeafletMapMarker
     // The plugin's types follow Leaflet 2, as in cluster().

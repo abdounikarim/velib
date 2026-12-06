@@ -1,9 +1,7 @@
-// Vercel Function: relays the Vélo'v GBFS feed through Vercel's cache, so that
-// every visitor shares one request to the Métropole de Lyon per minute,
-// instead of each browser asking for it.
-
-/** The Vélo'v GBFS feed (same as LYON_GBFS_URL in src/app/sources/gbfs-source.ts). */
-const UPSTREAM = 'https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov'
+// Vercel Function: relays a city's GBFS feed through Vercel's cache, so that
+// every visitor shares one request to the feed per minute, instead of each
+// browser asking for it. ?city=nantes picks the city (Lyon by default).
+import { CITIES, DEFAULT_CITY } from '../../cities.config.js'
 
 /** How long Vercel's cache keeps each feed, in seconds. */
 export const CACHE_SECONDS = {
@@ -22,8 +20,13 @@ export async function GET(request) {
   if (!seconds) {
     return new Response('Unknown feed', { status: 404 })
   }
+  const cityId = new URL(request.url).searchParams.get('city') ?? DEFAULT_CITY
+  const city = CITIES.find((known) => known.id === cityId)
+  if (!city) {
+    return new Response('Unknown city', { status: 404 })
+  }
   try {
-    const upstream = await fetch(`${UPSTREAM}/${feed}`)
+    const upstream = await fetch(`${city.feed}/${feed}`)
     if (!upstream.ok) throw new Error(`HTTP ${upstream.status}`)
     return new Response(await upstream.text(), {
       headers: {
@@ -35,8 +38,8 @@ export async function GET(request) {
       },
     })
   } catch (error) {
-    console.error(`Vélo'v feed ${feed}:`, error)
-    return new Response('The Vélo’v feed is unavailable', {
+    console.error(`${city.id} feed ${feed}:`, error)
+    return new Response('The bike-share feed is unavailable', {
       status: 502,
       headers: { 'Cache-Control': 'no-store' },
     })

@@ -20,6 +20,29 @@ describe('GET /api/gbfs/:feed', () => {
     expect(response.headers.get('CDN-Cache-Control')).toContain('s-maxage=60')
   })
 
+  it('relays another JCDecaux city from its Cyclocity feed', async () => {
+    const fetch = vi.fn(async () => new Response('{}'))
+    vi.stubGlobal('fetch', fetch)
+
+    await GET(new Request('https://velib.example/api/gbfs/station_status.json?city=nantes'))
+
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.cyclocity.fr/contracts/nantes/gbfs/v2/station_status.json',
+    )
+  })
+
+  it('refuses a city it does not know', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+
+    const response = await GET(
+      new Request('https://velib.example/api/gbfs/station_status.json?city=paris'),
+    )
+
+    expect(response.status).toBe(404)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
   it('keeps the station list longer than the bikes and docks', async () => {
     vi.stubGlobal(
       'fetch',

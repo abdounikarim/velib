@@ -1,5 +1,8 @@
-// Favorite stations, kept in the browser (localStorage) by station id.
-const STORAGE_KEY = 'favorites'
+// Favorite stations, kept in the browser (localStorage) by station id, one
+// list per city: station numbers repeat from one city to the next.
+import { city, isDefaultCity } from './city.ts'
+
+const STORAGE_KEY = isDefaultCity() ? 'favorites' : `favorites:${city.id}`
 
 function load(): string[] {
   try {

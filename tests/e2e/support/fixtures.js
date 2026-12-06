@@ -49,7 +49,9 @@ export function gbfsFeeds(list = stations) {
 /** Serves the given stations from the GBFS feed. */
 export async function routeStations(page, list = stations) {
   const feeds = gbfsFeeds(list)
-  await page.route(`${GBFS_URL}/*.json`, (route) => {
+  // Any city: the relay takes the city as ?city=.
+  const isFeed = (url) => url.pathname.startsWith('/api/gbfs/') && url.pathname.endsWith('.json')
+  await page.route(isFeed, (route) => {
     const name = new URL(route.request().url()).pathname.split('/').pop().replace('.json', '')
     return feeds[name] ? route.fulfill({ json: feeds[name] }) : route.fulfill({ status: 404 })
   })

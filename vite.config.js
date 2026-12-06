@@ -4,7 +4,8 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { nominatimParams } from './api/geocode.js'
+import { GET as gbfs } from './api/gbfs/[feed].js'
+import { GET as geocode } from './api/geocode.js'
 import { CONTENT_SECURITY_POLICY } from './csp.config.js'
 
 // Local HTTPS: certificates created by `pnpm cert` (mkcert), if any.
@@ -16,27 +17,37 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
     }
   : undefined
 
-// On Vercel, the functions in api/ relay the Vélo'v feed and the address
-// search, with a cache. Locally, Vite's proxy does.
-const apiProxy = {
-  '/api/gbfs': {
-    target: 'https://download.data.grandlyon.com',
-    changeOrigin: true,
-    rewrite: (path) => path.replace(/^\/api\/gbfs/, '/files/rdata/jcd_jcdecaux.jcdvelov'),
-  },
-  '/api/geocode': {
-    target: 'https://nominatim.openstreetmap.org',
-    changeOrigin: true,
-    headers: { 'User-Agent': 'velib-lyon/1.0 (development)' },
-    rewrite: (path) => {
-      const params = new URL(path, 'http://localhost').searchParams
-      return `/search?${nominatimParams(params.get('q') ?? '', params.get('lang') ?? 'fr')}`
-    },
-  },
+// On Vercel, the functions in api/ relay the bike-share feeds and the address
+// search, with a cache. Locally, Vite's servers call the same functions.
+const apiFunctions = {
+  '/api/gbfs/': gbfs,
+  '/api/geocode': geocode,
+}
+
+/** @type {import('vite').Connect.NextHandleFunction} */
+async function serveApi(req, res, next) {
+  const route = Object.keys(apiFunctions).find((prefix) => req.url?.startsWith(prefix))
+  if (!route) return next()
+  try {
+    const response = await apiFunctions[route](new Request(`http://localhost${req.url}`))
+    res.statusCode = response.status
+    response.headers.forEach((value, name) => res.setHeader(name, value))
+    res.end(Buffer.from(await response.arrayBuffer()))
+  } catch (error) {
+    next(error)
+  }
+}
+
+/** Serves api/ in development and preview, as Vercel does once deployed. */
+const vercelFunctions = {
+  name: 'vercel-functions',
+  configureServer: (server) => void server.middlewares.use(serveApi),
+  configurePreviewServer: (server) => void server.middlewares.use(serveApi),
 }
 
 export default defineConfig({
   plugins: [
+    vercelFunctions,
     tailwindcss(),
     svelte(),
     // A service worker keeps the app and the last stations for offline use.
@@ -74,11 +85,10 @@ export default defineConfig({
       },
     }),
   ],
-  server: { https, proxy: apiProxy },
+  server: { https },
   // The tests run the preview server over plain HTTP.
   preview: {
     https: false,
-    proxy: apiProxy,
     // The production policy, so that the tests catch what it would block.
     headers: { 'Content-Security-Policy': CONTENT_SECURITY_POLICY },
   },

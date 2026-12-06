@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { city } from '../app/city.ts'
   import { searchAddress, type Place } from '../app/geocode.ts'
   import { language, locale } from '../app/i18n/index.ts'
   import { current, tr } from '../app/i18n/reactive.svelte.ts'
@@ -49,7 +50,7 @@
 </script>
 
 <form class="col-span-12 mb-2 px-3" role="search" onsubmit={search}>
-  <label for="addressSearch">{tr('search.label')}</label>
+  <label for="addressSearch">{tr('search.label', { city: city.name })}</label>
   <div class="flex flex-wrap gap-2">
     <input
       id="addressSearch"
@@ -68,7 +69,7 @@
     {#if failed}
       <p>{tr('search.error')}</p>
     {:else if places && places.length === 0}
-      <p>{tr('search.none')}</p>
+      <p>{tr('search.none', { city: city.name })}</p>
     {:else if places}
       <p>{tr('search.results', { count: places.length })}</p>
       <ul id="addressResults" class="station-items">
