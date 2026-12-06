@@ -12,6 +12,7 @@
   import map from '@material-design-icons/svg/filled/map.svg?raw'
   import menu from '@material-design-icons/svg/filled/menu.svg?raw'
   import my_location from '@material-design-icons/svg/filled/my_location.svg?raw'
+  import search from '@material-design-icons/svg/filled/search.svg?raw'
   import slideshow from '@material-design-icons/svg/filled/slideshow.svg?raw'
 
   const icons = {
@@ -26,6 +27,7 @@
     map,
     menu,
     my_location,
+    search,
     slideshow,
   }
 
