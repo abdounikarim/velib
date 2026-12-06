@@ -13,4 +13,8 @@
     <input id="filterDocks" type="checkbox" bind:checked={ui.filters.docks} />
     {tr('filters.docks')}
   </label>
+  <label>
+    <input id="filterFavorites" type="checkbox" bind:checked={ui.filters.favorites} />
+    {tr('filters.favorites')}
+  </label>
 </fieldset>

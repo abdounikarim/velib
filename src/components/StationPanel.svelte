@@ -9,6 +9,7 @@
   import { stationView } from '../app/station-list.ts'
   import type { StationMarker } from '../app/types.ts'
   import { ui } from '../app/ui.svelte.ts'
+  import { favorites } from '../app/favorites.svelte.ts'
 
   let { marker }: { marker: StationMarker } = $props()
 
@@ -48,7 +49,19 @@
   in:fade={{ duration: duration(2000) }}
   {@attach scrollIntoViewOnNarrowScreen}
 >
-  <h3>{tr('panel.title')}</h3>
+  <div class="flex items-start justify-between gap-2">
+    <h3>{tr('panel.title')}</h3>
+    <button
+      id="favorite"
+      class="favorite-toggle"
+      type="button"
+      aria-pressed={favorites.has(marker.id) ? 'true' : 'false'}
+      aria-label={tr('favorites.toggle')}
+      onclick={() => favorites.toggle(marker.id)}
+    >
+      <Icon name={favorites.has(marker.id) ? 'star' : 'star_border'} />
+    </button>
+  </div>
   {@render row(tr('panel.name'), marker.name)}
   {@render row(tr('panel.address'), marker.address)}
   {@render row(tr('panel.bikes'), bikes, 'available_bike')}
