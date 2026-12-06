@@ -46,6 +46,7 @@ export const nl: Messages = {
   'view.map': 'Kaart',
   'view.list': 'Lijst',
   'nearby.bike': 'Dichtstbijzijnde fiets',
+  'nearby.dock': 'Dichtstbijzijnde vrije plek',
   'nearby.found': '{station}, op {distance} van u',
   'nearby.denied':
     'Sta locatietoegang toe in uw browser om het dichtstbijzijnde station te vinden.',

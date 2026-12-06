@@ -8,6 +8,7 @@
   import close from '@material-design-icons/svg/filled/close.svg?raw'
   import directions_bike from '@material-design-icons/svg/filled/directions_bike.svg?raw'
   import list from '@material-design-icons/svg/filled/list.svg?raw'
+  import local_parking from '@material-design-icons/svg/filled/local_parking.svg?raw'
   import map from '@material-design-icons/svg/filled/map.svg?raw'
   import menu from '@material-design-icons/svg/filled/menu.svg?raw'
   import my_location from '@material-design-icons/svg/filled/my_location.svg?raw'
@@ -21,6 +22,7 @@
     close,
     directions_bike,
     list,
+    local_parking,
     map,
     menu,
     my_location,

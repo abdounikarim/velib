@@ -36,6 +36,15 @@ describe('nearestStation', () => {
     expect(nearestStation(markers, PART_DIEU, 'bike')?.marker.name).toBe('Bellecour')
   })
 
+  it('finds the nearest free dock, even at a station without a bike', () => {
+    expect(nearestStation(markers, PART_DIEU, 'dock')?.marker.name).toBe('Part-Dieu')
+    const full = markers.map((m) => ({
+      ...m,
+      available_bike_stands: m.name === 'Part-Dieu' ? 0 : 3,
+    }))
+    expect(nearestStation(full, PART_DIEU, 'dock')?.marker.name).toBe('Bellecour')
+  })
+
   it('gives the distance to it', () => {
     expect(nearestStation(markers, BELLECOUR, 'bike')?.meters).toBe(0)
   })

@@ -46,6 +46,7 @@ export const de: Messages = {
   'view.map': 'Karte',
   'view.list': 'Liste',
   'nearby.bike': 'Nächstes Fahrrad',
+  'nearby.dock': 'Nächster freier Stellplatz',
   'nearby.found': '{station}, {distance} von Ihnen entfernt',
   'nearby.denied':
     'Erlauben Sie den Standortzugriff in Ihrem Browser, um die nächste Station zu finden.',
