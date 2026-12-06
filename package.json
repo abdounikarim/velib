@@ -49,6 +49,7 @@
   "dependencies": {
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^2.0.0",
+    "signature_pad": "^5.1.8",
     "svelte": "^5.60.2"
   },
   "simple-git-hooks": {

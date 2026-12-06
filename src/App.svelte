@@ -4,10 +4,16 @@
   import { ui } from './app/ui.svelte.ts'
   import DataStatus from './components/DataStatus.svelte'
   import Nav from './components/Nav.svelte'
+  import ReservationBlock from './components/ReservationBlock.svelte'
+  import ReservationStatus from './components/ReservationStatus.svelte'
+  import StationPanel from './components/StationPanel.svelte'
   import Notice from './components/Notice.svelte'
   import Slideshow from './components/Slideshow.svelte'
   import StationList from './components/StationList.svelte'
   import ViewSwitch from './components/ViewSwitch.svelte'
+
+  // The open station, as a copy that follows each refresh.
+  const selected = $derived(ui.selected)
 </script>
 
 <a href="#main" class="skip-link" data-i18n="nav.skip">Aller au contenu</a>
@@ -42,16 +48,26 @@
     <DataStatus />
     <ViewSwitch />
     <StationList />
-    <div id="map" class="station-view col-span-12" hidden={ui.view !== 'map'}></div>
+    <div
+      id="map"
+      class={['station-view col-span-12', selected && 'lg:col-span-8 xl:col-span-9']}
+      hidden={ui.view !== 'map'}
+    ></div>
+    {#if selected}
+      {#key selected.id}
+        <StationPanel marker={selected} />
+      {/key}
+      {#if ui.booking}
+        <ReservationBlock marker={selected} />
+      {/if}
+    {/if}
   </div>
   <br />
 </main>
 <footer class="page-footer bg-brand-strong text-center">
   <div class="page-container">
     <div class="mb-5">
-      <p id="isReservation" class="text-white" data-i18n="reservation.none">
-        Aucune réservation en cours
-      </p>
+      <ReservationStatus />
     </div>
   </div>
   <div class="footer-copyright">
