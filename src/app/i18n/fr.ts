@@ -40,6 +40,7 @@ export const fr = {
     'La mise à jour des stations a échoué : les données affichées datent de {time}. Nouvel essai dans une minute.',
   'data.error': 'Impossible de charger les stations. Vérifiez votre connexion, puis réessayez.',
   'data.retry': 'Réessayer',
+  'data.offline': 'Vous êtes hors ligne : la carte montre les dernières données connues.',
   'view.group': 'Affichage des stations',
   'view.map': 'Carte',
   'view.list': 'Liste',

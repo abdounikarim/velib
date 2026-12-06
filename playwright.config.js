@@ -12,6 +12,9 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // A French browser: the app starts in the browser's language.
     locale: 'fr-FR',
+    // The service worker would answer the app's requests before the test
+    // stubs: tests/e2e/pwa.spec.js turns it on to check it.
+    serviceWorkers: 'block',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
