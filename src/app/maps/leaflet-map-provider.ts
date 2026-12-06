@@ -48,6 +48,7 @@ export class LeafletMapMarker implements MapMarker {
 /** Leaflet with OpenStreetMap tiles and marker clustering: no API key. */
 export class LeafletMapProvider implements MapProvider {
   private map: LeafletMap | null = null
+  private group: MarkerClusterGroup | null = null
 
   async load(element: HTMLElement, options: { center: LatLng; zoom: number }) {
     this.map = new LeafletMap(element, {
@@ -76,5 +77,15 @@ export class LeafletMapProvider implements MapProvider {
     group.addLayers(markers.map((marker) => (marker as LeafletMapMarker).marker))
     // The plugin's types follow Leaflet 2: at run time it works with Leaflet 1.9 too.
     this.map.addLayer(group as unknown as Layer)
+    this.group = group
+  }
+
+  reveal(marker: MapMarker) {
+    const { marker: leafletMarker } = marker as LeafletMapMarker
+    // The plugin's types follow Leaflet 2, as in cluster().
+    const layer = leafletMarker as unknown as Parameters<MarkerClusterGroup['zoomToShowLayer']>[0]
+    this.group?.zoomToShowLayer(layer, () => {
+      this.map?.panTo(leafletMarker.getLatLng())
+    })
   }
 }

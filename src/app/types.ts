@@ -23,6 +23,7 @@ export type StationColor = 'green' | 'blue' | 'red'
 export interface StationMarker {
   /** Its marker on the map. */
   pin: MapMarker
+  position: Station['position']
   address: string
   available_bike_stands: number
   available_bikes: number

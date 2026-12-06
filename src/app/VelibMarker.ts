@@ -26,6 +26,7 @@ export const VelibMarker = {
     state.stations.forEach((s) => {
       const marker: StationMarker = {
         pin: VelibMap.provider.addMarker(s.position, s.name),
+        position: s.position,
         address: s.address,
         available_bike_stands: s.available_bike_stands,
         available_bikes: s.available_bikes,

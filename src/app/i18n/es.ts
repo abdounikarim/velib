@@ -45,6 +45,12 @@ export const es: Messages = {
   'view.group': 'Visualización de las estaciones',
   'view.map': 'Mapa',
   'view.list': 'Lista',
+  'nearby.bike': 'Bicicleta más cercana',
+  'nearby.found': '{station}, a {distance} de usted',
+  'nearby.denied': 'Permita la ubicación en su navegador para encontrar la estación más cercana.',
+  'nearby.unavailable':
+    'No es posible localizarle en este momento. Inténtelo de nuevo en un instante.',
+  'nearby.none': 'Ninguna estación es adecuada en este momento.',
   'list.title': 'Lista de estaciones',
   'list.search': 'Buscar una estación (nombre o dirección)',
   'list.count': { one: '{count} estación', other: '{count} estaciones' },

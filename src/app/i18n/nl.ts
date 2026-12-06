@@ -45,6 +45,12 @@ export const nl: Messages = {
   'view.group': 'Weergave van de stations',
   'view.map': 'Kaart',
   'view.list': 'Lijst',
+  'nearby.bike': 'Dichtstbijzijnde fiets',
+  'nearby.found': '{station}, op {distance} van u',
+  'nearby.denied':
+    'Sta locatietoegang toe in uw browser om het dichtstbijzijnde station te vinden.',
+  'nearby.unavailable': 'Uw locatie is nu niet beschikbaar. Probeer het zo opnieuw.',
+  'nearby.none': 'Er is nu geen geschikt station.',
   'list.title': 'Lijst van stations',
   'list.search': 'Zoek een station (naam of adres)',
   'list.count': { one: '{count} station', other: '{count} stations' },
