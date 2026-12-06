@@ -22,7 +22,7 @@ export const VelibOpenData = {
     ui.status = 'ready'
     ui.lastUpdate = Date.now()
     // Markers need the map: create them once it is ready (B18).
-    await VelibMap.initMap()
+    await VelibMap.ready
     VelibMarker.initMarkers()
     ui.show(VelibMarker.locations)
     VelibOpenData.startAutoRefresh()
