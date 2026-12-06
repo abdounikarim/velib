@@ -81,15 +81,33 @@ the dependencies with the pnpm version pinned in `package.json` (through Corepac
 Every push gets its own deployment:
 
 - each pull request gets a preview URL, posted on the pull request;
-- `dev` is the pre-production: its deployment is always at the same branch URL.
+- `dev` is the pre-production: its deployment is always at the same branch URL;
+- `production` is the production site: only a version tag moves it (see below).
+
+### Release to production
+
+Production gets a version that pre-production has run: tag a commit of `dev` and push the tag.
+
+```sh
+git switch dev && git pull
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The Release workflow (`.github/workflows/release.yml`) checks that the tag is on `dev`, moves the
+`production` branch to it and publishes the release notes on GitHub. Vercel then deploys
+`production`, and the smoke tests run against it.
+
+To roll back, run the Release workflow by hand (**Actions > Release > Run workflow**) with an earlier
+tag, for instance `v0.1.0`. Vercel's **Instant Rollback** works too, for an emergency, until the next
+release.
 
 ### Set up the Vercel project (once)
 
 1. On Vercel, **Add New… > Project** and import this GitHub repository. Vercel detects Vite and
    reads `vercel.json`: keep the defaults.
-2. In **Settings > Environments > Production**, set the production branch to `production`. No such
-   branch exists yet, so nothing goes to production until the release step: `dev` and the pull
-   requests only get preview deployments.
+2. In **Settings > Environments > Production**, set the production branch to `production`. The
+   first release creates that branch: until then, nothing goes to production.
 
 3. Vercel protects preview deployments, so the smoke tests need a way in: in **Settings >
    Deployment Protection > Protection Bypass for Automation**, create a secret, then add it to the
