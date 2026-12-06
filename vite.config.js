@@ -47,5 +47,6 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.js'],
     // A browser-like window and document for the app modules.
     environment: 'happy-dom',
+    setupFiles: ['tests/unit/setup.js'],
   },
 })

@@ -73,3 +73,14 @@ test.describe('Language', () => {
     await expect(page.locator('#infos')).toHaveCount(1)
   })
 })
+
+test.describe('Language on a first visit', () => {
+  test.use({ locale: 'de-DE' })
+
+  test("follows the browser's language", async ({ page }) => {
+    await page.goto('/')
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+    await expect(page.getByLabel('Sprache')).toHaveValue('de')
+  })
+})
