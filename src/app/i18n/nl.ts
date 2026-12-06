@@ -99,6 +99,10 @@ export const nl: Messages = {
   'notice.sign': 'Onderteken eerst voordat u de reservering bevestigt',
   'notice.ok': 'OK',
   'reservation.title': 'Reservering',
+  'reservation.simulatedTitle': 'Demo:',
+  'reservation.simulated':
+    'deze reservering is gesimuleerd. Er wordt geen fiets voor u vastgehouden in het station.',
+  'reservation.simulatedShort': 'simulatie',
   'reservation.at': 'Een fiets reserveren bij het station:',
   'reservation.none': 'Geen reservering bezig',
   'reservation.running':
