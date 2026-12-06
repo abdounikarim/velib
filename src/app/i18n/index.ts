@@ -110,22 +110,15 @@ export function setLanguage(next: Language) {
   for (const listener of listeners) listener()
 }
 
-/** Fills the language menu and translates the page in the stored language. */
-export function initLanguage(select: HTMLSelectElement | null) {
-  if (select) {
-    select.replaceChildren(
-      ...Object.entries(LANGUAGES).map(([code, name]) => {
-        const option = document.createElement('option')
-        option.value = code
-        option.text = `${FLAGS[code as Language]} ${name}`
-        option.selected = code === current
-        option.lang = code
-        return option
-      }),
-    )
-    select.addEventListener('change', () => {
-      if (isLanguage(select.value)) setLanguage(select.value)
-    })
-  }
+/** The language menu's options: each language with its flag and its own name. */
+export function languageOptions(): Array<{ code: Language; label: string }> {
+  return Object.entries(LANGUAGES).map(([code, name]) => ({
+    code: code as Language,
+    label: `${FLAGS[code as Language]} ${name}`,
+  }))
+}
+
+/** Translates the page in the stored language. */
+export function initLanguage() {
   translatePage()
 }

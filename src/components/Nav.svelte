@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tr } from '../app/i18n/reactive.svelte.ts'
+  import LanguageSelect from './LanguageSelect.svelte'
 
   // The mobile menu: a button opens the links in a modal panel (B16).
   let menu: HTMLDialogElement
@@ -51,8 +52,7 @@
       {@render links()}
     </ul>
     <div class="ml-auto flex items-center lg:ml-4">
-      <label for="language" class="sr-only">{tr('nav.language')}</label>
-      <select id="language" class="language-select"></select>
+      <LanguageSelect />
     </div>
   </div>
 </nav>
