@@ -81,11 +81,13 @@ also run directly.
   Chromium, Firefox, WebKit and two phones, with the map tiles and the station data stubbed. Run
   `pnpm exec playwright install` once to download the browsers.
 
+- Size budget: `pnpm size`, after `pnpm build`. It fails when the gzipped JavaScript or CSS the
+  browser loads first goes over its budget (`scripts/check-size.js`); Sentry is left out.
 - Smoke tests: `SMOKE_URL=<site> pnpm test:smoke` (Playwright, `tests/smoke/`). A few checks
   against a deployed site, with the real Vélo'v feed: the stations show on the map, the legal page
   is online, the security headers are sent.
 
-Every pull request to `dev` runs the checks, the build and all tests on GitHub Actions, and CodeQL
+Every pull request to `dev` runs the checks, the build, the size budget and all tests on GitHub Actions, and CodeQL
 looks for security flaws in the code. OpenSSF Scorecard rates the repository's security practices
 each week. The workflows pin each action to a commit, which Dependabot keeps up to date. Once
 Vercel has deployed a pull request, `dev` or production, GitHub Actions runs the smoke tests against
