@@ -83,6 +83,14 @@
   {@render row(tr('panel.name'), marker.name)}
   {@render row(tr('panel.address'), marker.address)}
   {@render row(tr('panel.bikes'), bikes, 'available_bike')}
+  {#if marker.electric_bikes !== null && marker.available_bikes > 0}
+    {@render row(tr('panel.electric'), marker.electric_bikes, 'electric_bikes')}
+    {@render row(
+      tr('panel.mechanical'),
+      Math.max(0, marker.available_bikes - marker.electric_bikes),
+      'mechanical_bikes',
+    )}
+  {/if}
   {@render row(tr('panel.stands'), marker.available_bike_stands)}
   {@render row(tr('panel.capacity'), marker.bike_stands)}
   {@render row(tr('panel.bonus'), tr(marker.bonus ? 'panel.yes' : 'panel.no'))}

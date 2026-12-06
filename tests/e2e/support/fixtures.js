@@ -32,6 +32,15 @@ export function gbfsFeeds(list = stations) {
         is_renting: s.status === 'OPEN',
         is_returning: s.status === 'OPEN',
         last_reported: Math.floor(s.last_update / 1000),
+        // Bikes by type, for the stations that give them.
+        ...(s.electric_bikes === undefined
+          ? {}
+          : {
+              vehicle_types_available: [
+                { vehicle_type_id: 'mechanical', count: s.available_bikes - s.electric_bikes },
+                { vehicle_type_id: 'electrical', count: s.electric_bikes },
+              ],
+            }),
       })),
     ),
   }

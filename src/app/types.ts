@@ -12,6 +12,8 @@ export interface Station {
   bike_stands: number
   available_bike_stands: number
   available_bikes: number
+  /** Electric bikes among the available ones, when the feed tells them apart. */
+  electric_bikes: number | null
   status: 'OPEN' | 'CLOSED'
   last_update: number | null
 }
@@ -27,6 +29,7 @@ export interface StationMarker {
   address: string
   available_bike_stands: number
   available_bikes: number
+  electric_bikes: Station['electric_bikes']
   bike_stands: number
   bonus: boolean
   name: string

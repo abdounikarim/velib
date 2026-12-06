@@ -11,6 +11,8 @@ export type MarkerState = 'green' | 'blue' | 'red' | 'reserved'
 /** A marker on the map. */
 export interface MapMarker {
   setState(state: MarkerState): void
+  /** Shows the number of available bikes on the pin. */
+  setCount(count: number): void
   onClick(handler: () => void): void
 }
 

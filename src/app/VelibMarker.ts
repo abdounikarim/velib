@@ -9,6 +9,7 @@ export const VelibMarker = {
   /** Shows the marker as reserved (bigger, other color, bouncing) or not. */
   setReserved(marker: StationMarker, reserved: boolean) {
     marker.pin.setState(reserved ? 'reserved' : marker.bgcolor)
+    marker.pin.setCount(marker.available_bikes)
   },
   check(marker: StationMarker) {
     if (state.isReserved(marker.name)) {
@@ -30,6 +31,7 @@ export const VelibMarker = {
         address: s.address,
         available_bike_stands: s.available_bike_stands,
         available_bikes: s.available_bikes,
+        electric_bikes: s.electric_bikes,
         bike_stands: s.bike_stands,
         bonus: s.bonus,
         name: s.name,
@@ -54,6 +56,7 @@ export const VelibMarker = {
       marker.address = s.address
       marker.available_bike_stands = s.available_bike_stands
       marker.available_bikes = s.available_bikes
+      marker.electric_bikes = s.electric_bikes
       marker.bike_stands = s.bike_stands
       marker.bonus = s.bonus
       marker.status = s.status

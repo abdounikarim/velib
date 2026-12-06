@@ -49,8 +49,13 @@ export function passesFilters(
 /** What the list says about a station's bikes and stands. */
 export function availabilityLabel(marker: StationMarker, translate: typeof t = t): string {
   if (marker.bgcolor === 'red') return translate('panel.closed')
+  const electric =
+    marker.electric_bikes === null || marker.available_bikes === 0
+      ? ''
+      : ` (${translate('list.electric', { count: marker.electric_bikes })})`
   return (
     translate('list.bikes', { count: marker.available_bikes }) +
+    electric +
     ', ' +
     translate('list.stands', { count: marker.available_bike_stands })
   )

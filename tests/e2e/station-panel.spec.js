@@ -125,3 +125,25 @@ test.describe('Unavailable booking buttons', () => {
     await expect(page.locator('#reservation')).toHaveCount(1)
   })
 })
+
+test.describe('Electric bikes', () => {
+  test('are told apart in the panel, the list and on the pin', async ({ page }) => {
+    await page.goto('/')
+    await clickStation(page, '10004 - OPERA')
+
+    await expect(page.locator('#electric_bikes')).toHaveText('3')
+    await expect(page.locator('#mechanical_bikes')).toHaveText('5')
+    const pinCount = () =>
+      page.evaluate(
+        () =>
+          window.__markers.find((m) => m.title === '10004 - OPERA').marker.options.icon.options
+            .html,
+      )
+    expect(await pinCount()).toContain('<span class="station-pin-count">8</span>')
+
+    await page.getByRole('button', { name: 'Liste' }).click()
+    await expect(page.locator('#stations')).toContainText(
+      '8 vélos disponibles (dont 3 électriques), 8 places libres',
+    )
+  })
+})

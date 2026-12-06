@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest'
 import { VelibMarker } from '../../src/app/VelibMarker.ts'
 
 function stationMarker(name, bgcolor) {
-  return { name, bgcolor, pin: { setState: vi.fn(), onClick: vi.fn() } }
+  return { name, bgcolor, pin: { setState: vi.fn(), setCount: vi.fn(), onClick: vi.fn() } }
 }
 
 describe('VelibMarker.setReserved', () => {

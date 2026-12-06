@@ -10,12 +10,16 @@ const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
-/** A pin in the station color, drawn in CSS (see .station-pin and its data-state). */
-function pinIcon(state: MarkerState): DivIcon {
+/**
+ * A pin in the station color, drawn in CSS (see .station-pin and its
+ * data-state), with the number of available bikes in it.
+ */
+function pinIcon(state: MarkerState, count: number | null): DivIcon {
   const size = state === 'reserved' ? 36 : 28
+  const label = count === null ? '' : `<span class="station-pin-count">${count}</span>`
   return new DivIcon({
     className: 'station-marker',
-    html: `<span class="station-pin${state === 'reserved' ? ' marker-reserved' : ''}" data-state="${state}"></span>`,
+    html: `<span class="station-pin${state === 'reserved' ? ' marker-reserved' : ''}" data-state="${state}">${label}</span>`,
     iconSize: [size, size],
     // The tip of the pin is on the station.
     iconAnchor: [size / 2, size],
@@ -25,6 +29,7 @@ function pinIcon(state: MarkerState): DivIcon {
 export class LeafletMapMarker implements MapMarker {
   readonly marker: Marker
   state: MarkerState | null = null
+  count: number | null = null
 
   constructor(
     position: LatLng,
@@ -37,7 +42,13 @@ export class LeafletMapMarker implements MapMarker {
   /** The reserved station gets a bigger pin that bounces. */
   setState(state: MarkerState) {
     this.state = state
-    this.marker.setIcon(pinIcon(state))
+    this.marker.setIcon(pinIcon(state, this.count))
+  }
+
+  setCount(count: number) {
+    if (count === this.count) return
+    this.count = Math.max(0, Math.floor(count))
+    if (this.state !== null) this.marker.setIcon(pinIcon(this.state, this.count))
   }
 
   onClick(handler: () => void) {

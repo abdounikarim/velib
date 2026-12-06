@@ -10,6 +10,7 @@ const marker = (name, address, extra = {}) => ({
   name,
   address,
   available_bikes: 2,
+  electric_bikes: null,
   available_bike_stands: 1,
   bgcolor: 'green',
   ...extra,
@@ -49,6 +50,15 @@ describe('availabilityLabel', () => {
     expect(
       availabilityLabel(marker('A', '', { available_bikes: 1, available_bike_stands: 0 })),
     ).toBe('1 vélo disponible, 0 place libre')
+  })
+
+  it('tells the electric bikes apart when the feed does', () => {
+    expect(availabilityLabel(marker('A', '', { electric_bikes: 1 }))).toBe(
+      '2 vélos disponibles (dont 1 électrique), 1 place libre',
+    )
+    expect(availabilityLabel(marker('A', '', { available_bikes: 0, electric_bikes: 0 }))).toBe(
+      '0 vélo disponible, 1 place libre',
+    )
   })
 
   it('says when the station is closed', () => {
