@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest'
-import { GbfsSource, LYON_GBFS_URL, toStation } from '../../src/app/sources/gbfs-source.ts'
+import { GbfsSource, GBFS_RELAY_URL, toStation } from '../../src/app/sources/gbfs-source.ts'
 
 const info = {
   station_id: '1024',
@@ -73,8 +73,8 @@ describe('GbfsSource', () => {
 
     const stations = await new GbfsSource().fetchStations()
 
-    expect(fetch).toHaveBeenCalledWith(`${LYON_GBFS_URL}/station_information.json`)
-    expect(fetch).toHaveBeenCalledWith(`${LYON_GBFS_URL}/station_status.json`)
+    expect(fetch).toHaveBeenCalledWith(`${GBFS_RELAY_URL}/station_information.json`)
+    expect(fetch).toHaveBeenCalledWith(`${GBFS_RELAY_URL}/station_status.json`)
     expect(stations.map((station) => station.name)).toEqual(['ROUVILLE'])
   })
 
