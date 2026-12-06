@@ -6,7 +6,8 @@ export const stations = JSON.parse(
 )
 
 /** Base URL of the Vélo'v GBFS feed, the default station source. */
-export const GBFS_URL = 'https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov'
+/** The app reads the Vélo'v feed through the site's relay (api/gbfs/). */
+export const GBFS_URL = '**/api/gbfs'
 
 /** The test stations as the GBFS station_information and station_status feeds give them. */
 export function gbfsFeeds(list = stations) {
