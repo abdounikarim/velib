@@ -52,8 +52,22 @@ test.describe('Map', () => {
     await map.scrollIntoViewIfNeeded()
     await settled()
     const pin = map.locator('.station-pin').first()
+    // What the map shows, to explain a failure.
+    const state = () =>
+      page.evaluate(() => {
+        const leaflet = window.__map
+        const box = document.getElementById('map').getBoundingClientRect()
+        return JSON.stringify({
+          size: leaflet.getSize(),
+          box: [box.width, box.height],
+          zoom: leaflet.getZoom(),
+          center: leaflet.getCenter(),
+        })
+      })
     while ((await pin.count()) === 0) {
-      await click(map.locator('.marker-cluster').first())
+      const cluster = map.locator('.marker-cluster').first()
+      await expect(cluster, `no cluster on the map: ${await state()}`).toBeAttached()
+      await click(cluster)
     }
     await click(pin)
 
