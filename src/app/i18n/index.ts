@@ -39,17 +39,32 @@ function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && value in LANGUAGES
 }
 
-function storedLanguage(): Language {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (isLanguage(stored)) return stored
-  } catch {
-    // Storage may be unavailable: fall back to French.
+/**
+ * The language to start in: the one users chose, else the first of their
+ * browser's languages that the app speaks, else French.
+ */
+export function initialLanguage(
+  stored: string | null,
+  browserLanguages: readonly string[],
+): Language {
+  if (isLanguage(stored)) return stored
+  for (const tag of browserLanguages) {
+    const code = tag.split('-')[0].toLowerCase()
+    if (isLanguage(code)) return code
   }
   return 'fr'
 }
 
-let current: Language = storedLanguage()
+function storedLanguage(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    // Storage may be unavailable: the browser's languages decide.
+    return null
+  }
+}
+
+let current: Language = initialLanguage(storedLanguage(), globalThis.navigator?.languages ?? [])
 const listeners: Array<() => void> = []
 
 export function language(): Language {
