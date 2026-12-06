@@ -21,6 +21,21 @@ export const de: Messages = {
     'Der Link kann gerade nicht gesendet werden. Versuchen Sie es gleich noch einmal.',
   'account.signedIn': 'Angemeldet als {email}',
   'account.signOut': 'Abmelden',
+  'member.favorites': 'Meine Lieblingsstationen in {city}',
+  'member.noFavorites': 'Noch keine Lieblingsstation: Tippen Sie auf den Stern einer Station.',
+  'member.preferences': 'Meine Einstellungen',
+  'member.preferencesText':
+    'Ihre Sprache und Ihre Stadt werden mit Ihrem Konto gespeichert und begleiten Sie auf Ihren anderen Geräten.',
+  'member.reservations': 'Meine Reservierungen',
+  'member.noReservations': 'Noch keine Reservierung.',
+  'member.delete': 'Mein Konto löschen',
+  'member.deleteText':
+    'Ihr Konto, Ihre Favoriten, Einstellungen und Ihr Verlauf werden endgültig gelöscht. Ihre Favoriten bleiben in diesem Browser.',
+  'member.deleteConfirm': 'Ja, mein Konto löschen',
+  'member.cancel': 'Abbrechen',
+  'member.deleteError':
+    'Das Konto kann gerade nicht gelöscht werden. Versuchen Sie es gleich noch einmal.',
+  'member.deleted': 'Ihr Konto wurde gelöscht.',
   'help.title': 'Wie funktioniert es?',
   'help.step1':
     'Suchen Sie eine Adresse oder zoomen Sie in die Karte, bis Sie die Stationen sehen.',

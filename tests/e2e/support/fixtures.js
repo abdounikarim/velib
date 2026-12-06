@@ -86,14 +86,19 @@ export async function routeSupabase(page, tables = {}) {
     if (url.pathname.startsWith('/rest/v1/')) {
       const table = url.pathname.split('/').pop()
       tables[table] ??= []
-      if (request.method() === 'GET') return route.fulfill({ json: tables[table] })
+      // PostgREST filters such as ?city=eq.lyon.
+      const filters = [...url.searchParams]
+        .filter(([, value]) => value.startsWith('eq.'))
+        .map(([key, value]) => [key, value.slice(3)])
+      const matches = (row) => filters.every(([key, value]) => String(row[key]) === value)
+      if (request.method() === 'GET') return route.fulfill({ json: tables[table].filter(matches) })
       if (request.method() === 'POST') {
         const rows = [request.postDataJSON()].flat()
         tables[table].push(...rows)
         return route.fulfill({ status: 201, json: rows })
       }
       if (request.method() === 'DELETE') {
-        tables[table] = []
+        tables[table] = tables[table].filter((row) => !matches(row))
         return route.fulfill({ status: 204 })
       }
     }

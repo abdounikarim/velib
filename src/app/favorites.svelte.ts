@@ -16,6 +16,18 @@ function load(): string[] {
 
 class Favorites {
   ids = $state<string[]>(load())
+  /** Told of each change made by users, for the account (member.svelte.ts). */
+  private listeners: ((id: string, added: boolean) => void)[] = []
+
+  onToggle(listener: (id: string, added: boolean) => void) {
+    this.listeners.push(listener)
+  }
+
+  /** Replaces the list, for instance with the account's favorites. */
+  replace(ids: string[]) {
+    this.ids = ids
+    this.save()
+  }
 
   has(id: string): boolean {
     return this.ids.includes(id)
@@ -23,7 +35,13 @@ class Favorites {
 
   /** Adds the station to the favorites, or takes it out. */
   toggle(id: string) {
-    this.ids = this.has(id) ? this.ids.filter((other) => other !== id) : [...this.ids, id]
+    const added = !this.has(id)
+    this.ids = added ? [...this.ids, id] : this.ids.filter((other) => other !== id)
+    this.save()
+    for (const listener of this.listeners) listener(id, added)
+  }
+
+  private save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.ids))
     } catch {

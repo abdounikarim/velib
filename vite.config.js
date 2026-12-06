@@ -5,9 +5,10 @@ import { svelteTesting } from '@testing-library/svelte/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { GET as gbfs } from './api/gbfs/[feed].js'
-import { GET as geocode } from './api/geocode.js'
-import { GET as history } from './api/history.js'
+import * as account from './api/account.js'
+import * as gbfs from './api/gbfs/[feed].js'
+import * as geocode from './api/geocode.js'
+import * as history from './api/history.js'
 import { CONTENT_SECURITY_POLICY } from './csp.config.js'
 
 // Local HTTPS: certificates created by `pnpm cert` (mkcert), if any.
@@ -19,9 +20,11 @@ const https = existsSync(resolve(certDir, 'cert.pem'))
     }
   : undefined
 
-// On Vercel, the functions in api/ relay the bike-share feeds and the address
-// search, with a cache. Locally, Vite's servers call the same functions.
+// On Vercel, the functions in api/ relay the bike-share feeds, the address
+// search and the station history, with a cache, and delete accounts. Locally,
+// Vite's servers call the same functions, by HTTP method as Vercel does.
 const apiFunctions = {
+  '/api/account': account,
   '/api/gbfs/': gbfs,
   '/api/geocode': geocode,
   '/api/history': history,
@@ -31,8 +34,19 @@ const apiFunctions = {
 async function serveApi(req, res, next) {
   const route = Object.keys(apiFunctions).find((prefix) => req.url?.startsWith(prefix))
   if (!route) return next()
+  const handler = apiFunctions[route][req.method ?? 'GET']
+  if (typeof handler !== 'function') {
+    res.statusCode = 405
+    return res.end()
+  }
   try {
-    const response = await apiFunctions[route](new Request(`http://localhost${req.url}`))
+    const headers = new Headers()
+    for (const [name, value] of Object.entries(req.headers)) {
+      if (typeof value === 'string') headers.set(name, value)
+    }
+    const response = await handler(
+      new Request(`http://localhost${req.url}`, { method: req.method, headers }),
+    )
     res.statusCode = response.status
     response.headers.forEach((value, name) => res.setHeader(name, value))
     res.end(Buffer.from(await response.arrayBuffer()))

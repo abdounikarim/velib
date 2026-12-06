@@ -329,6 +329,12 @@ canvas:focus-visible,
   font-size: 20px;
 }
 
+.member-list {
+  margin: 4px 0 8px;
+  padding-left: 24px;
+  list-style: disc;
+}
+
 /* Help (components/Help.svelte): folded under the title, the map comes first. */
 .help {
   border: 1px solid #ccc;

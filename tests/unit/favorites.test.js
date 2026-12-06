@@ -20,4 +20,19 @@ describe('favorites', () => {
     favorites.toggle('#10004')
     expect(JSON.parse(localStorage.getItem('favorites'))).toEqual(['#10001', '#10004'])
   })
+
+  it('tells the account of each change, and takes its list', () => {
+    const changes = []
+    favorites.onToggle((id, added) => changes.push([id, added]))
+    favorites.toggle('#10001')
+    favorites.toggle('#10001')
+    expect(changes).toEqual([
+      ['#10001', true],
+      ['#10001', false],
+    ])
+
+    favorites.replace(['#10004'])
+    expect(favorites.has('#10004')).toBe(true)
+    expect(JSON.parse(localStorage.getItem('favorites'))).toEqual(['#10004'])
+  })
 })

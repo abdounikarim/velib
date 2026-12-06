@@ -171,8 +171,13 @@ never loads Supabase.
 2. In **Authentication > URL Configuration**, set the **Site URL** to the production address, and
    add the preview addresses to **Redirect URLs**, for instance
    `https://velib-git-*-abdounikarims-projects.vercel.app/**` and `http://localhost:5173/**`.
-3. On Vercel, set `VITE_SUPABASE_URL` (the project URL) and `VITE_SUPABASE_ANON_KEY` (its public
-   anon key, safe in the page: the database rules protect the data), then deploy again.
+3. In the **SQL Editor**, run `supabase/migrations/20261206000000_member_area.sql`: it creates the
+   member area's tables (favorites, preferences, reservation history), each readable and writable
+   by its owner only (Row Level Security).
+4. On Vercel, set `VITE_SUPABASE_URL` (the project URL) and `VITE_SUPABASE_ANON_KEY` (its public
+   anon key, safe in the page: the database rules protect the data), and `SUPABASE_SERVICE_ROLE_KEY`
+   (secret, never prefixed with `VITE_`): only `api/account.js` uses it, to delete an account at
+   its owner's request. Then deploy again.
 
 The app needs no environment variable to run. One is optional:
 

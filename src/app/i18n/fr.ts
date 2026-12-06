@@ -19,6 +19,21 @@ export const fr = {
   'account.error': "Impossible d'envoyer le lien pour le moment. Réessayez dans un instant.",
   'account.signedIn': 'Connecté avec {email}',
   'account.signOut': 'Se déconnecter',
+  'member.favorites': 'Mes stations favorites à {city}',
+  'member.noFavorites': "Aucune station favorite pour l'instant : touchez l'étoile d'une station.",
+  'member.preferences': 'Mes préférences',
+  'member.preferencesText':
+    'Votre langue et votre ville sont gardées avec votre compte, et vous suivent sur vos autres appareils.',
+  'member.reservations': 'Mes réservations',
+  'member.noReservations': "Aucune réservation pour l'instant.",
+  'member.delete': 'Supprimer mon compte',
+  'member.deleteText':
+    'Votre compte, vos favoris, vos préférences et votre historique seront effacés pour de bon. Vos favoris restent dans ce navigateur.',
+  'member.deleteConfirm': 'Oui, supprimer mon compte',
+  'member.cancel': 'Annuler',
+  'member.deleteError':
+    'Impossible de supprimer le compte pour le moment. Réessayez dans un instant.',
+  'member.deleted': 'Votre compte a été supprimé.',
   'help.title': 'Comment ça marche ?',
   'help.step1': "Cherchez une adresse, ou zoomez sur la carte jusqu'aux stations.",
   'help.step2': 'Touchez une station pour voir ses vélos et ses places libres.',
