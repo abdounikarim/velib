@@ -48,6 +48,10 @@ export const nl: Messages = {
   'nearby.none': 'Er is nu geen geschikt station.',
   'search.label': 'Zoek een adres in {city}',
   'search.submit': 'Zoeken',
+  'search.need': 'Bij dit adres zoek ik:',
+  'search.needBike': 'een fiets, om hier te vertrekken',
+  'search.needDock': 'een vrije plaats, om erheen te gaan',
+  'search.nearestDock': 'Dichtstbijzijnde vrije plaats: {station}, op {distance}',
   'search.none': 'Geen adres gevonden in de regio {city}.',
   'search.error': 'Adressen zoeken is nu niet beschikbaar.',
   'search.results': {

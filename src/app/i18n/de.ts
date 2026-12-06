@@ -50,6 +50,10 @@ export const de: Messages = {
   'nearby.none': 'Gerade passt keine Station.',
   'search.label': 'Adresse in {city} suchen',
   'search.submit': 'Suchen',
+  'search.need': 'In der Nähe dieser Adresse suche ich:',
+  'search.needBike': 'ein Fahrrad, um hier loszufahren',
+  'search.needDock': 'einen freien Stellplatz, um dorthin zu fahren',
+  'search.nearestDock': 'Nächster freier Stellplatz: {station}, {distance} entfernt',
   'search.none': 'Keine Adresse im Raum {city} gefunden.',
   'search.error': 'Die Adresssuche ist gerade nicht verfügbar.',
   'search.results': {

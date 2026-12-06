@@ -46,6 +46,10 @@ export const en: Messages = {
   'nearby.none': 'No station fits right now.',
   'search.label': 'Search an address in {city}',
   'search.submit': 'Search',
+  'search.need': 'Near this address, I am looking for:',
+  'search.needBike': 'a bike, to leave from here',
+  'search.needDock': 'a free dock, to go there',
+  'search.nearestDock': 'Nearest free dock: {station}, {distance} away',
   'search.none': 'No address found around {city}.',
   'search.error': 'Address search is unavailable right now.',
   'search.results': {

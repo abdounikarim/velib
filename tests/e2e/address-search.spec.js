@@ -17,6 +17,21 @@ test.describe('Address search', () => {
     await expect(page.locator('#addressNearest')).toContainText(/10004 - OPERA, à 1,9\s?km/)
   })
 
+  test('opens the station with a free dock nearest to a destination', async ({ page }) => {
+    await page.route('**/api/geocode?*', (route) => route.fulfill({ json: [PLACE] }))
+    await page.goto('/')
+
+    await page.getByLabel('une place libre, pour y aller').check()
+    await page.getByLabel('Rechercher une adresse à Lyon').fill('place charles beraudier')
+    await page.getByRole('button', { name: 'Rechercher', exact: true }).click()
+    await page.getByRole('button', { name: PLACE.label }).click()
+
+    await expect(page.locator('#infos')).toContainText('10002 - GARE PART-DIEU')
+    await expect(page.locator('#addressNearest')).toContainText(
+      /Place libre la plus proche : 10002 - GARE PART-DIEU/,
+    )
+  })
+
   test('says when no address matches', async ({ page }) => {
     await page.route('**/api/geocode?*', (route) => route.fulfill({ json: [] }))
     await page.goto('/')

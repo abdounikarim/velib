@@ -3,18 +3,25 @@
   import { searchAddress, type Place } from '../app/geocode.ts'
   import { language, locale } from '../app/i18n/index.ts'
   import { current, tr } from '../app/i18n/reactive.svelte.ts'
-  import { formatDistance, nearestStation } from '../app/nearby.ts'
+  import { formatDistance, nearestStation, type NearbyNeed } from '../app/nearby.ts'
   import type { StationMarker } from '../app/types.ts'
   import { ui } from '../app/ui.svelte.ts'
   import { VelibMap } from '../app/VelibMap.ts'
   import Icon from './Icon.svelte'
 
-  // Search an address, then open the station with a bike nearest to it.
+  // Search an address, then open the station nearest to it with a bike (to
+  // leave from there) or with a free dock (to go there: "Je vais à...").
   let query = $state('')
+  let need = $state<NearbyNeed>('bike')
   let busy = $state(false)
   let places = $state<Place[] | null>(null)
   let failed = $state(false)
-  let found = $state<{ place: Place; marker: StationMarker; meters: number } | null>(null)
+  let found = $state<{
+    place: Place
+    marker: StationMarker
+    meters: number
+    need: NearbyNeed
+  } | null>(null)
 
   const distance = $derived.by(() => {
     void current.language
@@ -39,10 +46,10 @@
   }
 
   function choose(place: Place) {
-    const nearest = nearestStation(ui.markers, place, 'bike')
+    const nearest = nearestStation(ui.markers, place, need)
     places = null
     if (!nearest) return
-    found = { place, ...nearest }
+    found = { place, need, ...nearest }
     ui.view = 'map'
     ui.select(nearest.marker)
     VelibMap.provider.reveal(nearest.marker.pin)
@@ -65,6 +72,17 @@
       <span>{tr('search.submit')}</span>
     </button>
   </div>
+  <fieldset class="search-need">
+    <legend>{tr('search.need')}</legend>
+    <label>
+      <input type="radio" name="need" value="bike" bind:group={need} />
+      {tr('search.needBike')}
+    </label>
+    <label>
+      <input type="radio" name="need" value="dock" bind:group={need} />
+      {tr('search.needDock')}
+    </label>
+  </fieldset>
   <div aria-live="polite">
     {#if failed}
       <p>{tr('search.error')}</p>
@@ -83,7 +101,10 @@
       </ul>
     {:else if found}
       <p id="addressNearest">
-        {tr('search.nearest', { station: found.marker.name, distance })}
+        {tr(found.need === 'bike' ? 'search.nearest' : 'search.nearestDock', {
+          station: found.marker.name,
+          distance,
+        })}
       </p>
     {/if}
   </div>
