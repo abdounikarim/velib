@@ -1,5 +1,5 @@
 import { test, expect, clickStation, markerState } from './support/fixtures.js'
-import { signWithMouse, canvasHasDrawing, canvasIsDrawnAt } from './support/signature.js'
+import { signWithMouse, canvasBox, canvasHasDrawing, canvasIsDrawnAt } from './support/signature.js'
 
 const STATION = '10001 - PLACE BELLECOUR'
 
@@ -40,9 +40,7 @@ test.describe('Reservation', () => {
 
   test('draws exactly under the pointer', async ({ page }) => {
     await openReservation(page)
-    const canvas = page.locator('#canvas')
-    await canvas.scrollIntoViewIfNeeded()
-    const box = await canvas.boundingBox()
+    const box = await canvasBox(page)
 
     await page.mouse.move(box.x + 40, box.y + 150)
     await page.mouse.down()
